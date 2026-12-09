@@ -33,7 +33,7 @@ enabled() {
 # used_percentage à null (début de session, post-/compact) faisait lire le coût
 # à la place du pourcentage de contexte. 0x1f n'est pas un caractère d'espacement :
 # les champs vides sont préservés.
-IFS=$'\x1f' read -r cwd model ctx_pct cost rate5h reset5h rate7d reset7d ctx_size <<< "$(printf '%s' "$input" | jq -r '
+IFS=$'\x1f' read -r cwd model ctx_pct cost rate5h reset5h rate7d reset7d ctx_size effort <<< "$(printf '%s' "$input" | jq -r '
   # A missing or unexpectedly typed field becomes "" instead of failing the whole
   # program, which would blank every segment. Newlines and the separator are
   # removed from strings so they cannot shift the fields read by bash.
@@ -50,13 +50,15 @@ IFS=$'\x1f' read -r cwd model ctx_pct cost rate5h reset5h rate7d reset7d ctx_siz
     (get(.rate_limits.five_hour.resets_at) | int),
     (get(.rate_limits.seven_day.used_percentage) | num),
     (get(.rate_limits.seven_day.resets_at) | int),
-    (get(.context_window.context_window_size) | int)
+    (get(.context_window.context_window_size) | int),
+    (get(.effort.level) | str)
   ] | join("\u001f")
 ')"
 
 # Display fields come from untrusted data (directory name, model name, branch):
 # strip control characters so they cannot inject terminal escape sequences.
 model=${model//[[:cntrl:]]/}
+effort=${effort//[[:cntrl:]]/}
 
 # Path: shorten home to ~
 if [ -n "$cwd" ]; then
@@ -262,7 +264,11 @@ add_segment() {
 }
 
 model_segment=""
-[ -n "$model" ] && model_segment="${COLOR_MODEL}${model}${RESET}"
+if [ -n "$model" ]; then
+  effort_label=""
+  [ -n "$effort" ] && enabled EFFORT 0 && effort_label=" (${effort})"
+  model_segment="${COLOR_MODEL}${model}${effort_label}${RESET}"
+fi
 branch_segment=""
 [ -n "$branch" ] && branch_segment="${COLOR_BRANCH}${branch}${git_state:+ ${git_state}}${RESET}"
 

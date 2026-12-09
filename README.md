@@ -93,6 +93,7 @@ STATUSLINE_PATH_MAX_LEN=30
 | Setting | Default | Effect |
 |---|---|---|
 | `STATUSLINE_SHOW_MODEL` | `1` | model name |
+| `STATUSLINE_SHOW_EFFORT` | `0` | reasoning effort after the model, e.g. `(high)`; omitted for models without it |
 | `STATUSLINE_SHOW_BRANCH` | `1` | git branch |
 | `STATUSLINE_SHOW_GIT_STATUS` | `0` | after the branch: `*` for uncommitted or untracked files, `↑n` / `↓n` commits ahead of / behind upstream |
 | `STATUSLINE_SHOW_PATH` | `1` | current path |
