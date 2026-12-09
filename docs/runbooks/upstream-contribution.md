@@ -7,7 +7,7 @@ Target repository: `MrZzE00/2026-statusline`. Branches are pushed to the `finals
 | Branch | Based on | Content |
 |---|---|---|
 | `feature/statusline-weekly-quota` | `feature/statusline-5h-reset-time` (PR #6) | weekly quota segment |
-| `feature/statusline-quota-colors` | `feature/statusline-weekly-quota` | threshold colors on quotas |
+| `bugfix/statusline-quota-colors` | `feature/statusline-weekly-quota` | threshold colors on quotas |
 | `feature/statusline-context-window-size` | upstream `main` | context window size |
 
 ## Recommended merge order
@@ -25,7 +25,7 @@ Hard dependencies: weekly quota needs #6, quota colors needs weekly quota. The r
 ## 1. Push
 
 ```sh
-git push -u fork feature/statusline-weekly-quota feature/statusline-quota-colors feature/statusline-context-window-size
+git push -u fork feature/statusline-weekly-quota bugfix/statusline-quota-colors feature/statusline-context-window-size
 ```
 
 ## 2. Create the issues, then the PRs
@@ -49,8 +49,8 @@ gh pr create -R $REPO --base main --head finalspy:feature/statusline-weekly-quot
   --title "feat(statusline): show the weekly quota and its renewal time" \
   --body "$(sed "s/__ISSUE__/$WEEKLY/" $D/pr-weekly-quota.md)"
 
-gh pr create -R $REPO --base main --head finalspy:feature/statusline-quota-colors \
-  --title "feat(statusline): color the quota segments by usage level" \
+gh pr create -R $REPO --base main --head finalspy:bugfix/statusline-quota-colors \
+  --title "fix(statusline): color the quota segments by usage level" \
   --body "$(sed "s/__ISSUE__/$COLORS/;s/__WEEKLY__/$WEEKLY/" $D/pr-quota-colors.md)"
 
 gh pr create -R $REPO --base main --head finalspy:feature/statusline-context-window-size \
@@ -72,8 +72,8 @@ git push --force-with-lease fork feature/statusline-weekly-quota
 After the weekly quota PR is merged (`f5c4587` is the weekly commit the colors branch was built on):
 
 ```sh
-git rebase --onto origin/main f5c4587 feature/statusline-quota-colors
-git push --force-with-lease fork feature/statusline-quota-colors
+git rebase --onto origin/main f5c4587 bugfix/statusline-quota-colors
+git push --force-with-lease fork bugfix/statusline-quota-colors
 ```
 
 For the context size branch, after the other PRs are merged:
