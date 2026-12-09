@@ -73,6 +73,8 @@ refresh — then assembles the segments.
 | 5-hour quota | `.rate_limits.five_hour.used_percentage`, `.resets_at` | Pro/Max subscribers only; `@HH:MM` is the window renewal time (local time), omitted when absent |
 | Weekly quota | `.rate_limits.seven_day.used_percentage`, `.resets_at` | Pro/Max subscribers only; `@Day HH:MM` is the window renewal time (local time), omitted when absent |
 
+Both quota segments are blue below 50%, yellow from 50 to 79% and red from 80%.
+
 Any segment whose data is missing **disappears** rather than showing a zero: at
 the start of a session and right after a `/compact`, the context percentage is
 `null` — a bar at 0% would be a lie.
@@ -97,7 +99,7 @@ The variables must be visible to the script, e.g. in the `statusLine` command:
 Almost everything sits near the top of the file:
 
 - **colours**: the `COLOR_*` constants, dimmed ANSI sequences (`$'\033[2;..m'`);
-- **bar thresholds**: the `-lt 50` and `-lt 80` comparisons;
+- **bar and quota thresholds**: the `-lt 50` and `-lt 80` comparisons;
 - **bar width**: `bar_width=10`;
 - **segment order and presence**: the `segments+=(...)` block at the end;
 - **bar characters**: `#` and `-`, deliberately ASCII so they stay legible on a

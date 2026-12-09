@@ -155,11 +155,19 @@ fi
 # only; each window is absent independently).
 # Usage: quota_segment <label> <used_percentage> <resets_at> <date format>
 quota_segment() {
-  local label="$1" pct="$2" reset="$3" fmt="$4" pct_int text when
+  local label="$1" pct="$2" reset="$3" fmt="$4" pct_int text when color
   [ -n "$pct" ] || return 0
   pct_int=$(LC_ALL=C /usr/bin/printf '%.0f' "$pct" 2>/dev/null)
   [ -z "$pct_int" ] && pct_int=0
   text="${label}:${pct_int}%"
+  # Same warning thresholds as the context bar; blue while there is headroom.
+  if [ "$pct_int" -lt 50 ]; then
+    color="$COLOR_RATE"
+  elif [ "$pct_int" -lt 80 ]; then
+    color="$COLOR_CTX_MID"
+  else
+    color="$COLOR_CTX_HIGH"
+  fi
   # Window renewal time (epoch seconds, shown in local time). Only digits are
   # accepted before calling date. GNU date uses -d @N, BSD/macOS date uses -r N.
   # LC_ALL=C keeps day names in English whatever the system locale.
@@ -170,7 +178,7 @@ quota_segment() {
       [ -n "$when" ] && text="${text} @${when}"
       ;;
   esac
-  printf '%s' "${COLOR_RATE}${text}${RESET}"
+  printf '%s' "${color}${text}${RESET}"
 }
 
 rate_segment=$(quota_segment "5h" "$rate5h" "$reset5h" "%H:%M")
