@@ -130,6 +130,30 @@ if enabled BRANCH 1 && git -C "$cwd" --no-optional-locks rev-parse --is-inside-w
   branch=${branch//[[:cntrl:]]/}
 fi
 
+# Working tree state, off by default: "*" for uncommitted or untracked files,
+# then the number of commits ahead of and behind the upstream branch.
+git_state=""
+if [ -n "$branch" ] && enabled GIT_STATUS 0; then
+  dirty=""
+  ahead=0
+  behind=0
+  # Header lines come first, so reading stops at the first changed file.
+  while IFS= read -r line; do
+    case "$line" in
+      "# branch.ab "*)
+        read -r _ _ ahead behind <<< "$line"
+        ahead="${ahead#+}"
+        behind="${behind#-}"
+        ;;
+      "#"*) ;;
+      *) dirty="*"; break ;;
+    esac
+  done < <(git -C "$cwd" --no-optional-locks status --porcelain=v2 --branch 2>/dev/null)
+  git_state="$dirty"
+  [ "$ahead" != "0" ] && git_state="${git_state}↑${ahead}"
+  [ "$behind" != "0" ] && git_state="${git_state}↓${behind}"
+fi
+
 # ANSI colors (dimmed, terminal-friendly)
 COLOR_MODEL=$'\033[2;36m'   # dim cyan
 COLOR_BRANCH=$'\033[2;33m'  # dim yellow
@@ -240,7 +264,7 @@ add_segment() {
 model_segment=""
 [ -n "$model" ] && model_segment="${COLOR_MODEL}${model}${RESET}"
 branch_segment=""
-[ -n "$branch" ] && branch_segment="${COLOR_BRANCH}${branch}${RESET}"
+[ -n "$branch" ] && branch_segment="${COLOR_BRANCH}${branch}${git_state:+ ${git_state}}${RESET}"
 
 add_segment MODEL 1 "$model_segment"
 add_segment BRANCH 1 "$branch_segment"
