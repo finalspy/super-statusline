@@ -6,7 +6,7 @@ window is, the estimated cost, and how much of the 5-hour and weekly quotas is
 already gone.
 
 ```
-Opus 5 | webapp-6demos | ~/Desktop/DROPS/2026-WAXConf | [####------] 43% | $1.23 | 5h:18% @14:30 | 7d:41% @Tue 09:00
+Opus 5 | webapp-6demos | ~/Desktop/DROPS/2026-WAXConf | [####------] 43% (200k) | $1.23 | 5h:18% @14:30 | 7d:41% @Tue 09:00
 ```
 
 Left to right: model, git branch, current path, context bar, session cost,
@@ -68,7 +68,7 @@ refresh — then assembles the segments.
 | Model | `.model.display_name` | omitted when absent |
 | Branch | `git branch --show-current` | short SHA when HEAD is detached; omitted outside a repo |
 | Path | `.workspace.current_dir` / `.cwd` | `$HOME` collapsed to `~` |
-| Context | `.context_window.used_percentage` | 10-step bar, green < 50%, yellow 50-79%, red ≥ 80% |
+| Context | `.context_window.used_percentage`, `.context_window_size` | 10-step bar, green < 50%, yellow 50-79%, red ≥ 80%; `(200k)` / `(1M)` is the model's window size, omitted when absent. With auto-compact on, recent Claude Code versions compute the percentage against the auto-compact window |
 | Cost | `.cost.total_cost_usd` | client-side estimate, in USD |
 | 5-hour quota | `.rate_limits.five_hour.used_percentage`, `.resets_at` | Pro/Max subscribers only; `@HH:MM` is the window renewal time (local time), omitted when absent |
 | Weekly quota | `.rate_limits.seven_day.used_percentage`, `.resets_at` | Pro/Max subscribers only; `@Day HH:MM` is the window renewal time (local time), omitted when absent |
@@ -109,7 +109,7 @@ Almost everything sits near the top of the file:
 
 ```sh
 echo '{"workspace":{"current_dir":"'"$HOME"'"},"model":{"display_name":"Opus 5"},
-       "context_window":{"used_percentage":42.7},"cost":{"total_cost_usd":1.2345},
+       "context_window":{"used_percentage":42.7,"context_window_size":200000},"cost":{"total_cost_usd":1.2345},
        "rate_limits":{"five_hour":{"used_percentage":18,"resets_at":1893495000},
                       "seven_day":{"used_percentage":41,"resets_at":1893918600}}}' | ./statusline-command.sh
 ```

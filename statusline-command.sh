@@ -10,7 +10,7 @@ input=$(cat)
 # used_percentage à null (début de session, post-/compact) faisait lire le coût
 # à la place du pourcentage de contexte. 0x1f n'est pas un caractère d'espacement :
 # les champs vides sont préservés.
-IFS=$'\x1f' read -r cwd model ctx_pct cost rate5h reset5h rate7d reset7d <<< "$(printf '%s' "$input" | jq -r '
+IFS=$'\x1f' read -r cwd model ctx_pct cost rate5h reset5h rate7d reset7d ctx_size <<< "$(printf '%s' "$input" | jq -r '
   [
     (.workspace.current_dir // .cwd // ""),
     (.model.display_name // ""),
@@ -19,7 +19,8 @@ IFS=$'\x1f' read -r cwd model ctx_pct cost rate5h reset5h rate7d reset7d <<< "$(
     (if .rate_limits.five_hour.used_percentage == null then "" else (.rate_limits.five_hour.used_percentage | tostring) end),
     (if .rate_limits.five_hour.resets_at == null then "" else (.rate_limits.five_hour.resets_at | floor | tostring) end),
     (if .rate_limits.seven_day.used_percentage == null then "" else (.rate_limits.seven_day.used_percentage | tostring) end),
-    (if .rate_limits.seven_day.resets_at == null then "" else (.rate_limits.seven_day.resets_at | floor | tostring) end)
+    (if .rate_limits.seven_day.resets_at == null then "" else (.rate_limits.seven_day.resets_at | floor | tostring) end),
+    (if .context_window.context_window_size == null then "" else (.context_window.context_window_size | floor | tostring) end)
   ] | join("\u001f")
 ')"
 
@@ -140,7 +141,20 @@ if [ -n "$ctx_pct" ]; then
   i=0
   while [ "$i" -lt "$empty" ]; do bar="${bar}-"; i=$((i + 1)); done
 
-  ctx_segment="${ctx_color}[${bar}] ${ctx_int}%${RESET}"
+  # Window size of the model, e.g. (200k) or (1M); omitted when absent.
+  ctx_label=""
+  case "$ctx_size" in
+    ""|*[!0-9]*) ;;
+    *)
+      if [ "$ctx_size" -ge 1000000 ]; then
+        ctx_label=" ($(( ctx_size / 1000000 ))M)"
+      elif [ "$ctx_size" -ge 1000 ]; then
+        ctx_label=" ($(( ctx_size / 1000 ))k)"
+      fi
+      ;;
+  esac
+
+  ctx_segment="${ctx_color}[${bar}] ${ctx_int}%${ctx_label}${RESET}"
 fi
 
 # Session cost (client-side estimate, USD)
