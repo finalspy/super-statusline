@@ -157,6 +157,13 @@ echo '{"workspace":{"current_dir":"'"$HOME"'"},"model":{"display_name":"Opus 5"}
                       "seven_day":{"used_percentage":41,"resets_at":1893918600}}}' | ./statusline-command.sh
 ```
 
+## Development
+
+```sh
+bash tests/run.sh
+shellcheck statusline-command.sh statusline-configure.sh tests/run.sh
+```
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Take it, change it, pass it on.
