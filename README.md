@@ -81,7 +81,19 @@ the start of a session and right after a `/compact`, the context percentage is
 
 ## Configuration
 
-Optional. Create `~/.claude/statusline.conf` with one `NAME=value` per line,
+The quickest way is the interactive configurator: it asks about each segment,
+shows a preview of every choice, then writes the config file.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/MrZzE00/2026-statusline/main/statusline-configure.sh \
+  -o ~/.claude/scripts/statusline-configure.sh
+bash ~/.claude/scripts/statusline-configure.sh
+```
+
+It expects `statusline-command.sh` in the same directory. Run it again at any time:
+the current values are the default answers.
+
+By hand instead: create `~/.claude/statusline.conf` with one `NAME=value` per line,
 without quotes. Lines that do not start with `STATUSLINE_` are ignored.
 
 ```
