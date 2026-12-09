@@ -1,6 +1,29 @@
 #!/usr/bin/env bash
 input=$(cat)
 
+# Settings come from the environment first, then from the config file, then from
+# the defaults. The file is parsed, never sourced: only STATUSLINE_<NAME>=<value>
+# lines are read and nothing in it is executed.
+load_config() {
+  local file="${STATUSLINE_CONFIG:-$HOME/.claude/statusline.conf}" line key value
+  [ -f "$file" ] && [ -r "$file" ] || return 0
+  while IFS= read -r line || [ -n "$line" ]; do
+    line="${line%$'\r'}"
+    case "$line" in STATUSLINE_*=*) ;; *) continue ;; esac
+    key="${line%%=*}"
+    value="${line#*=}"
+    case "$key" in *[!A-Z0-9_]*) continue ;; esac
+    [ -n "${!key+set}" ] || printf -v "$key" '%s' "$value"
+  done < "$file"
+}
+load_config
+
+# Usage: enabled <SEGMENT> <default 0|1>
+enabled() {
+  local var="STATUSLINE_SHOW_$1"
+  [ "${!var:-$2}" = "1" ]
+}
+
 # Single jq call: extract every field needed in one pass to avoid spawning
 # one jq process per field on every debounced status-line refresh.
 #
@@ -99,7 +122,7 @@ fi
 
 # Git branch (empty if not a repo). --no-optional-locks avoids lock contention.
 branch=""
-if git -C "$cwd" --no-optional-locks rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+if enabled BRANCH 1 && git -C "$cwd" --no-optional-locks rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   branch=$(git -C "$cwd" --no-optional-locks branch --show-current 2>/dev/null)
   if [ -z "$branch" ]; then
     branch=$(git -C "$cwd" --no-optional-locks rev-parse --short HEAD 2>/dev/null)
@@ -207,34 +230,28 @@ week_segment=$(quota_segment "7d" "$rate7d" "$reset7d" "%a %H:%M")
 
 segments=()
 
-if [ -n "$model" ]; then
-  segments+=("${COLOR_MODEL}${model}${RESET}")
-fi
+# Usage: add_segment <SEGMENT> <default 0|1> <text>; empty text is skipped.
+add_segment() {
+  if [ -n "$3" ] && enabled "$1" "$2"; then
+    segments+=("$3")
+  fi
+}
 
-if [ -n "$branch" ]; then
-  segments+=("${COLOR_BRANCH}${branch}${RESET}")
-fi
+model_segment=""
+[ -n "$model" ] && model_segment="${COLOR_MODEL}${model}${RESET}"
+branch_segment=""
+[ -n "$branch" ] && branch_segment="${COLOR_BRANCH}${branch}${RESET}"
 
-segments+=("${COLOR_PATH}${short_path}${RESET}")
-
-if [ -n "$ctx_segment" ]; then
-  segments+=("$ctx_segment")
-fi
-
-if [ -n "$cost_segment" ]; then
-  segments+=("$cost_segment")
-fi
-
-if [ -n "$rate_segment" ]; then
-  segments+=("$rate_segment")
-fi
-
-if [ -n "$week_segment" ]; then
-  segments+=("$week_segment")
-fi
+add_segment MODEL 1 "$model_segment"
+add_segment BRANCH 1 "$branch_segment"
+add_segment PATH 1 "${COLOR_PATH}${short_path}${RESET}"
+add_segment CONTEXT 1 "$ctx_segment"
+add_segment COST 1 "$cost_segment"
+add_segment QUOTA_5H 1 "$rate_segment"
+add_segment QUOTA_7D 1 "$week_segment"
 
 output=""
-for seg in "${segments[@]}"; do
+for seg in ${segments[@]+"${segments[@]}"}; do
   if [ -z "$output" ]; then
     output="$seg"
   else

@@ -79,6 +79,32 @@ Any segment whose data is missing **disappears** rather than showing a zero: at
 the start of a session and right after a `/compact`, the context percentage is
 `null` — a bar at 0% would be a lie.
 
+## Configuration
+
+Optional. Create `~/.claude/statusline.conf` with one `NAME=value` per line,
+without quotes. Lines that do not start with `STATUSLINE_` are ignored.
+
+```
+STATUSLINE_SHOW_COST=0
+STATUSLINE_PATH_ABBREV=1
+STATUSLINE_PATH_MAX_LEN=30
+```
+
+| Setting | Default | Effect |
+|---|---|---|
+| `STATUSLINE_SHOW_MODEL` | `1` | model name |
+| `STATUSLINE_SHOW_BRANCH` | `1` | git branch |
+| `STATUSLINE_SHOW_PATH` | `1` | current path |
+| `STATUSLINE_SHOW_CONTEXT` | `1` | context bar |
+| `STATUSLINE_SHOW_COST` | `1` | session cost |
+| `STATUSLINE_SHOW_QUOTA_5H` | `1` | 5-hour quota |
+| `STATUSLINE_SHOW_QUOTA_7D` | `1` | weekly quota |
+| `STATUSLINE_PATH_ABBREV` | `0` | abbreviate long paths, see below |
+| `STATUSLINE_PATH_MAX_LEN` | `40` | length above which the path is abbreviated |
+
+An environment variable of the same name takes precedence over the file.
+`STATUSLINE_CONFIG` points to a different file.
+
 ## Path abbreviation
 
 Off by default. Set `STATUSLINE_PATH_ABBREV=1` to shorten long paths the way
@@ -91,7 +117,7 @@ prefix that no sibling directory shares.
 ~/Doc/w/Pe/y/o/2026-statusline
 ```
 
-The variables must be visible to the script, e.g. in the `statusLine` command:
+Set it in the config file, or in the `statusLine` command:
 `"command": "STATUSLINE_PATH_ABBREV=1 ~/.claude/scripts/statusline-command.sh"`.
 
 ## Customising
