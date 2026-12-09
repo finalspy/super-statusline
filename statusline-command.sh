@@ -10,14 +10,16 @@ input=$(cat)
 # used_percentage à null (début de session, post-/compact) faisait lire le coût
 # à la place du pourcentage de contexte. 0x1f n'est pas un caractère d'espacement :
 # les champs vides sont préservés.
-IFS=$'\x1f' read -r cwd model ctx_pct cost rate5h reset5h <<< "$(printf '%s' "$input" | jq -r '
+IFS=$'\x1f' read -r cwd model ctx_pct cost rate5h reset5h rate7d reset7d <<< "$(printf '%s' "$input" | jq -r '
   [
     (.workspace.current_dir // .cwd // ""),
     (.model.display_name // ""),
     (if .context_window.used_percentage == null then "" else (.context_window.used_percentage | tostring) end),
     (if .cost.total_cost_usd == null then "" else (.cost.total_cost_usd | tostring) end),
     (if .rate_limits.five_hour.used_percentage == null then "" else (.rate_limits.five_hour.used_percentage | tostring) end),
-    (if .rate_limits.five_hour.resets_at == null then "" else (.rate_limits.five_hour.resets_at | floor | tostring) end)
+    (if .rate_limits.five_hour.resets_at == null then "" else (.rate_limits.five_hour.resets_at | floor | tostring) end),
+    (if .rate_limits.seven_day.used_percentage == null then "" else (.rate_limits.seven_day.used_percentage | tostring) end),
+    (if .rate_limits.seven_day.resets_at == null then "" else (.rate_limits.seven_day.resets_at | floor | tostring) end)
   ] | join("\u001f")
 ')"
 
@@ -149,23 +151,30 @@ if [ -n "$cost" ]; then
   cost_segment="${COLOR_COST}\$${cost_fmt}${RESET}"
 fi
 
-# Claude.ai 5-hour rate-limit usage (Pro/Max subscribers only; absent otherwise)
-rate_segment=""
-if [ -n "$rate5h" ]; then
-  rate_int=$(LC_ALL=C /usr/bin/printf '%.0f' "$rate5h" 2>/dev/null)
-  [ -z "$rate_int" ] && rate_int=0
-  rate_text="5h:${rate_int}%"
+# Claude.ai rate-limit usage, 5-hour and 7-day windows (Pro/Max subscribers
+# only; each window is absent independently).
+# Usage: quota_segment <label> <used_percentage> <resets_at> <date format>
+quota_segment() {
+  local label="$1" pct="$2" reset="$3" fmt="$4" pct_int text when
+  [ -n "$pct" ] || return 0
+  pct_int=$(LC_ALL=C /usr/bin/printf '%.0f' "$pct" 2>/dev/null)
+  [ -z "$pct_int" ] && pct_int=0
+  text="${label}:${pct_int}%"
   # Window renewal time (epoch seconds, shown in local time). Only digits are
   # accepted before calling date. GNU date uses -d @N, BSD/macOS date uses -r N.
-  case "$reset5h" in
+  # LC_ALL=C keeps day names in English whatever the system locale.
+  case "$reset" in
     ""|*[!0-9]*) ;;
     *)
-      reset_hm=$(date -d "@$reset5h" +%H:%M 2>/dev/null || date -r "$reset5h" +%H:%M 2>/dev/null)
-      [ -n "$reset_hm" ] && rate_text="${rate_text} @${reset_hm}"
+      when=$(LC_ALL=C date -d "@$reset" +"$fmt" 2>/dev/null || LC_ALL=C date -r "$reset" +"$fmt" 2>/dev/null)
+      [ -n "$when" ] && text="${text} @${when}"
       ;;
   esac
-  rate_segment="${COLOR_RATE}${rate_text}${RESET}"
-fi
+  printf '%s' "${COLOR_RATE}${text}${RESET}"
+}
+
+rate_segment=$(quota_segment "5h" "$rate5h" "$reset5h" "%H:%M")
+week_segment=$(quota_segment "7d" "$rate7d" "$reset7d" "%a %H:%M")
 
 segments=()
 
@@ -189,6 +198,10 @@ fi
 
 if [ -n "$rate_segment" ]; then
   segments+=("$rate_segment")
+fi
+
+if [ -n "$week_segment" ]; then
+  segments+=("$week_segment")
 fi
 
 output=""

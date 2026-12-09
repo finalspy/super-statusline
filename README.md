@@ -2,14 +2,15 @@
 
 A status line for [Claude Code](https://claude.com/claude-code) that shows, on
 every refresh, **what the session is actually consuming**: how full the context
-window is, the estimated cost, and how much of the 5-hour quota is already gone.
+window is, the estimated cost, and how much of the 5-hour and weekly quotas is
+already gone.
 
 ```
-Opus 5 | webapp-6demos | ~/Desktop/DROPS/2026-WAXConf | [####------] 43% | $1.23 | 5h:18% @14:30
+Opus 5 | webapp-6demos | ~/Desktop/DROPS/2026-WAXConf | [####------] 43% | $1.23 | 5h:18% @14:30 | 7d:41% @Tue 09:00
 ```
 
 Left to right: model, git branch, current path, context bar, session cost,
-5-hour quota.
+5-hour quota, weekly quota.
 
 ## Why
 
@@ -70,6 +71,7 @@ refresh — then assembles the segments.
 | Context | `.context_window.used_percentage` | 10-step bar, green < 50%, yellow 50-79%, red ≥ 80% |
 | Cost | `.cost.total_cost_usd` | client-side estimate, in USD |
 | 5-hour quota | `.rate_limits.five_hour.used_percentage`, `.resets_at` | Pro/Max subscribers only; `@HH:MM` is the window renewal time (local time), omitted when absent |
+| Weekly quota | `.rate_limits.seven_day.used_percentage`, `.resets_at` | Pro/Max subscribers only; `@Day HH:MM` is the window renewal time (local time), omitted when absent |
 
 Any segment whose data is missing **disappears** rather than showing a zero: at
 the start of a session and right after a `/compact`, the context percentage is
@@ -106,7 +108,8 @@ Almost everything sits near the top of the file:
 ```sh
 echo '{"workspace":{"current_dir":"'"$HOME"'"},"model":{"display_name":"Opus 5"},
        "context_window":{"used_percentage":42.7},"cost":{"total_cost_usd":1.2345},
-       "rate_limits":{"five_hour":{"used_percentage":18,"resets_at":1893495000}}}' | ./statusline-command.sh
+       "rate_limits":{"five_hour":{"used_percentage":18,"resets_at":1893495000},
+                      "seven_day":{"used_percentage":41,"resets_at":1893918600}}}' | ./statusline-command.sh
 ```
 
 ## License
