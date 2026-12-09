@@ -11,16 +11,23 @@ input=$(cat)
 # à la place du pourcentage de contexte. 0x1f n'est pas un caractère d'espacement :
 # les champs vides sont préservés.
 IFS=$'\x1f' read -r cwd model ctx_pct cost rate5h reset5h rate7d reset7d ctx_size <<< "$(printf '%s' "$input" | jq -r '
+  # A missing or unexpectedly typed field becomes "" instead of failing the whole
+  # program, which would blank every segment. Newlines and the separator are
+  # removed from strings so they cannot shift the fields read by bash.
+  def get(f): try f catch null;
+  def str: if type == "string" then gsub("[\n\u001f]"; "") else "" end;
+  def num: if type == "number" then tostring else "" end;
+  def int: if type == "number" then floor | tostring else "" end;
   [
-    (.workspace.current_dir // .cwd // ""),
-    (.model.display_name // ""),
-    (if .context_window.used_percentage == null then "" else (.context_window.used_percentage | tostring) end),
-    (if .cost.total_cost_usd == null then "" else (.cost.total_cost_usd | tostring) end),
-    (if .rate_limits.five_hour.used_percentage == null then "" else (.rate_limits.five_hour.used_percentage | tostring) end),
-    (if .rate_limits.five_hour.resets_at == null then "" else (.rate_limits.five_hour.resets_at | floor | tostring) end),
-    (if .rate_limits.seven_day.used_percentage == null then "" else (.rate_limits.seven_day.used_percentage | tostring) end),
-    (if .rate_limits.seven_day.resets_at == null then "" else (.rate_limits.seven_day.resets_at | floor | tostring) end),
-    (if .context_window.context_window_size == null then "" else (.context_window.context_window_size | floor | tostring) end)
+    (get(.workspace.current_dir) // get(.cwd) | str),
+    (get(.model.display_name) | str),
+    (get(.context_window.used_percentage) | num),
+    (get(.cost.total_cost_usd) | num),
+    (get(.rate_limits.five_hour.used_percentage) | num),
+    (get(.rate_limits.five_hour.resets_at) | int),
+    (get(.rate_limits.seven_day.used_percentage) | num),
+    (get(.rate_limits.seven_day.resets_at) | int),
+    (get(.context_window.context_window_size) | int)
   ] | join("\u001f")
 ')"
 
