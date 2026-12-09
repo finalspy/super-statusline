@@ -33,7 +33,7 @@ enabled() {
 # used_percentage à null (début de session, post-/compact) faisait lire le coût
 # à la place du pourcentage de contexte. 0x1f n'est pas un caractère d'espacement :
 # les champs vides sont préservés.
-IFS=$'\x1f' read -r cwd model ctx_pct cost rate5h reset5h rate7d reset7d ctx_size effort <<< "$(printf '%s' "$input" | jq -r '
+IFS=$'\x1f' read -r cwd model ctx_pct cost rate5h reset5h rate7d reset7d ctx_size effort cache_warm cache_expires <<< "$(printf '%s' "$input" | jq -r '
   # A missing or unexpectedly typed field becomes "" instead of failing the whole
   # program, which would blank every segment. Newlines and the separator are
   # removed from strings so they cannot shift the fields read by bash.
@@ -51,7 +51,9 @@ IFS=$'\x1f' read -r cwd model ctx_pct cost rate5h reset5h rate7d reset7d ctx_siz
     (get(.rate_limits.seven_day.used_percentage) | num),
     (get(.rate_limits.seven_day.resets_at) | int),
     (get(.context_window.context_window_size) | int),
-    (get(.effort.level) | str)
+    (get(.effort.level) | str),
+    (get(.prompt_cache.warm) | if type == "boolean" then tostring else "" end),
+    (get(.prompt_cache.expires_at) | int)
   ] | join("\u001f")
 ')"
 
@@ -254,6 +256,22 @@ quota_segment() {
 rate_segment=$(quota_segment "5h" "$rate5h" "$reset5h" "%H:%M")
 week_segment=$(quota_segment "7d" "$rate7d" "$reset7d" "%a %H:%M")
 
+# Prompt cache, off by default: until when it stays warm. Once cold, the next
+# request pays to write the whole context again.
+cache_segment=""
+case "$cache_warm" in
+  true)
+    case "$cache_expires" in
+      ""|*[!0-9]*) ;;
+      *)
+        cache_hm=$(date -d "@$cache_expires" +%H:%M 2>/dev/null || date -r "$cache_expires" +%H:%M 2>/dev/null)
+        [ -n "$cache_hm" ] && cache_segment="${COLOR_RATE}cache @${cache_hm}${RESET}"
+        ;;
+    esac
+    ;;
+  false) cache_segment="${COLOR_CTX_MID}cache:cold${RESET}" ;;
+esac
+
 segments=()
 
 # Usage: add_segment <SEGMENT> <default 0|1> <text>; empty text is skipped.
@@ -279,6 +297,7 @@ add_segment CONTEXT 1 "$ctx_segment"
 add_segment COST 1 "$cost_segment"
 add_segment QUOTA_5H 1 "$rate_segment"
 add_segment QUOTA_7D 1 "$week_segment"
+add_segment CACHE 0 "$cache_segment"
 
 output=""
 for seg in ${segments[@]+"${segments[@]}"}; do

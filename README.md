@@ -101,6 +101,7 @@ STATUSLINE_PATH_MAX_LEN=30
 | `STATUSLINE_SHOW_COST` | `1` | session cost |
 | `STATUSLINE_SHOW_QUOTA_5H` | `1` | 5-hour quota |
 | `STATUSLINE_SHOW_QUOTA_7D` | `1` | weekly quota |
+| `STATUSLINE_SHOW_CACHE` | `0` | prompt cache: `cache @HH:MM` (warm until then) or `cache:cold` |
 | `STATUSLINE_PATH_ABBREV` | `0` | abbreviate long paths, see below |
 | `STATUSLINE_PATH_MAX_LEN` | `40` | length above which the path is abbreviated |
 
