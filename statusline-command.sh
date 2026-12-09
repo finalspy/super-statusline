@@ -33,7 +33,7 @@ enabled() {
 # used_percentage à null (début de session, post-/compact) faisait lire le coût
 # à la place du pourcentage de contexte. 0x1f n'est pas un caractère d'espacement :
 # les champs vides sont préservés.
-IFS=$'\x1f' read -r cwd model ctx_pct cost rate5h reset5h rate7d reset7d ctx_size effort cache_warm cache_expires <<< "$(printf '%s' "$input" | jq -r '
+IFS=$'\x1f' read -r cwd model ctx_pct cost rate5h reset5h rate7d reset7d ctx_size effort cache_warm cache_expires pr_number pr_state pr_kind <<< "$(printf '%s' "$input" | jq -r '
   # A missing or unexpectedly typed field becomes "" instead of failing the whole
   # program, which would blank every segment. Newlines and the separator are
   # removed from strings so they cannot shift the fields read by bash.
@@ -53,7 +53,10 @@ IFS=$'\x1f' read -r cwd model ctx_pct cost rate5h reset5h rate7d reset7d ctx_siz
     (get(.context_window.context_window_size) | int),
     (get(.effort.level) | str),
     (get(.prompt_cache.warm) | if type == "boolean" then tostring else "" end),
-    (get(.prompt_cache.expires_at) | int)
+    (get(.prompt_cache.expires_at) | int),
+    (get(.pr.number) | int),
+    (get(.pr.review_state) | str),
+    (get(.pr.kind) | str)
   ] | join("\u001f")
 ')"
 
@@ -272,6 +275,24 @@ case "$cache_warm" in
   false) cache_segment="${COLOR_CTX_MID}cache:cold${RESET}" ;;
 esac
 
+# Open pull request (GitHub) or merge request (GitLab) of the branch, off by default.
+pr_segment=""
+case "$pr_number" in
+  ""|*[!0-9]*) ;;
+  *)
+    pr_text="PR #${pr_number}"
+    [ "$pr_kind" = "mr" ] && pr_text="MR !${pr_number}"
+    pr_color="$COLOR_RATE"
+    case "$pr_state" in
+      approved)          pr_text="${pr_text} approved"; pr_color="$COLOR_CTX_LOW" ;;
+      changes_requested) pr_text="${pr_text} changes requested"; pr_color="$COLOR_CTX_HIGH" ;;
+      pending)           pr_text="${pr_text} pending"; pr_color="$COLOR_CTX_MID" ;;
+      draft)             pr_text="${pr_text} draft"; pr_color="$COLOR_SEP" ;;
+    esac
+    pr_segment="${pr_color}${pr_text}${RESET}"
+    ;;
+esac
+
 segments=()
 
 # Usage: add_segment <SEGMENT> <default 0|1> <text>; empty text is skipped.
@@ -293,6 +314,7 @@ branch_segment=""
 add_segment MODEL 1 "$model_segment"
 add_segment BRANCH 1 "$branch_segment"
 add_segment PATH 1 "${COLOR_PATH}${short_path}${RESET}"
+add_segment PR 0 "$pr_segment"
 add_segment CONTEXT 1 "$ctx_segment"
 add_segment COST 1 "$cost_segment"
 add_segment QUOTA_5H 1 "$rate_segment"

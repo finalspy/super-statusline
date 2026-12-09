@@ -97,6 +97,7 @@ STATUSLINE_PATH_MAX_LEN=30
 | `STATUSLINE_SHOW_BRANCH` | `1` | git branch |
 | `STATUSLINE_SHOW_GIT_STATUS` | `0` | after the branch: `*` for uncommitted or untracked files, `↑n` / `↓n` commits ahead of / behind upstream |
 | `STATUSLINE_SHOW_PATH` | `1` | current path |
+| `STATUSLINE_SHOW_PR` | `0` | open pull / merge request and its review state, e.g. `PR #8 pending` |
 | `STATUSLINE_SHOW_CONTEXT` | `1` | context bar |
 | `STATUSLINE_SHOW_COST` | `1` | session cost |
 | `STATUSLINE_SHOW_QUOTA_5H` | `1` | 5-hour quota |
