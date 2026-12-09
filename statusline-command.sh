@@ -315,19 +315,47 @@ add_segment MODEL 1 "$model_segment"
 add_segment BRANCH 1 "$branch_segment"
 add_segment PATH 1 "${COLOR_PATH}${short_path}${RESET}"
 add_segment PR 0 "$pr_segment"
+# Segments above describe the session, those below what it consumes.
+session_count=${#segments[@]}
 add_segment CONTEXT 1 "$ctx_segment"
 add_segment COST 1 "$cost_segment"
 add_segment QUOTA_5H 1 "$rate_segment"
 add_segment QUOTA_7D 1 "$week_segment"
 add_segment CACHE 0 "$cache_segment"
 
-output=""
-for seg in ${segments[@]+"${segments[@]}"}; do
-  if [ -z "$output" ]; then
-    output="$seg"
-  else
-    output="${output} ${COLOR_SEP}|${RESET} ${seg}"
-  fi
-done
+# Usage: join_segments <segment>...
+join_segments() {
+  local out="" seg
+  for seg in "$@"; do
+    out="${out:+${out} ${COLOR_SEP}|${RESET} }${seg}"
+  done
+  printf '%s' "$out"
+}
+
+session_line=$(join_segments ${segments[@]+"${segments[@]:0:$session_count}"})
+usage_line=$(join_segments ${segments[@]+"${segments[@]:$session_count}"})
+output=$(join_segments ${segments[@]+"${segments[@]}"})
+
+# Layout: "one" line (default), "two" lines, or "auto": two only when the single
+# line is wider than the terminal (COLUMNS is set by Claude Code).
+two_lines=0
+case "${STATUSLINE_LAYOUT:-one}" in
+  two) two_lines=1 ;;
+  auto)
+    case "${COLUMNS:-}" in
+      ""|*[!0-9]*) ;;
+      *)
+        shopt -s extglob
+        plain="${output//$'\033'\[*([0-9;])m/}"
+        # Claude Code keeps a few columns for its own padding.
+        [ "${#plain}" -gt $(( COLUMNS - 4 )) ] && two_lines=1
+        ;;
+    esac
+    ;;
+esac
+
+if [ "$two_lines" = "1" ] && [ -n "$session_line" ] && [ -n "$usage_line" ]; then
+  output="${session_line}"$'\n'"${usage_line}"
+fi
 
 printf '%s' "$output"

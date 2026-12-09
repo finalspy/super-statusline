@@ -105,6 +105,7 @@ STATUSLINE_PATH_MAX_LEN=30
 | `STATUSLINE_SHOW_CACHE` | `0` | prompt cache: `cache @HH:MM` (warm until then) or `cache:cold` |
 | `STATUSLINE_PATH_ABBREV` | `0` | abbreviate long paths, see below |
 | `STATUSLINE_PATH_MAX_LEN` | `40` | length above which the path is abbreviated |
+| `STATUSLINE_LAYOUT` | `one` | `one` line, `two` lines (session, then consumption), or `auto`: two only when one does not fit the terminal width |
 
 An environment variable of the same name takes precedence over the file.
 `STATUSLINE_CONFIG` points to a different file.
