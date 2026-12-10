@@ -336,9 +336,9 @@ fi
 cat <<EOF
 Saved ${config}
 
-The status line picks it up at its next refresh. In ~/.claude/settings.json the
-command must run the script, without STATUSLINE_* variables in front of it
-(they would take precedence over this file):
+The status line picks it up at its next refresh.
 
-  "statusLine": { "type": "command", "command": "${statusline}" }
+Not showing? Declare it with the installer, or check that your tool's statusLine
+command is ${statusline}, without STATUSLINE_*
+variables in front of it (they would take precedence over this file).
 EOF
