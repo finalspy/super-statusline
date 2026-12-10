@@ -194,6 +194,16 @@ check "configurator saves a custom order" \
   "STATUSLINE_SEGMENTS=cost / path" \
   "$(grep '^STATUSLINE_SEGMENTS=' "$tmp/custom.conf" 2>/dev/null)"
 
+# Full preset, keep order, 3 toggles, bars on quotas, ASCII, time left, pace,
+# Nerd Font then back, emoji, layout, save.
+printf '3\n\n\n\n\n2\n2\n2\n2\n3\nb\n2\n\n\n' | STATUSLINE_CONFIG="$tmp/display.conf" bash "$root/statusline-configure.sh" > "$tmp/display.out"
+check "configurator saves the display choices" \
+  'STATUSLINE_BARS=context quota_5h quota_7d STATUSLINE_BAR_STYLE=ascii STATUSLINE_RESET=remaining STATUSLINE_QUOTA_COLOR=pace STATUSLINE_ICONS=emoji' \
+  "$(grep -E '^STATUSLINE_(BARS|BAR_STYLE|RESET|QUOTA_COLOR|ICONS)=' "$tmp/display.conf" 2>/dev/null | paste -sd ' ' -)"
+check "choosing Nerd Font shows how to install it" \
+  "present" \
+  "$(grep -q 'font-jetbrains-mono-nerd-font' "$tmp/display.out" && echo present || echo absent)"
+
 echo q | STATUSLINE_CONFIG="$tmp/aborted.conf" bash "$root/statusline-configure.sh" > /dev/null
 check "configurator writes nothing when quit" \
   "absent" \

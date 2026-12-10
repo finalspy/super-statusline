@@ -24,8 +24,13 @@ export STATUSLINE_SHOW_GIT_STATUS=1
 export STATUSLINE_SHOW_EFFORT=1
 export STATUSLINE_PATH_ABBREV=0
 export STATUSLINE_PATH_MAX_LEN=40
+export STATUSLINE_BARS=context
+export STATUSLINE_BAR_STYLE=blocks
+export STATUSLINE_RESET=clock
+export STATUSLINE_QUOTA_COLOR=usage
+export STATUSLINE_ICONS=none
 export STATUSLINE_LAYOUT=auto
-keys="STATUSLINE_SEGMENTS STATUSLINE_SHOW_GIT_STATUS STATUSLINE_SHOW_EFFORT STATUSLINE_PATH_ABBREV STATUSLINE_PATH_MAX_LEN STATUSLINE_LAYOUT"
+keys="STATUSLINE_SEGMENTS STATUSLINE_SHOW_GIT_STATUS STATUSLINE_SHOW_EFFORT STATUSLINE_PATH_ABBREV STATUSLINE_PATH_MAX_LEN STATUSLINE_BARS STATUSLINE_BAR_STYLE STATUSLINE_RESET STATUSLINE_QUOTA_COLOR STATUSLINE_ICONS STATUSLINE_LAYOUT"
 
 # Start from the current file, so that Enter keeps what is already configured.
 if [ -f "$config" ]; then
@@ -186,30 +191,88 @@ shown() {
   [[ " ${STATUSLINE_SEGMENTS//,/ } " == *" $1 "* ]]
 }
 
-ask_layout() {
-  local current="$STATUSLINE_LAYOUT" number=3 choice
-  case "$current" in
-    one) number=1 ;;
-    two) number=2 ;;
-  esac
+# Usage: ask_choice <SETTING> <title> <value> <label> [<value> <label>]...
+# Shows every value with its preview; Enter keeps the current one.
+ask_choice() {
+  local key="STATUSLINE_$1" title="$2" current default=1 i
+  local values=() labels=()
+  shift 2
+  while [ "$#" -ge 2 ]; do
+    values+=("$1")
+    labels+=("$2")
+    shift 2
+  done
+  current="${!key}"
+  for i in "${!values[@]}"; do
+    [ "${values[$i]}" = "$current" ] && default=$(( i + 1 ))
+  done
   while true; do
-    screen "Layout"
-    for choice in "1 one line" "2 two lines" "3 auto: two lines only when the terminal is too narrow (recommended)"; do
-      echo "  ${choice%% *}) ${choice#* }"
-      case "${choice%% *}" in
-        1) export STATUSLINE_LAYOUT=one ;;
-        2) export STATUSLINE_LAYOUT=two ;;
-        3) export STATUSLINE_LAYOUT=auto ;;
-      esac
+    screen "$title"
+    for i in "${!values[@]}"; do
+      echo "  $(( i + 1 ))) ${labels[$i]}"
+      export "${key}=${values[$i]}"
       preview
       echo
     done
-    export "STATUSLINE_LAYOUT=${current}"
-    prompt "[1/2/3, q to quit, Enter = ${number}]"
-    case "${answer:-$number}" in
-      1) export STATUSLINE_LAYOUT=one; return ;;
-      2) export STATUSLINE_LAYOUT=two; return ;;
-      3) export STATUSLINE_LAYOUT=auto; return ;;
+    export "${key}=${current}"
+    prompt "[1-${#values[@]}, q to quit, Enter = ${default}]"
+    answer="${answer:-$default}"
+    case "$answer" in *[!0-9]*) continue ;; esac
+    if [ "$answer" -ge 1 ] && [ "$answer" -le "${#values[@]}" ]; then
+      export "${key}=${values[$(( answer - 1 ))]}"
+      return
+    fi
+  done
+}
+
+nerd_font_help() {
+  cat <<'EOF'
+  Nerd Font icons need a patched font, selected in your terminal.
+
+  1. Install one, for example JetBrainsMono Nerd Font:
+
+     Linux:
+       mkdir -p ~/.local/share/fonts/JetBrainsMonoNerd
+       curl -fsSL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz \
+         | tar -xJ -C ~/.local/share/fonts/JetBrainsMonoNerd
+       fc-cache -f
+
+     macOS:
+       brew install --cask font-jetbrains-mono-nerd-font
+
+     Windows (also for WSL): download it from https://www.nerdfonts.com and
+     install it on the Windows side.
+
+  2. Select "JetBrainsMono Nerd Font" in your terminal's settings
+     (VS Code / VSCodium: terminal.integrated.fontFamily).
+
+  3. Restart the terminal.
+
+  Already using Powerlevel10k with "MesloLGS NF"? You have what it takes.
+EOF
+}
+
+# Icons, with the installation steps when Nerd Font is chosen.
+ask_icons() {
+  local previous
+  while true; do
+    previous="$STATUSLINE_ICONS"
+    ask_choice ICONS "Icons" \
+      none "none" \
+      emoji "emoji (works everywhere)" \
+      nerd "Nerd Font (needs a patched font; boxes or blanks below mean it is missing)"
+    [ "$STATUSLINE_ICONS" = "nerd" ] || return 0
+    screen "Nerd Font"
+    nerd_font_help
+    echo
+    preview
+    echo
+    echo "  k) keep Nerd Font icons (they display, or I will install the font)"
+    echo "  b) back to the icon choice"
+    prompt "[k/b, q to quit, Enter = k]"
+    case "${answer:-k}" in
+      b|B) export STATUSLINE_ICONS="$previous" ;;
+      *) return 0 ;;
     esac
   done
 }
@@ -228,7 +291,26 @@ if shown path; then
     ask_path_length
   fi
 fi
-ask_layout
+if shown context || shown quota_5h || shown quota_7d; then
+  ask_choice BARS "Progress bars" \
+    context "on the context only" \
+    "context quota_5h quota_7d" "on the context and the quotas" \
+    none "no bar, percentages only"
+  if [ "$STATUSLINE_BARS" != "none" ]; then
+    ask_choice BAR_STYLE "Bar style" blocks "blocks" ascii "ASCII"
+  fi
+fi
+if shown quota_5h || shown quota_7d; then
+  ask_choice RESET "Quota renewal" clock "time of the renewal" remaining "time left"
+  ask_choice QUOTA_COLOR "Quota colors" \
+    usage "by usage: green below 50%, yellow, orange from 75%, red from 90%" \
+    pace "by pace: red when you spend faster than the window elapses"
+fi
+ask_icons
+ask_choice LAYOUT "Layout" \
+  one "one line" \
+  two "two lines" \
+  auto "auto: two lines only when the terminal is too narrow (recommended)"
 
 screen "Result"
 preview
