@@ -46,11 +46,11 @@ full='{'"$base"',"effort":{"level":"high"},
   "pr":{"number":8,"review_state":"pending"}}'
 
 check "default order" \
-  'Opus 5 (high) | [####------] 43% (200k) | 5h:18% @10:50 | 7d:41% @Sun 08:30 | $1.23 | cache @10:50' \
+  'Opus 5 (high) | ████░░░░░░ 43% (200k) | 5h:18% @10:50 | 7d:41% @Sun 08:30 | $1.23 | cache @10:50' \
   "$(render "$full" STATUSLINE_SEGMENTS='model context quota_5h quota_7d cost cache')"
 
 check "default layout without a terminal width is one line" \
-  '~/plain | PR #8 pending | Opus 5 (high) | [####------] 43% (200k) | 5h:18% @10:50 | 7d:41% @Sun 08:30 | $1.23 | cache @10:50' \
+  '~/plain | PR #8 pending | Opus 5 (high) | ████░░░░░░ 43% (200k) | 5h:18% @10:50 | 7d:41% @Sun 08:30 | $1.23 | cache @10:50' \
   "$(render "$full")"
 
 check "custom order, commas and unknown names" \
@@ -69,7 +69,7 @@ copilot='{"cwd":"'"$HOME"'/plain","model":{"id":"auto","display_name":"Copilot F
   "ai_used":{"total_nano_aiu":256188000,"formatted":"0.26"}}'
 
 check "Copilot CLI payload" \
-  '~/plain | Copilot Fusion | [#---------] 15% (200k) | 2 req, 0.26 AIU' \
+  '~/plain | Copilot Fusion | █░░░░░░░░░ 15% (200k) | 2 req, 0.26 AIU' \
   "$(render "$copilot")"
 
 # Usage: color_of <percentage>; prints the SGR parameters of the 5-hour quota.
@@ -86,6 +86,19 @@ check "color levels" \
 check "NO_COLOR removes every escape sequence" \
   "$(render "$full")" \
   "$(printf '%s' "$full" | NO_COLOR=1 bash "$root/statusline-command.sh")"
+
+check "bars on the quotas, ASCII style" \
+  '[####------] 43% (200k) | 5h [-----] 18% @10:50 | 7d [##---] 41% @Sun 08:30' \
+  "$(render "$full" STATUSLINE_SEGMENTS='context quota_5h quota_7d' STATUSLINE_BARS='context,quota_5h,quota_7d' STATUSLINE_BAR_STYLE=ascii)"
+
+check "no bar at all" \
+  '43% (200k) | 5h:18% @10:50' \
+  "$(render "$full" STATUSLINE_SEGMENTS='context quota_5h' STATUSLINE_BARS=none)"
+
+# 24 columns wide: fits in 30 only if each block counts as one column.
+check "bar glyphs count as one column, even in the C locale" \
+  '~/plain | ████░░░░░░ 43%' \
+  "$(render '{'"$base"',"context_window":{"used_percentage":43}}' STATUSLINE_SEGMENTS='path / context' COLUMNS=30 LC_ALL=C)"
 
 two='{'"$base"',"cost":{"total_cost_usd":1}}'
 

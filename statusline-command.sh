@@ -199,7 +199,29 @@ set_level_color() {
   fi
 }
 
-# Context window usage bar (only when the API has already returned a
+# Progress bars. STATUSLINE_BARS lists the segments that get one ("none" for no
+# bar); STATUSLINE_BAR_STYLE is "blocks" or "ascii".
+bar_list="${STATUSLINE_BARS:-context}"
+bar_list="${bar_list//,/ }"
+
+has_bar() {
+  [[ " $bar_list " == *" $1 "* ]]
+}
+
+# Sets $bar for a usage percentage (integer) and a width in characters.
+make_bar() {
+  local pct="$1" width="$2" filled i full="█" rest="░"
+  [ "${STATUSLINE_BAR_STYLE:-blocks}" = "ascii" ] && full="#" rest="-"
+  filled=$(( pct * width / 100 ))
+  [ "$filled" -gt "$width" ] && filled="$width"
+  bar=""
+  for (( i = 0; i < width; i++ )); do
+    if [ "$i" -lt "$filled" ]; then bar="${bar}${full}"; else bar="${bar}${rest}"; fi
+  done
+  [ "$full" = "#" ] && bar="[${bar}]"
+}
+
+# Context window usage (only when the API has already returned a
 # percentage; null happens at session start and right after /compact).
 ctx_segment=""
 if [ -n "$ctx_pct" ]; then
@@ -210,17 +232,6 @@ if [ -n "$ctx_pct" ]; then
   ctx_int=$(LC_ALL=C /usr/bin/printf '%.0f' "$ctx_pct" 2>/dev/null)
   [ -z "$ctx_int" ] && ctx_int=0
   set_level_color "$ctx_int"
-
-  bar_width=10
-  filled=$(( ctx_int * bar_width / 100 ))
-  [ "$filled" -gt "$bar_width" ] && filled="$bar_width"
-  empty=$(( bar_width - filled ))
-
-  bar=""
-  i=0
-  while [ "$i" -lt "$filled" ]; do bar="${bar}#"; i=$((i + 1)); done
-  i=0
-  while [ "$i" -lt "$empty" ]; do bar="${bar}-"; i=$((i + 1)); done
 
   # Window size of the model, e.g. (200k) or (1M); omitted when absent.
   ctx_label=""
@@ -235,7 +246,13 @@ if [ -n "$ctx_pct" ]; then
       ;;
   esac
 
-  ctx_segment="${level_color}[${bar}] ${ctx_int}%${ctx_label}${RESET}"
+  ctx_text="${ctx_int}%${ctx_label}"
+  if has_bar context; then
+    make_bar "$ctx_int" 10
+    ctx_text="${bar} ${ctx_text}"
+  fi
+
+  ctx_segment="${level_color}${ctx_text}${RESET}"
 fi
 
 # Session cost: Claude Code sends an estimate in USD; Copilot CLI sends premium
@@ -260,13 +277,18 @@ fi
 
 # Claude.ai rate-limit usage, 5-hour and 7-day windows (Pro/Max subscribers
 # only; each window is absent independently).
-# Usage: quota_segment <label> <used_percentage> <resets_at> <date format>
+# Usage: quota_segment <name> <label> <used_percentage> <resets_at> <date format>
 quota_segment() {
-  local label="$1" pct="$2" reset="$3" fmt="$4" pct_int text when
+  local name="$1" label="$2" pct="$3" reset="$4" fmt="$5" pct_int text when
   [ -n "$pct" ] || return 0
   pct_int=$(LC_ALL=C /usr/bin/printf '%.0f' "$pct" 2>/dev/null)
   [ -z "$pct_int" ] && pct_int=0
-  text="${label}:${pct_int}%"
+  if has_bar "$name"; then
+    make_bar "$pct_int" 5
+    text="${label} ${bar} ${pct_int}%"
+  else
+    text="${label}:${pct_int}%"
+  fi
   set_level_color "$pct_int"
   # Window renewal time (epoch seconds, shown in local time). Only digits are
   # accepted before calling date. GNU date uses -d @N, BSD/macOS date uses -r N.
@@ -281,8 +303,8 @@ quota_segment() {
   printf '%s' "${level_color}${text}${RESET}"
 }
 
-rate_segment=$(quota_segment "5h" "$rate5h" "$reset5h" "%H:%M")
-week_segment=$(quota_segment "7d" "$rate7d" "$reset7d" "%a %H:%M")
+rate_segment=$(quota_segment quota_5h "5h" "$rate5h" "$reset5h" "%H:%M")
+week_segment=$(quota_segment quota_7d "7d" "$rate7d" "$reset7d" "%a %H:%M")
 
 # Prompt cache: until when it stays warm. Once cold, the next
 # request pays to write the whole context again.
@@ -370,6 +392,10 @@ case "${STATUSLINE_LAYOUT:-auto}" in
       *)
         shopt -s extglob
         plain="${single//$'\033'\[*([0-9;])m/}"
+        # Count each multi-byte glyph as one column, whatever the locale.
+        for glyph in "█" "░" "↑" "↓" "→"; do
+          plain="${plain//$glyph/x}"
+        done
         # Claude Code keeps a few columns for its own padding.
         [ "${#plain}" -gt $(( COLUMNS - 4 )) ] && output="$broken"
         ;;
