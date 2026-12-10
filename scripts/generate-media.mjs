@@ -211,20 +211,29 @@ function install() {
     show(0.8);
   };
 
-  // Run the real installer against the demo HOME, from this checkout.
-  const output = execFileSync("bash", [join(root, "install.sh"), "--claude", "--no-configure"], {
-    env: { ...env, STATUSLINE_BASE_URL: `file://${root}` },
+  // Run the real installer against the demo HOME, from this checkout, answering
+  // its two questions: tools 1 and 2, no configurator.
+  mkdirSync(join(home, ".copilot"), { recursive: true });
+  const answers = join(home, "answers");
+  writeFileSync(answers, "1 2\nn\n");
+  const output = execFileSync("bash", [join(root, "install.sh")], {
+    env: { ...env, STATUSLINE_BASE_URL: `file://${root}`, STATUSLINE_TTY: answers },
     encoding: "utf8",
-  }).replaceAll(home, "~");
+  })
+    .replaceAll(home, "~")
+    // Answers read from a file are not echoed: show what a user would type.
+    .replace(/(Numbers, separated by spaces[^:]*: )/, "$11 2\n")
+    .replace("Run the configurator now? [Y/n] ", "Run the configurator now? [Y/n] n\n");
 
-  say("Install: one command");
+  say("Install: one command, then follow the steps");
   type("curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash");
   for (const line of output.trimEnd().split("\n")) {
     screen.push(line);
-    show(0.4);
+    // Leave time to read the question about tools.
+    show(line.startsWith("Numbers") ? 2.5 : 0.35);
   }
-  show(2.5);
-  screen.push("");
+  show(3);
+  screen.length = 0;
   say("Restart the tool");
   type("claude");
   screen.push(rule, "> ", rule, ...statusLine(claudeSession, { STATUSLINE_LAYOUT: "two" }).split("\n"));

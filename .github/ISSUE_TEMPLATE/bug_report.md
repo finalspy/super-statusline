@@ -9,7 +9,7 @@ labels: bug
 
 **Environment**
 
-- Tool and version (Claude Code or Copilot CLI):
+- Tool and version (Claude Code, Copilot CLI or Droid):
 - Operating system and `bash --version`:
 - super-statusline version (release number):
 

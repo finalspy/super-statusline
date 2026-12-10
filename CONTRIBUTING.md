@@ -33,6 +33,24 @@ shellcheck statusline-command.sh statusline-configure.sh install.sh tests/run.sh
 with type `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `chore` or `ci`.
 They decide the version number and become the release notes.
 
+## Supporting a tool
+
+A tool can be supported if it runs a command of the user's, sends it session data
+on stdin and displays its output. To add or verify one:
+
+1. Capture what it really sends, by putting `tee` in front of the script in its
+   status line command:
+
+   ```
+   tee ~/statusline-capture.json | ~/.claude/scripts/statusline-command.sh
+   ```
+
+2. Send a message or two in the tool, then look at `~/statusline-capture.json`.
+3. Attach it to an issue **after removing personal data** (paths, user name,
+   session ids), or map its fields in the `jq` call of `statusline-command.sh`
+   and add a test with a trimmed copy of the payload.
+4. Restore the original command and delete the capture.
+
 ## Ground rules for the script
 
 - One `jq` call: the status line is refreshed constantly.

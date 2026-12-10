@@ -1,8 +1,12 @@
 # super-statusline
 
-A configurable status line for [Claude Code](https://claude.com/claude-code) and
-[GitHub Copilot CLI](https://github.com/github/copilot-cli): where you are, what
-state your repository is in, and **what the session is actually consuming**.
+A configurable status line for [Claude Code](https://claude.com/claude-code),
+[GitHub Copilot CLI](https://github.com/github/copilot-cli) and, experimentally,
+[Factory Droid](https://factory.ai): where you are, what state your repository is
+in, and **what the session is actually consuming**.
+
+**[Install](#install)** · **[Supported tools](#supported-tools)** ·
+**[Configure](#configuration)** · **[Segments](#segments)**
 
 ![The status line under Claude Code and under GitHub Copilot CLI: path, git branch and pull request on the first line; model, context bar, quotas and cost on the second.](docs/media/overview.svg)
 
@@ -11,7 +15,7 @@ state your repository is in, and **what the session is actually consuming**.
 - **Your order**: one setting picks the segments, their order and the line breaks.
 - **Colors that warn you**: green, yellow, orange then red as context and quotas
   fill up.
-- **One-command install**, then an interactive configurator with a live preview:
+- **One-command guided install**, then an interactive configurator with a live preview:
   bars, icons (emoji or Nerd Font), presets.
 - **Fits the terminal**: one line when there is room, two when there is not.
 - **Plain bash**: `bash`, `jq` and `git`, nothing else.
@@ -27,9 +31,36 @@ It is also a teaching tool: a bar that turns yellow and then red teaches you,
 within a few sessions, to split the work up, to start a fresh session at the
 right moment, and to `/compact` before you are forced to.
 
+## Supported tools
+
+| Tool | Status | What you get |
+|---|---|---|
+| Claude Code | ✅ supported | every segment |
+| GitHub Copilot CLI | ✅ supported | path, git, model, context, cost as premium requests and AI units ([details](#what-differs-under-copilot-cli)) |
+| Factory Droid | 🧪 experimental | declared by the installer, not yet tested against a real session ([details](#factory-droid-experimental)) |
+
+### Why not the others?
+
+This status line is a script: the tool has to **run a command of yours, send it
+the session data and display what it prints**. A tool without that hook cannot be
+supported from the outside, whatever we write here. State as of December 2026,
+from their documentation:
+
+| Tool | Why it is not supported |
+|---|---|
+| OpenAI Codex CLI | its footer only offers a list of built-in items to pick from |
+| Gemini CLI | its footer items can only be shown or hidden |
+| Kiro CLI | no custom status line setting documented |
+| Aider | no status line option |
+| OpenCode | no custom status line found in its configuration documentation |
+| Qwen Code, Cursor CLI | not confirmed either way: their documentation could not be checked |
+
+If one of them gains such a hook, or you know we missed it,
+[open an issue](https://github.com/finalspy/super-statusline/issues/new/choose).
+
 ## Install
 
-![Animated screencast of the installation: one command downloads the scripts and declares the status line, then Claude Code shows it.](docs/media/install.svg)
+![Animated screencast of the installation: one command, choose the tools from a list, three steps, then the status line appears.](docs/media/install.svg)
 
 **Requirements**: `bash`, `curl`, `jq`, `git`.
 
@@ -37,25 +68,27 @@ right moment, and to `/compact` before you are forced to.
 curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash
 ```
 
-The installer:
+It guides you through it:
 
-- downloads the scripts into `~/.claude/scripts/` (just a folder: Claude Code does
-  not need to be installed);
-- declares the status line for Claude Code and/or Copilot CLI, whichever it
-  finds, keeping your other settings and a `.bak` of the file;
-- leaves an existing status line alone unless you pass `--force`;
-- offers to run the [configurator](#configurator).
+1. **Pick your tools** from a list; those found on your machine are preselected,
+   so Enter is usually enough.
+2. It **downloads the scripts** into `~/.claude/scripts/` (just a folder: Claude
+   Code does not need to be installed).
+3. It **declares the status line** in each tool's settings, keeping your other
+   settings and a `.bak` of the file. An existing status line is left alone
+   unless you pass `--force`.
+4. It offers to run the [configurator](#configurator).
 
-Then restart the tool. Run the same command again to update.
+Then restart your tool. Run the same command again to update, or to add a tool.
 
-To choose the tool yourself, or to skip the questions:
+To skip the question about tools:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh |
   bash -s -- --copilot --no-configure
 ```
 
-Options: `--claude`, `--copilot`, `--force`, `--no-configure`.
+Options: `--claude`, `--copilot`, `--droid`, `--force`, `--no-configure`.
 
 ### By hand
 
@@ -72,7 +105,8 @@ done
 
 2. Add the `statusLine` key to the settings file of your tool, keeping its other
    keys: `~/.claude/settings.json` for Claude Code (or a project's
-   `.claude/settings.json`), `~/.copilot/settings.json` for Copilot CLI.
+   `.claude/settings.json`), `~/.copilot/settings.json` for Copilot CLI. Droid
+   takes a [different shape](#factory-droid-experimental).
 
 ```json
 {
@@ -107,6 +141,42 @@ Checked with version 1.0.124:
 - `cost` shows premium requests and AI units, e.g. `2 req, 0.26 AIU`;
 - `quota_5h`, `quota_7d`, `cache`, `pr` and the reasoning effort are not shown:
   Copilot does not send that data.
+
+### Factory Droid (experimental)
+
+Droid can run a status line command, but its documentation does not say what data
+it sends. Until it has been tested against a real session, expect the path and git
+segments to work and others to be missing.
+
+1. Install Droid and sign in, following
+   [Factory's quickstart](https://docs.factory.com/droid-cli/quickstart):
+
+```sh
+curl -fsSL https://app.factory.ai/cli | sh
+droid
+```
+
+2. Install the status line for it:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh |
+  bash -s -- --droid
+```
+
+   which writes this to `~/.factory/settings.json`, with your home directory
+   spelled out:
+
+```json
+{
+  "statusLine": {
+    "command": "/home/you/.claude/scripts/statusline-command.sh",
+    "maxRows": 2
+  }
+}
+```
+
+3. Restart Droid. To help finish the support,
+   [send us what Droid sends](CONTRIBUTING.md#supporting-a-tool).
 
 ## Segments
 

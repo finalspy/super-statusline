@@ -18,8 +18,8 @@ tools.
 
 ## Supported environments
 
-Terminals with ANSI color support, under Claude Code or GitHub Copilot CLI. The
-automated tests run on Linux and macOS.
+Terminals with ANSI color support, under Claude Code or GitHub Copilot CLI
+(Factory Droid is experimental). The automated tests run on Linux and macOS.
 
 ## Known limitations
 

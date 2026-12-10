@@ -1,173 +1,492 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="347" viewBox="0 0 940 347" role="img" aria-label="Installation">
-<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-size:14px}@keyframes f0{0.000%{visibility:visible}7.648%{visibility:hidden}}.f0{visibility:hidden;animation:f0 15.7s step-end infinite}@keyframes f1{0%{visibility:hidden}7.648%{visibility:visible}8.094%{visibility:hidden}}.f1{visibility:hidden;animation:f1 15.7s step-end infinite}@keyframes f2{0%{visibility:hidden}8.094%{visibility:visible}8.540%{visibility:hidden}}.f2{visibility:hidden;animation:f2 15.7s step-end infinite}@keyframes f3{0%{visibility:hidden}8.540%{visibility:visible}8.987%{visibility:hidden}}.f3{visibility:hidden;animation:f3 15.7s step-end infinite}@keyframes f4{0%{visibility:hidden}8.987%{visibility:visible}9.433%{visibility:hidden}}.f4{visibility:hidden;animation:f4 15.7s step-end infinite}@keyframes f5{0%{visibility:hidden}9.433%{visibility:visible}9.879%{visibility:hidden}}.f5{visibility:hidden;animation:f5 15.7s step-end infinite}@keyframes f6{0%{visibility:hidden}9.879%{visibility:visible}10.325%{visibility:hidden}}.f6{visibility:hidden;animation:f6 15.7s step-end infinite}@keyframes f7{0%{visibility:hidden}10.325%{visibility:visible}10.771%{visibility:hidden}}.f7{visibility:hidden;animation:f7 15.7s step-end infinite}@keyframes f8{0%{visibility:hidden}10.771%{visibility:visible}11.217%{visibility:hidden}}.f8{visibility:hidden;animation:f8 15.7s step-end infinite}@keyframes f9{0%{visibility:hidden}11.217%{visibility:visible}11.663%{visibility:hidden}}.f9{visibility:hidden;animation:f9 15.7s step-end infinite}@keyframes f10{0%{visibility:hidden}11.663%{visibility:visible}12.110%{visibility:hidden}}.f10{visibility:hidden;animation:f10 15.7s step-end infinite}@keyframes f11{0%{visibility:hidden}12.110%{visibility:visible}12.556%{visibility:hidden}}.f11{visibility:hidden;animation:f11 15.7s step-end infinite}@keyframes f12{0%{visibility:hidden}12.556%{visibility:visible}13.002%{visibility:hidden}}.f12{visibility:hidden;animation:f12 15.7s step-end infinite}@keyframes f13{0%{visibility:hidden}13.002%{visibility:visible}13.448%{visibility:hidden}}.f13{visibility:hidden;animation:f13 15.7s step-end infinite}@keyframes f14{0%{visibility:hidden}13.448%{visibility:visible}13.894%{visibility:hidden}}.f14{visibility:hidden;animation:f14 15.7s step-end infinite}@keyframes f15{0%{visibility:hidden}13.894%{visibility:visible}14.340%{visibility:hidden}}.f15{visibility:hidden;animation:f15 15.7s step-end infinite}@keyframes f16{0%{visibility:hidden}14.340%{visibility:visible}14.786%{visibility:hidden}}.f16{visibility:hidden;animation:f16 15.7s step-end infinite}@keyframes f17{0%{visibility:hidden}14.786%{visibility:visible}19.885%{visibility:hidden}}.f17{visibility:hidden;animation:f17 15.7s step-end infinite}@keyframes f18{0%{visibility:hidden}19.885%{visibility:visible}22.435%{visibility:hidden}}.f18{visibility:hidden;animation:f18 15.7s step-end infinite}@keyframes f19{0%{visibility:hidden}22.435%{visibility:visible}24.984%{visibility:hidden}}.f19{visibility:hidden;animation:f19 15.7s step-end infinite}@keyframes f20{0%{visibility:hidden}24.984%{visibility:visible}27.533%{visibility:hidden}}.f20{visibility:hidden;animation:f20 15.7s step-end infinite}@keyframes f21{0%{visibility:hidden}27.533%{visibility:visible}30.083%{visibility:hidden}}.f21{visibility:hidden;animation:f21 15.7s step-end infinite}@keyframes f22{0%{visibility:hidden}30.083%{visibility:visible}32.632%{visibility:hidden}}.f22{visibility:hidden;animation:f22 15.7s step-end infinite}@keyframes f23{0%{visibility:hidden}32.632%{visibility:visible}48.566%{visibility:hidden}}.f23{visibility:hidden;animation:f23 15.7s step-end infinite}@keyframes f24{0%{visibility:hidden}48.566%{visibility:visible}56.214%{visibility:hidden}}.f24{visibility:hidden;animation:f24 15.7s step-end infinite}@keyframes f25{0%{visibility:hidden}56.214%{visibility:visible}56.660%{visibility:hidden}}.f25{visibility:hidden;animation:f25 15.7s step-end infinite}@keyframes f26{0%{visibility:hidden}56.660%{visibility:visible}61.759%{visibility:hidden}}.f26{visibility:hidden;animation:f26 15.7s step-end infinite}@keyframes f27{0%{visibility:hidden}61.759%{visibility:visible}100%{visibility:visible}}.f27{visibility:hidden;animation:f27 15.7s step-end infinite}</style>
-<rect width="940" height="347" rx="8" fill="#1e1e2e"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="537" viewBox="0 0 940 537" role="img" aria-label="Installation">
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-size:14px}@keyframes f0{0.000%{visibility:visible}4.920%{visibility:hidden}}.f0{visibility:hidden;animation:f0 24.4s step-end infinite}@keyframes f1{0%{visibility:hidden}4.920%{visibility:visible}5.207%{visibility:hidden}}.f1{visibility:hidden;animation:f1 24.4s step-end infinite}@keyframes f2{0%{visibility:hidden}5.207%{visibility:visible}5.494%{visibility:hidden}}.f2{visibility:hidden;animation:f2 24.4s step-end infinite}@keyframes f3{0%{visibility:hidden}5.494%{visibility:visible}5.781%{visibility:hidden}}.f3{visibility:hidden;animation:f3 24.4s step-end infinite}@keyframes f4{0%{visibility:hidden}5.781%{visibility:visible}6.068%{visibility:hidden}}.f4{visibility:hidden;animation:f4 24.4s step-end infinite}@keyframes f5{0%{visibility:hidden}6.068%{visibility:visible}6.355%{visibility:hidden}}.f5{visibility:hidden;animation:f5 24.4s step-end infinite}@keyframes f6{0%{visibility:hidden}6.355%{visibility:visible}6.642%{visibility:hidden}}.f6{visibility:hidden;animation:f6 24.4s step-end infinite}@keyframes f7{0%{visibility:hidden}6.642%{visibility:visible}6.929%{visibility:hidden}}.f7{visibility:hidden;animation:f7 24.4s step-end infinite}@keyframes f8{0%{visibility:hidden}6.929%{visibility:visible}7.216%{visibility:hidden}}.f8{visibility:hidden;animation:f8 24.4s step-end infinite}@keyframes f9{0%{visibility:hidden}7.216%{visibility:visible}7.503%{visibility:hidden}}.f9{visibility:hidden;animation:f9 24.4s step-end infinite}@keyframes f10{0%{visibility:hidden}7.503%{visibility:visible}7.790%{visibility:hidden}}.f10{visibility:hidden;animation:f10 24.4s step-end infinite}@keyframes f11{0%{visibility:hidden}7.790%{visibility:visible}8.077%{visibility:hidden}}.f11{visibility:hidden;animation:f11 24.4s step-end infinite}@keyframes f12{0%{visibility:hidden}8.077%{visibility:visible}8.364%{visibility:hidden}}.f12{visibility:hidden;animation:f12 24.4s step-end infinite}@keyframes f13{0%{visibility:hidden}8.364%{visibility:visible}8.651%{visibility:hidden}}.f13{visibility:hidden;animation:f13 24.4s step-end infinite}@keyframes f14{0%{visibility:hidden}8.651%{visibility:visible}8.938%{visibility:hidden}}.f14{visibility:hidden;animation:f14 24.4s step-end infinite}@keyframes f15{0%{visibility:hidden}8.938%{visibility:visible}9.225%{visibility:hidden}}.f15{visibility:hidden;animation:f15 24.4s step-end infinite}@keyframes f16{0%{visibility:hidden}9.225%{visibility:visible}9.512%{visibility:hidden}}.f16{visibility:hidden;animation:f16 24.4s step-end infinite}@keyframes f17{0%{visibility:hidden}9.512%{visibility:visible}12.792%{visibility:hidden}}.f17{visibility:hidden;animation:f17 24.4s step-end infinite}@keyframes f18{0%{visibility:hidden}12.792%{visibility:visible}14.227%{visibility:hidden}}.f18{visibility:hidden;animation:f18 24.4s step-end infinite}@keyframes f19{0%{visibility:hidden}14.227%{visibility:visible}15.662%{visibility:hidden}}.f19{visibility:hidden;animation:f19 24.4s step-end infinite}@keyframes f20{0%{visibility:hidden}15.662%{visibility:visible}17.097%{visibility:hidden}}.f20{visibility:hidden;animation:f20 24.4s step-end infinite}@keyframes f21{0%{visibility:hidden}17.097%{visibility:visible}18.532%{visibility:hidden}}.f21{visibility:hidden;animation:f21 24.4s step-end infinite}@keyframes f22{0%{visibility:hidden}18.532%{visibility:visible}19.967%{visibility:hidden}}.f22{visibility:hidden;animation:f22 24.4s step-end infinite}@keyframes f23{0%{visibility:hidden}19.967%{visibility:visible}21.402%{visibility:hidden}}.f23{visibility:hidden;animation:f23 24.4s step-end infinite}@keyframes f24{0%{visibility:hidden}21.402%{visibility:visible}22.837%{visibility:hidden}}.f24{visibility:hidden;animation:f24 24.4s step-end infinite}@keyframes f25{0%{visibility:hidden}22.837%{visibility:visible}24.272%{visibility:hidden}}.f25{visibility:hidden;animation:f25 24.4s step-end infinite}@keyframes f26{0%{visibility:hidden}24.272%{visibility:visible}34.522%{visibility:hidden}}.f26{visibility:hidden;animation:f26 24.4s step-end infinite}@keyframes f27{0%{visibility:hidden}34.522%{visibility:visible}35.957%{visibility:hidden}}.f27{visibility:hidden;animation:f27 24.4s step-end infinite}@keyframes f28{0%{visibility:hidden}35.957%{visibility:visible}37.392%{visibility:hidden}}.f28{visibility:hidden;animation:f28 24.4s step-end infinite}@keyframes f29{0%{visibility:hidden}37.392%{visibility:visible}38.827%{visibility:hidden}}.f29{visibility:hidden;animation:f29 24.4s step-end infinite}@keyframes f30{0%{visibility:hidden}38.827%{visibility:visible}40.262%{visibility:hidden}}.f30{visibility:hidden;animation:f30 24.4s step-end infinite}@keyframes f31{0%{visibility:hidden}40.262%{visibility:visible}41.697%{visibility:hidden}}.f31{visibility:hidden;animation:f31 24.4s step-end infinite}@keyframes f32{0%{visibility:hidden}41.697%{visibility:visible}43.132%{visibility:hidden}}.f32{visibility:hidden;animation:f32 24.4s step-end infinite}@keyframes f33{0%{visibility:hidden}43.132%{visibility:visible}44.567%{visibility:hidden}}.f33{visibility:hidden;animation:f33 24.4s step-end infinite}@keyframes f34{0%{visibility:hidden}44.567%{visibility:visible}46.002%{visibility:hidden}}.f34{visibility:hidden;animation:f34 24.4s step-end infinite}@keyframes f35{0%{visibility:hidden}46.002%{visibility:visible}47.437%{visibility:hidden}}.f35{visibility:hidden;animation:f35 24.4s step-end infinite}@keyframes f36{0%{visibility:hidden}47.437%{visibility:visible}48.872%{visibility:hidden}}.f36{visibility:hidden;animation:f36 24.4s step-end infinite}@keyframes f37{0%{visibility:hidden}48.872%{visibility:visible}50.308%{visibility:hidden}}.f37{visibility:hidden;animation:f37 24.4s step-end infinite}@keyframes f38{0%{visibility:hidden}50.308%{visibility:visible}51.743%{visibility:hidden}}.f38{visibility:hidden;animation:f38 24.4s step-end infinite}@keyframes f39{0%{visibility:hidden}51.743%{visibility:visible}53.178%{visibility:hidden}}.f39{visibility:hidden;animation:f39 24.4s step-end infinite}@keyframes f40{0%{visibility:hidden}53.178%{visibility:visible}54.613%{visibility:hidden}}.f40{visibility:hidden;animation:f40 24.4s step-end infinite}@keyframes f41{0%{visibility:hidden}54.613%{visibility:visible}66.913%{visibility:hidden}}.f41{visibility:hidden;animation:f41 24.4s step-end infinite}@keyframes f42{0%{visibility:hidden}66.913%{visibility:visible}71.833%{visibility:hidden}}.f42{visibility:hidden;animation:f42 24.4s step-end infinite}@keyframes f43{0%{visibility:hidden}71.833%{visibility:visible}72.120%{visibility:hidden}}.f43{visibility:hidden;animation:f43 24.4s step-end infinite}@keyframes f44{0%{visibility:hidden}72.120%{visibility:visible}75.400%{visibility:hidden}}.f44{visibility:hidden;animation:f44 24.4s step-end infinite}@keyframes f45{0%{visibility:hidden}75.400%{visibility:visible}100%{visibility:visible}}.f45{visibility:hidden;animation:f45 24.4s step-end infinite}</style>
+<rect width="940" height="537" rx="8" fill="#1e1e2e"/>
 <circle cx="18" cy="15" r="5" fill="#f38ba8"/><circle cx="36" cy="15" r="5" fill="#f9e2af"/><circle cx="54" cy="15" r="5" fill="#a6e3a1"/>
 <text x="470" y="19" text-anchor="middle" fill="#9399b2">Installation</text>
 <g class="f0">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 </g>
 <g class="f1">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="25.2">$ █</tspan></text>
 </g>
 <g class="f2">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="75.6">$ curl -█</tspan></text>
 </g>
 <g class="f3">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="126.0">$ curl -fsSL h█</tspan></text>
 </g>
 <g class="f4">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="176.4">$ curl -fsSL https:/█</tspan></text>
 </g>
 <g class="f5">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="226.8">$ curl -fsSL https://raw.g█</tspan></text>
 </g>
 <g class="f6">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="277.2">$ curl -fsSL https://raw.githubu█</tspan></text>
 </g>
 <g class="f7">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="327.6">$ curl -fsSL https://raw.githubusercon█</tspan></text>
 </g>
 <g class="f8">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">$ curl -fsSL https://raw.githubusercontent.c█</tspan></text>
 </g>
 <g class="f9">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">$ curl -fsSL https://raw.githubusercontent.com/fin█</tspan></text>
 </g>
 <g class="f10">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="478.8">$ curl -fsSL https://raw.githubusercontent.com/finalspy/█</tspan></text>
 </g>
 <g class="f11">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="529.2">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-█</tspan></text>
 </g>
 <g class="f12">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="579.6">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-status█</tspan></text>
 </g>
 <g class="f13">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="630.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/m█</tspan></text>
 </g>
 <g class="f14">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="680.4">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/in█</tspan></text>
 </g>
 <g class="f15">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="730.8">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.█</tspan></text>
 </g>
 <g class="f16">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="781.2">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | b█</tspan></text>
 </g>
 <g class="f17">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
 </g>
 <g class="f18">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
-<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
 </g>
 <g class="f19">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
-<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
-<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
 </g>
 <g class="f20">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
-<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
-<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
-<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="907.2">Claude Code: status line declared in ~/.claude/settings.json (previous version: ~/.claude/settings.json.bak)</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
 </g>
 <g class="f21">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
-<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
-<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
-<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="907.2">Claude Code: status line declared in ~/.claude/settings.json (previous version: ~/.claude/settings.json.bak)</tspan></text>
-<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="487.2">To customise it: ~/.claude/scripts/statusline-configure.sh</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
 </g>
 <g class="f22">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
-<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
-<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
-<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="907.2">Claude Code: status line declared in ~/.claude/settings.json (previous version: ~/.claude/settings.json.bak)</tspan></text>
-<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="487.2">To customise it: ~/.claude/scripts/statusline-configure.sh</tspan></text>
-<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="386.4">Done. Restart the tool to see the status line.</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
 </g>
 <g class="f23">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
-<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
-<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
-<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="907.2">Claude Code: status line declared in ~/.claude/settings.json (previous version: ~/.claude/settings.json.bak)</tspan></text>
-<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="487.2">To customise it: ~/.claude/scripts/statusline-configure.sh</tspan></text>
-<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="386.4">Done. Restart the tool to see the status line.</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
+<text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
 </g>
 <g class="f24">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
-<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
-<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
-<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="907.2">Claude Code: status line declared in ~/.claude/settings.json (previous version: ~/.claude/settings.json.bak)</tspan></text>
-<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="487.2">To customise it: ~/.claude/scripts/statusline-configure.sh</tspan></text>
-<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="386.4">Done. Restart the tool to see the status line.</tspan></text>
-<text y="191" xml:space="preserve"></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="151.2"># Restart the tool</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
+<text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
 </g>
 <g class="f25">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
-<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
-<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
-<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="907.2">Claude Code: status line declared in ~/.claude/settings.json (previous version: ~/.claude/settings.json.bak)</tspan></text>
-<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="487.2">To customise it: ~/.claude/scripts/statusline-configure.sh</tspan></text>
-<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="386.4">Done. Restart the tool to see the status line.</tspan></text>
-<text y="191" xml:space="preserve"></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="151.2"># Restart the tool</tspan></text>
-<text y="229" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="25.2">$ █</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
+<text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="229" xml:space="preserve"></text>
 </g>
 <g class="f26">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
-<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
-<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
-<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="907.2">Claude Code: status line declared in ~/.claude/settings.json (previous version: ~/.claude/settings.json.bak)</tspan></text>
-<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="487.2">To customise it: ~/.claude/scripts/statusline-configure.sh</tspan></text>
-<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="386.4">Done. Restart the tool to see the status line.</tspan></text>
-<text y="191" xml:space="preserve"></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="151.2"># Restart the tool</tspan></text>
-<text y="229" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="67.2">$ claude</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
+<text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="229" xml:space="preserve"></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
 </g>
 <g class="f27">
-<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="184.8"># Install: one command</tspan></text>
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
 <text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
-<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
-<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
-<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="907.2">Claude Code: status line declared in ~/.claude/settings.json (previous version: ~/.claude/settings.json.bak)</tspan></text>
-<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="487.2">To customise it: ~/.claude/scripts/statusline-configure.sh</tspan></text>
-<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="386.4">Done. Restart the tool to see the status line.</tspan></text>
-<text y="191" xml:space="preserve"></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="151.2"># Restart the tool</tspan></text>
-<text y="229" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="67.2">$ claude</tspan></text>
-<text y="248" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="907.2">────────────────────────────────────────────────────────────────────────────────────────────────────────────</tspan></text>
-<text y="267" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="16.8">&gt; </tspan></text>
-<text y="286" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="907.2">────────────────────────────────────────────────────────────────────────────────────────────────────────────</tspan></text>
-<text y="305" xml:space="preserve"><tspan x="16.0" fill="#8fc878" textLength="142.8">~/projects/my-app</tspan><tspan x="158.8" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="167.2" fill="#9399b2" textLength="8.4">|</tspan><tspan x="175.6" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="184.0" fill="#dcb35c" textLength="75.6">develop *</tspan><tspan x="259.6" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="268.0" fill="#9399b2" textLength="8.4">|</tspan><tspan x="276.4" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="284.8" fill="#dcb35c" textLength="109.2">PR #8 pending</tspan></text>
-<text y="324" xml:space="preserve"><tspan x="16.0" fill="#62c4d0" textLength="109.2">Opus 5 (high)</tspan><tspan x="125.2" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="133.6" fill="#9399b2" textLength="8.4">|</tspan><tspan x="142.0" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="150.4" fill="#8fc878" textLength="176.4">████░░░░░░ 43% (200k)</tspan><tspan x="326.8" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="335.2" fill="#9399b2" textLength="8.4">|</tspan><tspan x="343.6" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="352.0" fill="#8fc878" textLength="109.2">5h:18% @14:30</tspan><tspan x="461.2" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="469.6" fill="#9399b2" textLength="8.4">|</tspan><tspan x="478.0" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="486.4" fill="#fa9a50" textLength="142.8">7d:83% @Sun 09:00</tspan><tspan x="629.2" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="637.6" fill="#9399b2" textLength="8.4">|</tspan><tspan x="646.0" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="654.4" fill="#c792ea" textLength="42.0">$1.23</tspan><tspan x="696.4" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="704.8" fill="#9399b2" textLength="8.4">|</tspan><tspan x="713.2" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="721.6" fill="#74a8f0" textLength="100.8">cache @13:30</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
+<text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="229" xml:space="preserve"></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="267" xml:space="preserve"></text>
+</g>
+<g class="f28">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
+<text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="229" xml:space="preserve"></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="267" xml:space="preserve"></text>
+<text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
+</g>
+<g class="f29">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
+<text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="229" xml:space="preserve"></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="267" xml:space="preserve"></text>
+<text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
+<text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
+</g>
+<g class="f30">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
+<text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="229" xml:space="preserve"></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="267" xml:space="preserve"></text>
+<text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
+<text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
+<text y="324" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="445.2">  Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
+</g>
+<g class="f31">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
+<text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="229" xml:space="preserve"></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="267" xml:space="preserve"></text>
+<text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
+<text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
+<text y="324" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="445.2">  Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
+<text y="343" xml:space="preserve"></text>
+</g>
+<g class="f32">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
+<text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="229" xml:space="preserve"></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="267" xml:space="preserve"></text>
+<text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
+<text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
+<text y="324" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="445.2">  Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
+<text y="343" xml:space="preserve"></text>
+<text y="362" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="277.2">Step 2/3: declare the status line</tspan></text>
+</g>
+<g class="f33">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
+<text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="229" xml:space="preserve"></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="267" xml:space="preserve"></text>
+<text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
+<text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
+<text y="324" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="445.2">  Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
+<text y="343" xml:space="preserve"></text>
+<text y="362" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="277.2">Step 2/3: declare the status line</tspan></text>
+<text y="381" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="823.2">  Claude Code: declared in ~/.claude/settings.json (previous version: ~/.claude/settings.json.bak)</tspan></text>
+</g>
+<g class="f34">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
+<text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="229" xml:space="preserve"></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="267" xml:space="preserve"></text>
+<text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
+<text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
+<text y="324" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="445.2">  Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
+<text y="343" xml:space="preserve"></text>
+<text y="362" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="277.2">Step 2/3: declare the status line</tspan></text>
+<text y="381" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="823.2">  Claude Code: declared in ~/.claude/settings.json (previous version: ~/.claude/settings.json.bak)</tspan></text>
+<text y="400" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="840.0">  Copilot CLI: declared in ~/.copilot/settings.json (previous version: ~/.copilot/settings.json.bak)</tspan></text>
+</g>
+<g class="f35">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
+<text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="229" xml:space="preserve"></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="267" xml:space="preserve"></text>
+<text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
+<text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
+<text y="324" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="445.2">  Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
+<text y="343" xml:space="preserve"></text>
+<text y="362" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="277.2">Step 2/3: declare the status line</tspan></text>
+<text y="381" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="823.2">  Claude Code: declared in ~/.claude/settings.json (previous version: ~/.claude/settings.json.bak)</tspan></text>
+<text y="400" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="840.0">  Copilot CLI: declared in ~/.copilot/settings.json (previous version: ~/.copilot/settings.json.bak)</tspan></text>
+<text y="419" xml:space="preserve"></text>
+</g>
+<g class="f36">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
+<text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="229" xml:space="preserve"></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="267" xml:space="preserve"></text>
+<text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
+<text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
+<text y="324" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="445.2">  Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
+<text y="343" xml:space="preserve"></text>
+<text y="362" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="277.2">Step 2/3: declare the status line</tspan></text>
+<text y="381" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="823.2">  Claude Code: declared in ~/.claude/settings.json (previous version: ~/.claude/settings.json.bak)</tspan></text>
+<text y="400" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="840.0">  Copilot CLI: declared in ~/.copilot/settings.json (previous version: ~/.copilot/settings.json.bak)</tspan></text>
+<text y="419" xml:space="preserve"></text>
+<text y="438" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="462.0">Step 3/3: make it yours (segments, colors, bars, icons)</tspan></text>
+</g>
+<g class="f37">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
+<text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="229" xml:space="preserve"></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="267" xml:space="preserve"></text>
+<text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
+<text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
+<text y="324" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="445.2">  Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
+<text y="343" xml:space="preserve"></text>
+<text y="362" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="277.2">Step 2/3: declare the status line</tspan></text>
+<text y="381" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="823.2">  Claude Code: declared in ~/.claude/settings.json (previous version: ~/.claude/settings.json.bak)</tspan></text>
+<text y="400" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="840.0">  Copilot CLI: declared in ~/.copilot/settings.json (previous version: ~/.copilot/settings.json.bak)</tspan></text>
+<text y="419" xml:space="preserve"></text>
+<text y="438" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="462.0">Step 3/3: make it yours (segments, colors, bars, icons)</tspan></text>
+<text y="457" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="294.0">  Run the configurator now? [Y/n] n</tspan></text>
+</g>
+<g class="f38">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
+<text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="229" xml:space="preserve"></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="267" xml:space="preserve"></text>
+<text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
+<text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
+<text y="324" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="445.2">  Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
+<text y="343" xml:space="preserve"></text>
+<text y="362" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="277.2">Step 2/3: declare the status line</tspan></text>
+<text y="381" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="823.2">  Claude Code: declared in ~/.claude/settings.json (previous version: ~/.claude/settings.json.bak)</tspan></text>
+<text y="400" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="840.0">  Copilot CLI: declared in ~/.copilot/settings.json (previous version: ~/.copilot/settings.json.bak)</tspan></text>
+<text y="419" xml:space="preserve"></text>
+<text y="438" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="462.0">Step 3/3: make it yours (segments, colors, bars, icons)</tspan></text>
+<text y="457" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="294.0">  Run the configurator now? [Y/n] n</tspan></text>
+<text y="476" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="420.0">  Later: ~/.claude/scripts/statusline-configure.sh</tspan></text>
+</g>
+<g class="f39">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
+<text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="229" xml:space="preserve"></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="267" xml:space="preserve"></text>
+<text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
+<text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
+<text y="324" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="445.2">  Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
+<text y="343" xml:space="preserve"></text>
+<text y="362" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="277.2">Step 2/3: declare the status line</tspan></text>
+<text y="381" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="823.2">  Claude Code: declared in ~/.claude/settings.json (previous version: ~/.claude/settings.json.bak)</tspan></text>
+<text y="400" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="840.0">  Copilot CLI: declared in ~/.copilot/settings.json (previous version: ~/.copilot/settings.json.bak)</tspan></text>
+<text y="419" xml:space="preserve"></text>
+<text y="438" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="462.0">Step 3/3: make it yours (segments, colors, bars, icons)</tspan></text>
+<text y="457" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="294.0">  Run the configurator now? [Y/n] n</tspan></text>
+<text y="476" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="420.0">  Later: ~/.claude/scripts/statusline-configure.sh</tspan></text>
+<text y="495" xml:space="preserve"></text>
+</g>
+<g class="f40">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
+<text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="229" xml:space="preserve"></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="267" xml:space="preserve"></text>
+<text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
+<text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
+<text y="324" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="445.2">  Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
+<text y="343" xml:space="preserve"></text>
+<text y="362" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="277.2">Step 2/3: declare the status line</tspan></text>
+<text y="381" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="823.2">  Claude Code: declared in ~/.claude/settings.json (previous version: ~/.claude/settings.json.bak)</tspan></text>
+<text y="400" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="840.0">  Copilot CLI: declared in ~/.copilot/settings.json (previous version: ~/.copilot/settings.json.bak)</tspan></text>
+<text y="419" xml:space="preserve"></text>
+<text y="438" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="462.0">Step 3/3: make it yours (segments, colors, bars, icons)</tspan></text>
+<text y="457" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="294.0">  Run the configurator now? [Y/n] n</tspan></text>
+<text y="476" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="420.0">  Later: ~/.claude/scripts/statusline-configure.sh</tspan></text>
+<text y="495" xml:space="preserve"></text>
+<text y="514" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Done. Restart your tool to see the status line.</tspan></text>
+</g>
+<g class="f41">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="798.0">$ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="218.4">super-statusline installer</tspan></text>
+<text y="115" xml:space="preserve"></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">Which tools should show the status line?</tspan></text>
+<text y="153" xml:space="preserve"></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
+<text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="229" xml:space="preserve"></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="267" xml:space="preserve"></text>
+<text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
+<text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
+<text y="324" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="445.2">  Installed ~/.claude/scripts/statusline-configure.sh</tspan></text>
+<text y="343" xml:space="preserve"></text>
+<text y="362" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="277.2">Step 2/3: declare the status line</tspan></text>
+<text y="381" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="823.2">  Claude Code: declared in ~/.claude/settings.json (previous version: ~/.claude/settings.json.bak)</tspan></text>
+<text y="400" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="840.0">  Copilot CLI: declared in ~/.copilot/settings.json (previous version: ~/.copilot/settings.json.bak)</tspan></text>
+<text y="419" xml:space="preserve"></text>
+<text y="438" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="462.0">Step 3/3: make it yours (segments, colors, bars, icons)</tspan></text>
+<text y="457" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="294.0">  Run the configurator now? [Y/n] n</tspan></text>
+<text y="476" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="420.0">  Later: ~/.claude/scripts/statusline-configure.sh</tspan></text>
+<text y="495" xml:space="preserve"></text>
+<text y="514" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Done. Restart your tool to see the status line.</tspan></text>
+</g>
+<g class="f42">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="151.2"># Restart the tool</tspan></text>
+</g>
+<g class="f43">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="151.2"># Restart the tool</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="25.2">$ █</tspan></text>
+</g>
+<g class="f44">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="151.2"># Restart the tool</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="67.2">$ claude</tspan></text>
+</g>
+<g class="f45">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="151.2"># Restart the tool</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="67.2">$ claude</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="907.2">────────────────────────────────────────────────────────────────────────────────────────────────────────────</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="16.8">&gt; </tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="907.2">────────────────────────────────────────────────────────────────────────────────────────────────────────────</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#8fc878" textLength="142.8">~/projects/my-app</tspan><tspan x="158.8" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="167.2" fill="#9399b2" textLength="8.4">|</tspan><tspan x="175.6" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="184.0" fill="#dcb35c" textLength="75.6">develop *</tspan><tspan x="259.6" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="268.0" fill="#9399b2" textLength="8.4">|</tspan><tspan x="276.4" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="284.8" fill="#dcb35c" textLength="109.2">PR #8 pending</tspan></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#62c4d0" textLength="109.2">Opus 5 (high)</tspan><tspan x="125.2" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="133.6" fill="#9399b2" textLength="8.4">|</tspan><tspan x="142.0" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="150.4" fill="#8fc878" textLength="176.4">████░░░░░░ 43% (200k)</tspan><tspan x="326.8" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="335.2" fill="#9399b2" textLength="8.4">|</tspan><tspan x="343.6" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="352.0" fill="#8fc878" textLength="109.2">5h:18% @14:30</tspan><tspan x="461.2" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="469.6" fill="#9399b2" textLength="8.4">|</tspan><tspan x="478.0" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="486.4" fill="#fa9a50" textLength="142.8">7d:83% @Sun 09:00</tspan><tspan x="629.2" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="637.6" fill="#9399b2" textLength="8.4">|</tspan><tspan x="646.0" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="654.4" fill="#c792ea" textLength="42.0">$1.23</tspan><tspan x="696.4" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="704.8" fill="#9399b2" textLength="8.4">|</tspan><tspan x="713.2" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="721.6" fill="#74a8f0" textLength="100.8">cache @13:30</tspan></text>
 </g>
 </svg>

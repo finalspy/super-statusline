@@ -11,4 +11,5 @@ labels: enhancement
 
 An example of the status line is ideal.
 
-**Which tool?** Claude Code, Copilot CLI or both.
+**Which tool?** Claude Code, Copilot CLI, Droid, or another one (does it run a
+custom status line command?).
