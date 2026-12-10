@@ -241,6 +241,22 @@ check "installer leaves a settings file it cannot parse" \
   $'// comment\n{}' \
   "$(cat "$install_home/.copilot/settings.json")"
 
+install --droid > /dev/null
+check "installer declares Droid with the full path, two rows" \
+  "{\"command\":\"$install_home/.claude/scripts/statusline-command.sh\",\"maxRows\":2}" \
+  "$(jq -c .statusLine "$install_home/.factory/settings.json")"
+
+# Guided install: a wrong answer is asked again, then only Droid is chosen.
+rm -rf "$install_home"
+printf '9\n3\n' > "$tmp/answers"
+STATUSLINE_TTY="$tmp/answers" install > "$tmp/guided.out"
+check "guided install sets up only the chosen tool" \
+  "droid" \
+  "$([ -f "$install_home/.factory/settings.json" ] && [ ! -f "$install_home/.claude/settings.json" ] && [ ! -f "$install_home/.copilot/settings.json" ] && echo droid || echo other)"
+check "guided install lists the tools and rejects a wrong answer" \
+  "yes" \
+  "$(grep -q 'GitHub Copilot CLI' "$tmp/guided.out" && grep -q 'Please answer' "$tmp/guided.out" && echo yes || echo no)"
+
 if [ "$failures" -gt 0 ]; then
   printf '\n%s test(s) failed\n' "$failures"
   exit 1
