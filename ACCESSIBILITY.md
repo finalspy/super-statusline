@@ -6,24 +6,28 @@ tools.
 ## What is in place
 
 - Color never carries information on its own: every colored value also shows its
-  number or a word (`83%`, `cache:cold`, `PR #8 pending`).
-- The context bar uses the ASCII characters `#` and `-`.
-- You choose what is shown, in which order and on how many lines, so you can cut
-  it down to what you need.
+  number or a word (`83%`, `cache:cold`, `PR #8 pending`). The exception is
+  `STATUSLINE_QUOTA_COLOR=pace`, where the color also reflects how fast a quota
+  is spent; it is off by default.
+- Setting `NO_COLOR` removes all colors.
+- Progress bars can be switched to ASCII or removed (`STATUSLINE_BAR_STYLE`,
+  `STATUSLINE_BARS`).
+- Icons are off by default.
+- You choose what is shown, in which order and on how many lines.
 - The configurator is plain text, driven by the keyboard only.
 
 ## Supported environments
 
-Terminals with ANSI color support, under Claude Code or GitHub Copilot CLI.
-Linux is what the automated tests run on.
+Terminals with ANSI color support, under Claude Code or GitHub Copilot CLI. The
+automated tests run on Linux and macOS.
 
 ## Known limitations
 
-- Colors are dimmed ANSI colors: on some themes the contrast is low. They can only
-  be changed by editing the `COLOR_*` constants in `statusline-command.sh`.
-- There is no option to turn colors off (`NO_COLOR` is not honoured).
-- Screen readers may read the context bar character by character. Removing
-  `context` from `STATUSLINE_SEGMENTS` hides it, percentage included.
+- On some themes the dimmed colors have low contrast. They can only be changed by
+  editing the `COLOR_*` constants in `statusline-command.sh`.
+- The orange level needs a 256-color terminal.
+- Screen readers may read a progress bar character by character:
+  `STATUSLINE_BARS=none` keeps the percentages only.
 - Git markers use the `↑` and `↓` characters;
   `STATUSLINE_SHOW_GIT_STATUS=0` hides them.
 

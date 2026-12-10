@@ -3,7 +3,7 @@
 ## Project shape
 
 This is a small, dependency-light Bash status-line program for Claude Code and
-GitHub Copilot CLI. It has two executable scripts:
+GitHub Copilot CLI. It has two executable scripts, plus `install.sh` which downloads and declares them:
 
 - `statusline-command.sh` receives session JSON on stdin and writes one or more
   ANSI-colored lines to stdout.
@@ -26,7 +26,7 @@ bash tests/run.sh
 Run the repository lint:
 
 ```sh
-shellcheck statusline-command.sh statusline-configure.sh tests/run.sh scripts/release.sh
+shellcheck statusline-command.sh statusline-configure.sh install.sh tests/run.sh scripts/release.sh
 ```
 
 There is no test-name filter or test runner framework. To exercise one scenario,

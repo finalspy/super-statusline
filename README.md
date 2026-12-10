@@ -9,7 +9,10 @@ state your repository is in, and **what the session is actually consuming**.
 - **Filesystem, git, then AI**: the order of a shell prompt, from the most stable
   information to the fastest changing.
 - **Your order**: one setting picks the segments, their order and the line breaks.
-- **Interactive configurator**: presets and a live preview, no file to edit.
+- **Colors that warn you**: green, yellow, orange then red as context and quotas
+  fill up.
+- **One-command install**, then an interactive configurator with a live preview:
+  bars, icons (emoji or Nerd Font), presets.
 - **Fits the terminal**: one line when there is room, two when there is not.
 - **Plain bash**: `bash`, `jq` and `git`, nothing else.
 
@@ -26,15 +29,37 @@ right moment, and to `/compact` before you are forced to.
 
 ## Install
 
-![Animated screencast of the installation: download the two scripts, add the statusLine key to the settings file, restart.](docs/media/install.svg)
+![Animated screencast of the installation: one command downloads the scripts and declares the status line, then Claude Code shows it.](docs/media/install.svg)
 
-**Requirements**: `bash`, `jq`, `git` (the git segment is simply omitted outside
-a repository).
+**Requirements**: `bash`, `curl`, `jq`, `git`.
 
-### 1. Download the scripts
+```sh
+curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash
+```
 
-Same step for both tools. They go under `~/.claude/scripts/` even if you only use
-Copilot CLI: it is just a folder, Claude Code does not need to be installed.
+The installer:
+
+- downloads the scripts into `~/.claude/scripts/` (just a folder: Claude Code does
+  not need to be installed);
+- declares the status line for Claude Code and/or Copilot CLI, whichever it
+  finds, keeping your other settings and a `.bak` of the file;
+- leaves an existing status line alone unless you pass `--force`;
+- offers to run the [configurator](#configurator).
+
+Then restart the tool. Run the same command again to update.
+
+To choose the tool yourself, or to skip the questions:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh |
+  bash -s -- --copilot --no-configure
+```
+
+Options: `--claude`, `--copilot`, `--force`, `--no-configure`.
+
+### By hand
+
+1. Download the scripts:
 
 ```sh
 mkdir -p ~/.claude/scripts
@@ -45,15 +70,9 @@ for script in statusline-command.sh statusline-configure.sh; do
 done
 ```
 
-### 2. Declare the status line
-
-Add the `statusLine` key to the settings file of the tool you use (both, if you
-use both). If the file already exists, keep its other keys.
-
-| Tool | Settings file |
-|---|---|
-| Claude Code | `~/.claude/settings.json` |
-| GitHub Copilot CLI | `~/.copilot/settings.json` |
+2. Add the `statusLine` key to the settings file of your tool, keeping its other
+   keys: `~/.claude/settings.json` for Claude Code (or a project's
+   `.claude/settings.json`), `~/.copilot/settings.json` for Copilot CLI.
 
 ```json
 {
@@ -64,18 +83,9 @@ use both). If the file already exists, keep its other keys.
 }
 ```
 
-For a single project with Claude Code, put the key in that repository's
-`.claude/settings.json` instead.
+3. Restart the tool. The line shows up under the prompt.
 
-### 3. Restart the tool
-
-The line shows up under the prompt.
-
-### 4. Make it yours (optional)
-
-```sh
-~/.claude/scripts/statusline-configure.sh
-```
+### A separate configuration for Copilot CLI
 
 Both tools read the same config file, `~/.claude/statusline.conf`. To give
 Copilot CLI its own, set this as its `command`:
@@ -106,14 +116,32 @@ Checked with version 1.0.124:
 | `git` | `develop *↑2↓1` | branch, or short SHA when HEAD is detached; `*` uncommitted or untracked files, `↑n` / `↓n` commits ahead of / behind upstream |
 | `pr` | `PR #8 pending` | open pull request (`MR !8` for a GitLab merge request) and its review state |
 | `model` | `Opus 5 (high)` | model, then reasoning effort when the model has one |
-| `context` | `[####------] 43% (200k)` | context usage and the model's window size. With auto-compact on, recent Claude Code versions compute the percentage against the auto-compact window |
-| `quota_5h` | `5h:18% @14:30` | 5-hour quota and its renewal time (Pro/Max subscribers only) |
+| `context` | `████░░░░░░ 43% (200k)` | context usage and the model's window size. With auto-compact on, recent Claude Code versions compute the percentage against the auto-compact window |
+| `quota_5h` | `5h:18% @14:30` | 5-hour quota and its renewal time, or the time left (`5h:18% in 2h05`); Pro/Max subscribers only |
 | `quota_7d` | `7d:41% @Tue 09:00` | weekly quota and its renewal day and time (Pro/Max subscribers only) |
 | `cost` | `$1.23` | session cost, a client-side estimate in USD (premium requests and AI units under Copilot CLI) |
 | `cache` | `cache @13:30` | until when the prompt cache stays warm, or `cache:cold` |
 
-The context bar is green below 50%, yellow from 50 to 79% and red from 80%. The
-quotas use the same thresholds, starting from blue.
+### Colors
+
+Context and quotas are colored by how much is used:
+
+| Used | Color |
+|---|---|
+| below 50% | green |
+| 50 to 74% | yellow |
+| 75 to 89% | orange (needs a 256-color terminal) |
+| 90% and more | red |
+
+With `STATUSLINE_QUOTA_COLOR=pace`, quotas are colored by **how fast** you spend
+them instead: 80% used ten minutes before the renewal is green, 80% used in the
+first hour is red. The color follows the gap between the share used and the share
+of the window elapsed: none or negative is green, up to 10 points yellow, up to
+25 orange, beyond that red. From 95% used it is always red.
+
+Set [`NO_COLOR`](https://no-color.org) to turn all colors off.
+
+### Missing data
 
 A segment whose data is missing **disappears** rather than showing a zero: at the
 start of a session and right after a `/compact`, the context percentage is
@@ -123,15 +151,15 @@ unknown — a bar at 0% would be a lie.
 
 ### Configurator
 
-![Animated screencast of the configurator: choosing a preset, the order, the options and the layout, with a preview of each choice.](docs/media/configure.svg)
+![Animated screencast of the configurator: choosing a preset, the order, the options, progress bars, quota display, icons and layout, with a preview of each choice.](docs/media/configure.svg)
 
 ```sh
 ~/.claude/scripts/statusline-configure.sh
 ```
 
 It asks, with a preview of each answer: a preset (minimal, standard, full or your
-current selection), the order of the segments, the options of those you kept and
-the layout. Run it again at any time: Enter keeps the current value. It writes
+current selection), the order of the segments, the options of those you kept,
+progress bars, quota display, icons and layout. Run it again at any time: Enter keeps the current value. It writes
 nothing if you quit, and keeps a `.bak` of the previous file.
 
 It expects `statusline-command.sh` in the same directory.
@@ -143,8 +171,8 @@ hand: one `NAME=value` per line.
 
 ```
 STATUSLINE_SEGMENTS=path git / model context quota_5h cost
-STATUSLINE_PATH_ABBREV=1
-STATUSLINE_PATH_MAX_LEN=30
+STATUSLINE_BARS=context quota_5h quota_7d
+STATUSLINE_ICONS=emoji
 ```
 
 | Setting | Default | Effect |
@@ -155,6 +183,11 @@ STATUSLINE_PATH_MAX_LEN=30
 | `STATUSLINE_SHOW_EFFORT` | `1` | reasoning effort after the model |
 | `STATUSLINE_PATH_ABBREV` | `0` | abbreviate long paths |
 | `STATUSLINE_PATH_MAX_LEN` | `40` | length above which the path is abbreviated |
+| `STATUSLINE_BARS` | `context` | segments with a progress bar: `context`, `quota_5h`, `quota_7d`, or `none` |
+| `STATUSLINE_BAR_STYLE` | `blocks` | `blocks` (`████░░`) or `ascii` (`[####--]`) |
+| `STATUSLINE_RESET` | `clock` | quota renewal as a `clock` time or the time `remaining` |
+| `STATUSLINE_QUOTA_COLOR` | `usage` | quota color by `usage` or by [`pace`](#colors) |
+| `STATUSLINE_ICONS` | `none` | `none`, `emoji` or `nerd` ([Nerd Font](#icons)) |
 
 Lines that do not start with `STATUSLINE_` are ignored, and the file is parsed,
 never executed. An environment variable of the same name takes precedence over
@@ -171,11 +204,39 @@ sibling directory shares:
 ~/Doc/w/Pe/y/o/super-statusline
 ```
 
-### Colors and bar
+### Icons
 
-These live in the script itself: the `COLOR_*` constants (dimmed ANSI
-sequences), the `-lt 50` and `-lt 80` thresholds, and `bar_width=10`. The bar
-uses `#` and `-`, deliberately ASCII so it stays legible on a projector.
+`STATUSLINE_ICONS=emoji` puts an emoji before each segment and works in most
+terminals. `STATUSLINE_ICONS=nerd` looks sharper but needs a
+[Nerd Font](https://www.nerdfonts.com) selected in your terminal; without it you
+get boxes or blanks. The configurator shows these steps when you pick it.
+
+Linux:
+
+```sh
+mkdir -p ~/.local/share/fonts/JetBrainsMonoNerd
+curl -fsSL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz \
+  | tar -xJ -C ~/.local/share/fonts/JetBrainsMonoNerd
+fc-cache -f
+```
+
+macOS:
+
+```sh
+brew install --cask font-jetbrains-mono-nerd-font
+```
+
+Windows (also for WSL): download the font from nerdfonts.com and install it on
+the Windows side.
+
+Then select `JetBrainsMono Nerd Font` in your terminal settings (VS Code and
+VSCodium: `terminal.integrated.fontFamily`) and restart it. The `MesloLGS NF`
+font of Powerlevel10k works too.
+
+### Changing the colors
+
+The `COLOR_*` constants near the middle of `statusline-command.sh` hold the ANSI
+sequences. An update overwrites the script, and your edits with it.
 
 ## How it works
 
@@ -198,7 +259,7 @@ echo '{"workspace":{"current_dir":"'"$HOME"'"},"model":{"display_name":"Opus 5"}
 
 ```sh
 bash tests/run.sh
-shellcheck statusline-command.sh statusline-configure.sh tests/run.sh scripts/release.sh
+shellcheck statusline-command.sh statusline-configure.sh install.sh tests/run.sh scripts/release.sh
 ```
 
 Every push to `main` that passes the tests is released automatically: the

@@ -26,6 +26,7 @@ const COLORS = {
   35: "#c792ea",
   36: "#62c4d0",
   37: "#9399b2",
+  208: "#fa9a50",
 };
 
 const home = mkdtempSync(join(tmpdir(), "statusline-demo-"));
@@ -97,16 +98,21 @@ function wrap(line) {
       color = COLORS[last] ?? FOREGROUND;
       continue;
     }
-    let rest = [...part];
-    while (rest.length > 0) {
-      if (column === COLUMNS) {
-        rows.push([]);
-        column = 0;
+    for (const piece of part.split(/(\p{Emoji_Presentation})/u)) {
+      const wide = /^\p{Emoji_Presentation}$/u.test(piece);
+      let rest = [...piece];
+      while (rest.length > 0) {
+        const cells = wide ? 2 : 1;
+        if (column + cells > COLUMNS) {
+          rows.push([]);
+          column = 0;
+        }
+        const chunk = rest.slice(0, wide ? 1 : COLUMNS - column);
+        const width = chunk.length * cells;
+        rows.at(-1).push({ text: chunk.join(""), color, column, width });
+        column += width;
+        rest = rest.slice(chunk.length);
       }
-      const chunk = rest.slice(0, COLUMNS - column);
-      rows.at(-1).push({ text: chunk.join(""), color, column });
-      column += chunk.length;
-      rest = rest.slice(chunk.length);
     }
   }
   return rows;
@@ -119,10 +125,10 @@ function drawRows(rows) {
     .map((runs, index) => {
       const y = TITLE_BAR + PADDING + index * LINE_HEIGHT + 12;
       const spans = runs
-        .map(({ text, color, column }) => {
+        .map(({ text, color, column, width }) => {
           const x = (PADDING + column * CHAR_WIDTH).toFixed(1);
-          const width = ([...text].length * CHAR_WIDTH).toFixed(1);
-          return `<tspan x="${x}" fill="${color}" textLength="${width}">${escape(text)}</tspan>`;
+          const length = (width * CHAR_WIDTH).toFixed(1);
+          return `<tspan x="${x}" fill="${color}" textLength="${length}">${escape(text)}</tspan>`;
         })
         .join("");
       return `<text y="${y}" xml:space="preserve">${spans}</text>`;
@@ -174,6 +180,14 @@ function overview() {
         ...session("Claude Code", statusLine(claudeSession, { STATUSLINE_LAYOUT: "two" })),
         "",
         ...session("GitHub Copilot CLI", statusLine(copilotSession, { STATUSLINE_LAYOUT: "two" })),
+        "",
+        bold("With emoji icons and bars on the quotas"),
+        ...statusLine(claudeSession, {
+          STATUSLINE_LAYOUT: "two",
+          STATUSLINE_ICONS: "emoji",
+          STATUSLINE_BARS: "context quota_5h quota_7d",
+          STATUSLINE_SEGMENTS: "path git pr / model context quota_5h quota_7d cost",
+        }).split("\n"),
       ],
     },
   ]);
@@ -197,37 +211,32 @@ function install() {
     show(0.8);
   };
 
-  say("1. Download the scripts");
-  type("mkdir -p ~/.claude/scripts");
-  type("for script in statusline-command.sh statusline-configure.sh; do");
-  type('  curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \\', ">");
-  type('    -o ~/.claude/scripts/"$script"', ">");
-  type('  chmod +x ~/.claude/scripts/"$script"', ">");
-  type("done", ">");
-  screen.push("");
-  say("2. Declare it in ~/.claude/settings.json (Copilot CLI: ~/.copilot/settings.json)");
-  type("cat ~/.claude/settings.json");
-  screen.push(
-    "{",
-    '  "statusLine": {',
-    '    "type": "command",',
-    '    "command": "~/.claude/scripts/statusline-command.sh"',
-    "  }",
-    "}",
-  );
+  // Run the real installer against the demo HOME, from this checkout.
+  const output = execFileSync("bash", [join(root, "install.sh"), "--claude", "--no-configure"], {
+    env: { ...env, STATUSLINE_BASE_URL: `file://${root}` },
+    encoding: "utf8",
+  }).replaceAll(home, "~");
+
+  say("Install: one command");
+  type("curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/install.sh | bash");
+  for (const line of output.trimEnd().split("\n")) {
+    screen.push(line);
+    show(0.4);
+  }
   show(2.5);
   screen.push("");
-  say("3. Restart the tool");
+  say("Restart the tool");
   type("claude");
   screen.push(rule, "> ", rule, ...statusLine(claudeSession, { STATUSLINE_LAYOUT: "two" }).split("\n"));
-  show(5);
+  show(6);
   return terminal("Installation", frames);
 }
 
 function configure() {
   // One answer per question: full preset, keep the order, git status, effort,
-  // no path abbreviation, automatic layout, save.
-  const answers = ["3", "", "y", "y", "n", "3", "y"];
+  // no path abbreviation, bars on quotas too, blocks, time left, colors by
+  // usage, emoji icons, automatic layout, save.
+  const answers = ["3", "", "y", "y", "n", "2", "1", "2", "1", "2", "3", "y"];
   const output = execFileSync("bash", [join(scripts, "statusline-configure.sh")], {
     cwd: project,
     env,

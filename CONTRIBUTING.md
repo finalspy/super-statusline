@@ -14,7 +14,7 @@ There is no build step.
 git clone https://github.com/finalspy/super-statusline.git
 cd super-statusline
 bash tests/run.sh
-shellcheck statusline-command.sh statusline-configure.sh tests/run.sh scripts/release.sh
+shellcheck statusline-command.sh statusline-configure.sh install.sh tests/run.sh scripts/release.sh
 ```
 
 ## Making a change
