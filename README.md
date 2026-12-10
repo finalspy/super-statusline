@@ -32,7 +32,10 @@ right moment, and to `/compact` before you are forced to.
 **Requirements**: `bash`, `jq`, `git` (the git segment is simply omitted outside
 a repository).
 
-1. Grab the scripts:
+### 1. Download the scripts
+
+Same step for both tools. They go under `~/.claude/scripts/` even if you only use
+Copilot CLI: it is just a folder, Claude Code does not need to be installed.
 
 ```sh
 mkdir -p ~/.claude/scripts
@@ -43,7 +46,15 @@ for script in statusline-command.sh statusline-configure.sh; do
 done
 ```
 
-2. Declare the status line in `~/.claude/settings.json`:
+### 2. Declare the status line
+
+Add the `statusLine` key to the settings file of the tool you use (both, if you
+use both). If the file already exists, keep its other keys.
+
+| Tool | Settings file |
+|---|---|
+| Claude Code | `~/.claude/settings.json` |
+| GitHub Copilot CLI | `~/.copilot/settings.json` |
 
 ```json
 {
@@ -54,31 +65,35 @@ done
 }
 ```
 
-3. Restart Claude Code. The line shows up under the prompt.
+For a single project with Claude Code, put the key in that repository's
+`.claude/settings.json` instead.
 
-4. Optional: `~/.claude/scripts/statusline-configure.sh` to make it yours.
+### 3. Restart the tool
 
-To enable it for a single project, put the same key in that repository's
-`.claude/settings.json` instead of the global file.
+The line shows up under the prompt.
 
-### GitHub Copilot CLI
+### 4. Make it yours (optional)
 
-The same script works. Install it as above, then declare it in
-`~/.copilot/settings.json`:
-
-```json
-{
-  "statusLine": {
-    "type": "command",
-    "command": "~/.claude/scripts/statusline-command.sh"
-  }
-}
+```sh
+~/.claude/scripts/statusline-configure.sh
 ```
 
-Both tools read the same config file, `~/.claude/statusline.conf`; to give
-Copilot its own, set `STATUSLINE_CONFIG` in the command.
+Both tools read the same config file, `~/.claude/statusline.conf`. To give
+Copilot CLI its own, set this as its `command`:
 
-What differs under Copilot CLI (checked with version 1.0.124):
+```
+STATUSLINE_CONFIG=~/.copilot/statusline.conf ~/.claude/scripts/statusline-command.sh
+```
+
+and create that file with:
+
+```sh
+STATUSLINE_CONFIG=~/.copilot/statusline.conf ~/.claude/scripts/statusline-configure.sh
+```
+
+### What differs under Copilot CLI
+
+Checked with version 1.0.124:
 
 - `cost` shows premium requests and AI units, e.g. `2 req, 0.26 AIU`;
 - `quota_5h`, `quota_7d`, `cache`, `pr` and the reasoning effort are not shown:
