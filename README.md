@@ -4,10 +4,7 @@ A configurable status line for [Claude Code](https://claude.com/claude-code) and
 [GitHub Copilot CLI](https://github.com/github/copilot-cli): where you are, what
 state your repository is in, and **what the session is actually consuming**.
 
-```
-~/Doc/w/Pe/y/o/super-statusline | develop * | PR #8 pending
-Opus 5 (high) | [####------] 43% (200k) | 5h:18% @14:30 | 7d:41% @Tue 09:00 | $1.23 | cache @13:30
-```
+![The status line under Claude Code and under GitHub Copilot CLI: path, git branch and pull request on the first line; model, context bar, quotas and cost on the second.](docs/media/overview.svg)
 
 - **Filesystem, git, then AI**: the order of a shell prompt, from the most stable
   information to the fastest changing.
@@ -28,6 +25,8 @@ within a few sessions, to split the work up, to start a fresh session at the
 right moment, and to `/compact` before you are forced to.
 
 ## Install
+
+![Animated screencast of the installation: download the two scripts, add the statusLine key to the settings file, restart.](docs/media/install.svg)
 
 **Requirements**: `bash`, `jq`, `git` (the git segment is simply omitted outside
 a repository).
@@ -124,6 +123,8 @@ unknown — a bar at 0% would be a lie.
 
 ### Configurator
 
+![Animated screencast of the configurator: choosing a preset, the order, the options and the layout, with a preview of each choice.](docs/media/configure.svg)
+
 ```sh
 ~/.claude/scripts/statusline-configure.sh
 ```
@@ -203,6 +204,9 @@ shellcheck statusline-command.sh statusline-configure.sh tests/run.sh scripts/re
 Every push to `main` that passes the tests is released automatically: the
 version follows the [Conventional Commits](https://www.conventionalcommits.org/)
 since the last tag. `bash scripts/release.sh --dry-run` shows what comes next.
+
+The images are generated from the real scripts: run
+`node scripts/generate-media.mjs` (needs Node.js) after changing what is displayed.
 
 ## Contributing
 

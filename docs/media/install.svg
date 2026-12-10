@@ -1,0 +1,509 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="518" viewBox="0 0 940 518" role="img" aria-label="Installation">
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-size:14px}@keyframes f0{0.000%{visibility:visible}5.695%{visibility:hidden}}.f0{visibility:hidden;animation:f0 21.1s step-end infinite}@keyframes f1{0%{visibility:hidden}5.695%{visibility:visible}6.028%{visibility:hidden}}.f1{visibility:hidden;animation:f1 21.1s step-end infinite}@keyframes f2{0%{visibility:hidden}6.028%{visibility:visible}6.360%{visibility:hidden}}.f2{visibility:hidden;animation:f2 21.1s step-end infinite}@keyframes f3{0%{visibility:hidden}6.360%{visibility:visible}6.692%{visibility:hidden}}.f3{visibility:hidden;animation:f3 21.1s step-end infinite}@keyframes f4{0%{visibility:hidden}6.692%{visibility:visible}7.024%{visibility:hidden}}.f4{visibility:hidden;animation:f4 21.1s step-end infinite}@keyframes f5{0%{visibility:hidden}7.024%{visibility:visible}7.356%{visibility:hidden}}.f5{visibility:hidden;animation:f5 21.1s step-end infinite}@keyframes f6{0%{visibility:hidden}7.356%{visibility:visible}11.153%{visibility:hidden}}.f6{visibility:hidden;animation:f6 21.1s step-end infinite}@keyframes f7{0%{visibility:hidden}11.153%{visibility:visible}11.486%{visibility:hidden}}.f7{visibility:hidden;animation:f7 21.1s step-end infinite}@keyframes f8{0%{visibility:hidden}11.486%{visibility:visible}11.818%{visibility:hidden}}.f8{visibility:hidden;animation:f8 21.1s step-end infinite}@keyframes f9{0%{visibility:hidden}11.818%{visibility:visible}12.150%{visibility:hidden}}.f9{visibility:hidden;animation:f9 21.1s step-end infinite}@keyframes f10{0%{visibility:hidden}12.150%{visibility:visible}12.482%{visibility:hidden}}.f10{visibility:hidden;animation:f10 21.1s step-end infinite}@keyframes f11{0%{visibility:hidden}12.482%{visibility:visible}12.814%{visibility:hidden}}.f11{visibility:hidden;animation:f11 21.1s step-end infinite}@keyframes f12{0%{visibility:hidden}12.814%{visibility:visible}13.147%{visibility:hidden}}.f12{visibility:hidden;animation:f12 21.1s step-end infinite}@keyframes f13{0%{visibility:hidden}13.147%{visibility:visible}13.479%{visibility:hidden}}.f13{visibility:hidden;animation:f13 21.1s step-end infinite}@keyframes f14{0%{visibility:hidden}13.479%{visibility:visible}13.811%{visibility:hidden}}.f14{visibility:hidden;animation:f14 21.1s step-end infinite}@keyframes f15{0%{visibility:hidden}13.811%{visibility:visible}14.143%{visibility:hidden}}.f15{visibility:hidden;animation:f15 21.1s step-end infinite}@keyframes f16{0%{visibility:hidden}14.143%{visibility:visible}14.476%{visibility:hidden}}.f16{visibility:hidden;animation:f16 21.1s step-end infinite}@keyframes f17{0%{visibility:hidden}14.476%{visibility:visible}14.808%{visibility:hidden}}.f17{visibility:hidden;animation:f17 21.1s step-end infinite}@keyframes f18{0%{visibility:hidden}14.808%{visibility:visible}18.605%{visibility:hidden}}.f18{visibility:hidden;animation:f18 21.1s step-end infinite}@keyframes f19{0%{visibility:hidden}18.605%{visibility:visible}18.937%{visibility:hidden}}.f19{visibility:hidden;animation:f19 21.1s step-end infinite}@keyframes f20{0%{visibility:hidden}18.937%{visibility:visible}19.269%{visibility:hidden}}.f20{visibility:hidden;animation:f20 21.1s step-end infinite}@keyframes f21{0%{visibility:hidden}19.269%{visibility:visible}19.601%{visibility:hidden}}.f21{visibility:hidden;animation:f21 21.1s step-end infinite}@keyframes f22{0%{visibility:hidden}19.601%{visibility:visible}19.934%{visibility:hidden}}.f22{visibility:hidden;animation:f22 21.1s step-end infinite}@keyframes f23{0%{visibility:hidden}19.934%{visibility:visible}20.266%{visibility:hidden}}.f23{visibility:hidden;animation:f23 21.1s step-end infinite}@keyframes f24{0%{visibility:hidden}20.266%{visibility:visible}20.598%{visibility:hidden}}.f24{visibility:hidden;animation:f24 21.1s step-end infinite}@keyframes f25{0%{visibility:hidden}20.598%{visibility:visible}20.930%{visibility:hidden}}.f25{visibility:hidden;animation:f25 21.1s step-end infinite}@keyframes f26{0%{visibility:hidden}20.930%{visibility:visible}21.262%{visibility:hidden}}.f26{visibility:hidden;animation:f26 21.1s step-end infinite}@keyframes f27{0%{visibility:hidden}21.262%{visibility:visible}21.595%{visibility:hidden}}.f27{visibility:hidden;animation:f27 21.1s step-end infinite}@keyframes f28{0%{visibility:hidden}21.595%{visibility:visible}21.927%{visibility:hidden}}.f28{visibility:hidden;animation:f28 21.1s step-end infinite}@keyframes f29{0%{visibility:hidden}21.927%{visibility:visible}22.259%{visibility:hidden}}.f29{visibility:hidden;animation:f29 21.1s step-end infinite}@keyframes f30{0%{visibility:hidden}22.259%{visibility:visible}22.591%{visibility:hidden}}.f30{visibility:hidden;animation:f30 21.1s step-end infinite}@keyframes f31{0%{visibility:hidden}22.591%{visibility:visible}22.924%{visibility:hidden}}.f31{visibility:hidden;animation:f31 21.1s step-end infinite}@keyframes f32{0%{visibility:hidden}22.924%{visibility:visible}23.256%{visibility:hidden}}.f32{visibility:hidden;animation:f32 21.1s step-end infinite}@keyframes f33{0%{visibility:hidden}23.256%{visibility:visible}23.588%{visibility:hidden}}.f33{visibility:hidden;animation:f33 21.1s step-end infinite}@keyframes f34{0%{visibility:hidden}23.588%{visibility:visible}27.385%{visibility:hidden}}.f34{visibility:hidden;animation:f34 21.1s step-end infinite}@keyframes f35{0%{visibility:hidden}27.385%{visibility:visible}27.717%{visibility:hidden}}.f35{visibility:hidden;animation:f35 21.1s step-end infinite}@keyframes f36{0%{visibility:hidden}27.717%{visibility:visible}28.049%{visibility:hidden}}.f36{visibility:hidden;animation:f36 21.1s step-end infinite}@keyframes f37{0%{visibility:hidden}28.049%{visibility:visible}28.382%{visibility:hidden}}.f37{visibility:hidden;animation:f37 21.1s step-end infinite}@keyframes f38{0%{visibility:hidden}28.382%{visibility:visible}28.714%{visibility:hidden}}.f38{visibility:hidden;animation:f38 21.1s step-end infinite}@keyframes f39{0%{visibility:hidden}28.714%{visibility:visible}29.046%{visibility:hidden}}.f39{visibility:hidden;animation:f39 21.1s step-end infinite}@keyframes f40{0%{visibility:hidden}29.046%{visibility:visible}29.378%{visibility:hidden}}.f40{visibility:hidden;animation:f40 21.1s step-end infinite}@keyframes f41{0%{visibility:hidden}29.378%{visibility:visible}33.175%{visibility:hidden}}.f41{visibility:hidden;animation:f41 21.1s step-end infinite}@keyframes f42{0%{visibility:hidden}33.175%{visibility:visible}33.507%{visibility:hidden}}.f42{visibility:hidden;animation:f42 21.1s step-end infinite}@keyframes f43{0%{visibility:hidden}33.507%{visibility:visible}33.840%{visibility:hidden}}.f43{visibility:hidden;animation:f43 21.1s step-end infinite}@keyframes f44{0%{visibility:hidden}33.840%{visibility:visible}34.172%{visibility:hidden}}.f44{visibility:hidden;animation:f44 21.1s step-end infinite}@keyframes f45{0%{visibility:hidden}34.172%{visibility:visible}34.504%{visibility:hidden}}.f45{visibility:hidden;animation:f45 21.1s step-end infinite}@keyframes f46{0%{visibility:hidden}34.504%{visibility:visible}34.836%{visibility:hidden}}.f46{visibility:hidden;animation:f46 21.1s step-end infinite}@keyframes f47{0%{visibility:hidden}34.836%{visibility:visible}35.168%{visibility:hidden}}.f47{visibility:hidden;animation:f47 21.1s step-end infinite}@keyframes f48{0%{visibility:hidden}35.168%{visibility:visible}35.501%{visibility:hidden}}.f48{visibility:hidden;animation:f48 21.1s step-end infinite}@keyframes f49{0%{visibility:hidden}35.501%{visibility:visible}39.298%{visibility:hidden}}.f49{visibility:hidden;animation:f49 21.1s step-end infinite}@keyframes f50{0%{visibility:hidden}39.298%{visibility:visible}39.630%{visibility:hidden}}.f50{visibility:hidden;animation:f50 21.1s step-end infinite}@keyframes f51{0%{visibility:hidden}39.630%{visibility:visible}43.427%{visibility:hidden}}.f51{visibility:hidden;animation:f51 21.1s step-end infinite}@keyframes f52{0%{visibility:hidden}43.427%{visibility:visible}49.122%{visibility:hidden}}.f52{visibility:hidden;animation:f52 21.1s step-end infinite}@keyframes f53{0%{visibility:hidden}49.122%{visibility:visible}49.454%{visibility:hidden}}.f53{visibility:hidden;animation:f53 21.1s step-end infinite}@keyframes f54{0%{visibility:hidden}49.454%{visibility:visible}49.786%{visibility:hidden}}.f54{visibility:hidden;animation:f54 21.1s step-end infinite}@keyframes f55{0%{visibility:hidden}49.786%{visibility:visible}50.119%{visibility:hidden}}.f55{visibility:hidden;animation:f55 21.1s step-end infinite}@keyframes f56{0%{visibility:hidden}50.119%{visibility:visible}50.451%{visibility:hidden}}.f56{visibility:hidden;animation:f56 21.1s step-end infinite}@keyframes f57{0%{visibility:hidden}50.451%{visibility:visible}50.783%{visibility:hidden}}.f57{visibility:hidden;animation:f57 21.1s step-end infinite}@keyframes f58{0%{visibility:hidden}50.783%{visibility:visible}54.580%{visibility:hidden}}.f58{visibility:hidden;animation:f58 21.1s step-end infinite}@keyframes f59{0%{visibility:hidden}54.580%{visibility:visible}66.445%{visibility:hidden}}.f59{visibility:hidden;animation:f59 21.1s step-end infinite}@keyframes f60{0%{visibility:hidden}66.445%{visibility:visible}72.140%{visibility:hidden}}.f60{visibility:hidden;animation:f60 21.1s step-end infinite}@keyframes f61{0%{visibility:hidden}72.140%{visibility:visible}72.473%{visibility:hidden}}.f61{visibility:hidden;animation:f61 21.1s step-end infinite}@keyframes f62{0%{visibility:hidden}72.473%{visibility:visible}76.270%{visibility:hidden}}.f62{visibility:hidden;animation:f62 21.1s step-end infinite}@keyframes f63{0%{visibility:hidden}76.270%{visibility:visible}100%{visibility:visible}}.f63{visibility:hidden;animation:f63 21.1s step-end infinite}</style>
+<rect width="940" height="518" rx="8" fill="#1e1e2e"/>
+<circle cx="18" cy="15" r="5" fill="#f38ba8"/><circle cx="36" cy="15" r="5" fill="#f9e2af"/><circle cx="54" cy="15" r="5" fill="#a6e3a1"/>
+<text x="470" y="19" text-anchor="middle" fill="#9399b2">Installation</text>
+<g class="f0">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+</g>
+<g class="f1">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="25.2">$ █</tspan></text>
+</g>
+<g class="f2">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="75.6">$ mkdir █</tspan></text>
+</g>
+<g class="f3">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="126.0">$ mkdir -p ~/.█</tspan></text>
+</g>
+<g class="f4">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="176.4">$ mkdir -p ~/.claude█</tspan></text>
+</g>
+<g class="f5">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="226.8">$ mkdir -p ~/.claude/scrip█</tspan></text>
+</g>
+<g class="f6">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+</g>
+<g class="f7">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="25.2">$ █</tspan></text>
+</g>
+<g class="f8">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="75.6">$ for sc█</tspan></text>
+</g>
+<g class="f9">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="126.0">$ for script i█</tspan></text>
+</g>
+<g class="f10">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="176.4">$ for script in stat█</tspan></text>
+</g>
+<g class="f11">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="226.8">$ for script in statusline█</tspan></text>
+</g>
+<g class="f12">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="277.2">$ for script in statusline-comma█</tspan></text>
+</g>
+<g class="f13">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="327.6">$ for script in statusline-command.sh █</tspan></text>
+</g>
+<g class="f14">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">$ for script in statusline-command.sh status█</tspan></text>
+</g>
+<g class="f15">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">$ for script in statusline-command.sh statusline-c█</tspan></text>
+</g>
+<g class="f16">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="478.8">$ for script in statusline-command.sh statusline-configu█</tspan></text>
+</g>
+<g class="f17">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="529.2">$ for script in statusline-command.sh statusline-configure.sh;█</tspan></text>
+</g>
+<g class="f18">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+</g>
+<g class="f19">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="25.2">&gt; █</tspan></text>
+</g>
+<g class="f20">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="75.6">&gt;   curl█</tspan></text>
+</g>
+<g class="f21">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="126.0">&gt;   curl -fsSL█</tspan></text>
+</g>
+<g class="f22">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="176.4">&gt;   curl -fsSL "http█</tspan></text>
+</g>
+<g class="f23">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="226.8">&gt;   curl -fsSL "https://ra█</tspan></text>
+</g>
+<g class="f24">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="277.2">&gt;   curl -fsSL "https://raw.gith█</tspan></text>
+</g>
+<g class="f25">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="327.6">&gt;   curl -fsSL "https://raw.githubuser█</tspan></text>
+</g>
+<g class="f26">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">&gt;   curl -fsSL "https://raw.githubuserconten█</tspan></text>
+</g>
+<g class="f27">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/█</tspan></text>
+</g>
+<g class="f28">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="478.8">&gt;   curl -fsSL "https://raw.githubusercontent.com/finals█</tspan></text>
+</g>
+<g class="f29">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="529.2">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/sup█</tspan></text>
+</g>
+<g class="f30">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="579.6">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-sta█</tspan></text>
+</g>
+<g class="f31">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="630.0">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statuslin█</tspan></text>
+</g>
+<g class="f32">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="680.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main█</tspan></text>
+</g>
+<g class="f33">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="730.8">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$scri█</tspan></text>
+</g>
+<g class="f34">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+</g>
+<g class="f35">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="25.2">&gt; █</tspan></text>
+</g>
+<g class="f36">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="75.6">&gt;     -o█</tspan></text>
+</g>
+<g class="f37">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="126.0">&gt;     -o ~/.cl█</tspan></text>
+</g>
+<g class="f38">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="176.4">&gt;     -o ~/.claude/s█</tspan></text>
+</g>
+<g class="f39">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="226.8">&gt;     -o ~/.claude/scripts█</tspan></text>
+</g>
+<g class="f40">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="277.2">&gt;     -o ~/.claude/scripts/"$scr█</tspan></text>
+</g>
+<g class="f41">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+</g>
+<g class="f42">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="25.2">&gt; █</tspan></text>
+</g>
+<g class="f43">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="75.6">&gt;   chmo█</tspan></text>
+</g>
+<g class="f44">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="126.0">&gt;   chmod +x ~█</tspan></text>
+</g>
+<g class="f45">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="176.4">&gt;   chmod +x ~/.clau█</tspan></text>
+</g>
+<g class="f46">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="226.8">&gt;   chmod +x ~/.claude/scr█</tspan></text>
+</g>
+<g class="f47">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="277.2">&gt;   chmod +x ~/.claude/scripts/"█</tspan></text>
+</g>
+<g class="f48">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="327.6">&gt;   chmod +x ~/.claude/scripts/"$scrip█</tspan></text>
+</g>
+<g class="f49">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">&gt;   chmod +x ~/.claude/scripts/"$script"</tspan></text>
+</g>
+<g class="f50">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">&gt;   chmod +x ~/.claude/scripts/"$script"</tspan></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="25.2">&gt; █</tspan></text>
+</g>
+<g class="f51">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">&gt;   chmod +x ~/.claude/scripts/"$script"</tspan></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="50.4">&gt; done</tspan></text>
+</g>
+<g class="f52">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">&gt;   chmod +x ~/.claude/scripts/"$script"</tspan></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="50.4">&gt; done</tspan></text>
+<text y="191" xml:space="preserve"></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="688.8"># 2. Declare it in ~/.claude/settings.json (Copilot CLI: ~/.copilot/settings.json)</tspan></text>
+</g>
+<g class="f53">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">&gt;   chmod +x ~/.claude/scripts/"$script"</tspan></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="50.4">&gt; done</tspan></text>
+<text y="191" xml:space="preserve"></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="688.8"># 2. Declare it in ~/.claude/settings.json (Copilot CLI: ~/.copilot/settings.json)</tspan></text>
+<text y="229" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="25.2">$ █</tspan></text>
+</g>
+<g class="f54">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">&gt;   chmod +x ~/.claude/scripts/"$script"</tspan></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="50.4">&gt; done</tspan></text>
+<text y="191" xml:space="preserve"></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="688.8"># 2. Declare it in ~/.claude/settings.json (Copilot CLI: ~/.copilot/settings.json)</tspan></text>
+<text y="229" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="75.6">$ cat ~/█</tspan></text>
+</g>
+<g class="f55">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">&gt;   chmod +x ~/.claude/scripts/"$script"</tspan></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="50.4">&gt; done</tspan></text>
+<text y="191" xml:space="preserve"></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="688.8"># 2. Declare it in ~/.claude/settings.json (Copilot CLI: ~/.copilot/settings.json)</tspan></text>
+<text y="229" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="126.0">$ cat ~/.claud█</tspan></text>
+</g>
+<g class="f56">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">&gt;   chmod +x ~/.claude/scripts/"$script"</tspan></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="50.4">&gt; done</tspan></text>
+<text y="191" xml:space="preserve"></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="688.8"># 2. Declare it in ~/.claude/settings.json (Copilot CLI: ~/.copilot/settings.json)</tspan></text>
+<text y="229" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="176.4">$ cat ~/.claude/sett█</tspan></text>
+</g>
+<g class="f57">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">&gt;   chmod +x ~/.claude/scripts/"$script"</tspan></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="50.4">&gt; done</tspan></text>
+<text y="191" xml:space="preserve"></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="688.8"># 2. Declare it in ~/.claude/settings.json (Copilot CLI: ~/.copilot/settings.json)</tspan></text>
+<text y="229" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="226.8">$ cat ~/.claude/settings.j█</tspan></text>
+</g>
+<g class="f58">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">&gt;   chmod +x ~/.claude/scripts/"$script"</tspan></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="50.4">&gt; done</tspan></text>
+<text y="191" xml:space="preserve"></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="688.8"># 2. Declare it in ~/.claude/settings.json (Copilot CLI: ~/.copilot/settings.json)</tspan></text>
+<text y="229" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="243.6">$ cat ~/.claude/settings.json</tspan></text>
+</g>
+<g class="f59">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">&gt;   chmod +x ~/.claude/scripts/"$script"</tspan></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="50.4">&gt; done</tspan></text>
+<text y="191" xml:space="preserve"></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="688.8"># 2. Declare it in ~/.claude/settings.json (Copilot CLI: ~/.copilot/settings.json)</tspan></text>
+<text y="229" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="243.6">$ cat ~/.claude/settings.json</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="8.4">{</tspan></text>
+<text y="267" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="142.8">  "statusLine": {</tspan></text>
+<text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="184.8">    "type": "command",</tspan></text>
+<text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="470.4">    "command": "~/.claude/scripts/statusline-command.sh"</tspan></text>
+<text y="324" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="25.2">  }</tspan></text>
+<text y="343" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="8.4">}</tspan></text>
+</g>
+<g class="f60">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">&gt;   chmod +x ~/.claude/scripts/"$script"</tspan></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="50.4">&gt; done</tspan></text>
+<text y="191" xml:space="preserve"></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="688.8"># 2. Declare it in ~/.claude/settings.json (Copilot CLI: ~/.copilot/settings.json)</tspan></text>
+<text y="229" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="243.6">$ cat ~/.claude/settings.json</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="8.4">{</tspan></text>
+<text y="267" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="142.8">  "statusLine": {</tspan></text>
+<text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="184.8">    "type": "command",</tspan></text>
+<text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="470.4">    "command": "~/.claude/scripts/statusline-command.sh"</tspan></text>
+<text y="324" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="25.2">  }</tspan></text>
+<text y="343" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="8.4">}</tspan></text>
+<text y="362" xml:space="preserve"></text>
+<text y="381" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="176.4"># 3. Restart the tool</tspan></text>
+</g>
+<g class="f61">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">&gt;   chmod +x ~/.claude/scripts/"$script"</tspan></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="50.4">&gt; done</tspan></text>
+<text y="191" xml:space="preserve"></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="688.8"># 2. Declare it in ~/.claude/settings.json (Copilot CLI: ~/.copilot/settings.json)</tspan></text>
+<text y="229" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="243.6">$ cat ~/.claude/settings.json</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="8.4">{</tspan></text>
+<text y="267" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="142.8">  "statusLine": {</tspan></text>
+<text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="184.8">    "type": "command",</tspan></text>
+<text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="470.4">    "command": "~/.claude/scripts/statusline-command.sh"</tspan></text>
+<text y="324" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="25.2">  }</tspan></text>
+<text y="343" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="8.4">}</tspan></text>
+<text y="362" xml:space="preserve"></text>
+<text y="381" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="176.4"># 3. Restart the tool</tspan></text>
+<text y="400" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="25.2">$ █</tspan></text>
+</g>
+<g class="f62">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">&gt;   chmod +x ~/.claude/scripts/"$script"</tspan></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="50.4">&gt; done</tspan></text>
+<text y="191" xml:space="preserve"></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="688.8"># 2. Declare it in ~/.claude/settings.json (Copilot CLI: ~/.copilot/settings.json)</tspan></text>
+<text y="229" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="243.6">$ cat ~/.claude/settings.json</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="8.4">{</tspan></text>
+<text y="267" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="142.8">  "statusLine": {</tspan></text>
+<text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="184.8">    "type": "command",</tspan></text>
+<text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="470.4">    "command": "~/.claude/scripts/statusline-command.sh"</tspan></text>
+<text y="324" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="25.2">  }</tspan></text>
+<text y="343" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="8.4">}</tspan></text>
+<text y="362" xml:space="preserve"></text>
+<text y="381" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="176.4"># 3. Restart the tool</tspan></text>
+<text y="400" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="67.2">$ claude</tspan></text>
+</g>
+<g class="f63">
+<text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="210.0"># 1. Download the scripts</tspan></text>
+<text y="77" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="235.2">$ mkdir -p ~/.claude/scripts</tspan></text>
+<text y="96" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="546.0">$ for script in statusline-command.sh statusline-configure.sh; do</tspan></text>
+<text y="115" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="764.4">&gt;   curl -fsSL "https://raw.githubusercontent.com/finalspy/super-statusline/main/$script" \</tspan></text>
+<text y="134" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="302.4">&gt;     -o ~/.claude/scripts/"$script"</tspan></text>
+<text y="153" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="336.0">&gt;   chmod +x ~/.claude/scripts/"$script"</tspan></text>
+<text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="50.4">&gt; done</tspan></text>
+<text y="191" xml:space="preserve"></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="688.8"># 2. Declare it in ~/.claude/settings.json (Copilot CLI: ~/.copilot/settings.json)</tspan></text>
+<text y="229" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="243.6">$ cat ~/.claude/settings.json</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="8.4">{</tspan></text>
+<text y="267" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="142.8">  "statusLine": {</tspan></text>
+<text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="184.8">    "type": "command",</tspan></text>
+<text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="470.4">    "command": "~/.claude/scripts/statusline-command.sh"</tspan></text>
+<text y="324" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="25.2">  }</tspan></text>
+<text y="343" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="8.4">}</tspan></text>
+<text y="362" xml:space="preserve"></text>
+<text y="381" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="176.4"># 3. Restart the tool</tspan></text>
+<text y="400" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="67.2">$ claude</tspan></text>
+<text y="419" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="907.2">────────────────────────────────────────────────────────────────────────────────────────────────────────────</tspan></text>
+<text y="438" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="16.8">&gt; </tspan></text>
+<text y="457" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="907.2">────────────────────────────────────────────────────────────────────────────────────────────────────────────</tspan></text>
+<text y="476" xml:space="preserve"><tspan x="16.0" fill="#8fc878" textLength="142.8">~/projects/my-app</tspan><tspan x="158.8" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="167.2" fill="#9399b2" textLength="8.4">|</tspan><tspan x="175.6" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="184.0" fill="#dcb35c" textLength="75.6">develop *</tspan><tspan x="259.6" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="268.0" fill="#9399b2" textLength="8.4">|</tspan><tspan x="276.4" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="284.8" fill="#dcb35c" textLength="109.2">PR #8 pending</tspan></text>
+<text y="495" xml:space="preserve"><tspan x="16.0" fill="#62c4d0" textLength="109.2">Opus 5 (high)</tspan><tspan x="125.2" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="133.6" fill="#9399b2" textLength="8.4">|</tspan><tspan x="142.0" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="150.4" fill="#8fc878" textLength="193.2">[####------] 43% (200k)</tspan><tspan x="343.6" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="352.0" fill="#9399b2" textLength="8.4">|</tspan><tspan x="360.4" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="368.8" fill="#74a8f0" textLength="109.2">5h:18% @14:30</tspan><tspan x="478.0" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="486.4" fill="#9399b2" textLength="8.4">|</tspan><tspan x="494.8" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="503.2" fill="#e8808c" textLength="142.8">7d:83% @Sun 09:00</tspan><tspan x="646.0" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="654.4" fill="#9399b2" textLength="8.4">|</tspan><tspan x="662.8" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="671.2" fill="#c792ea" textLength="42.0">$1.23</tspan><tspan x="713.2" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="721.6" fill="#9399b2" textLength="8.4">|</tspan><tspan x="730.0" fill="#cdd6f4" textLength="8.4"> </tspan><tspan x="738.4" fill="#74a8f0" textLength="100.8">cache @13:30</tspan></text>
+</g>
+</svg>
