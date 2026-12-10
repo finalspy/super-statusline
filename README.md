@@ -197,8 +197,12 @@ echo '{"workspace":{"current_dir":"'"$HOME"'"},"model":{"display_name":"Opus 5"}
 
 ```sh
 bash tests/run.sh
-shellcheck statusline-command.sh statusline-configure.sh tests/run.sh
+shellcheck statusline-command.sh statusline-configure.sh tests/run.sh scripts/release.sh
 ```
+
+Every push to `main` that passes the tests is released automatically: the
+version follows the [Conventional Commits](https://www.conventionalcommits.org/)
+since the last tag. `bash scripts/release.sh --dry-run` shows what comes next.
 
 ## Credits
 

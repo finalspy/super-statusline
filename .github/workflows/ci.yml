@@ -15,6 +15,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Lint
-        run: shellcheck statusline-command.sh statusline-configure.sh tests/run.sh
+        run: shellcheck statusline-command.sh statusline-configure.sh tests/run.sh scripts/release.sh
       - name: Test
         run: bash tests/run.sh
+
+  release:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the version is computed from tags and history
+      - name: Release
+        run: bash scripts/release.sh
+        env:
+          GH_TOKEN: ${{ github.token }}

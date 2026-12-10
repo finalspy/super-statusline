@@ -26,7 +26,7 @@ bash tests/run.sh
 Run the repository lint:
 
 ```sh
-shellcheck statusline-command.sh statusline-configure.sh tests/run.sh
+shellcheck statusline-command.sh statusline-configure.sh tests/run.sh scripts/release.sh
 ```
 
 There is no test-name filter or test runner framework. To exercise one scenario,
