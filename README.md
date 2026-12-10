@@ -1,8 +1,8 @@
 # super-statusline
 
-A configurable status line for [Claude Code](https://claude.com/claude-code):
-where you are, what state your repository is in, and **what the session is
-actually consuming**.
+A configurable status line for [Claude Code](https://claude.com/claude-code) and
+[GitHub Copilot CLI](https://github.com/github/copilot-cli): where you are, what
+state your repository is in, and **what the session is actually consuming**.
 
 ```
 ~/Doc/w/Pe/y/o/super-statusline | develop * | PR #8 pending
@@ -61,6 +61,29 @@ done
 To enable it for a single project, put the same key in that repository's
 `.claude/settings.json` instead of the global file.
 
+### GitHub Copilot CLI
+
+The same script works. Install it as above, then declare it in
+`~/.copilot/settings.json`:
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/scripts/statusline-command.sh"
+  }
+}
+```
+
+Both tools read the same config file, `~/.claude/statusline.conf`; to give
+Copilot its own, set `STATUSLINE_CONFIG` in the command.
+
+What differs under Copilot CLI (checked with version 1.0.124):
+
+- `cost` shows premium requests and AI units, e.g. `2 req, 0.26 AIU`;
+- `quota_5h`, `quota_7d`, `cache`, `pr` and the reasoning effort are not shown:
+  Copilot does not send that data.
+
 ## Segments
 
 | Name | Shows | Details |
@@ -72,7 +95,7 @@ To enable it for a single project, put the same key in that repository's
 | `context` | `[####------] 43% (200k)` | context usage and the model's window size. With auto-compact on, recent Claude Code versions compute the percentage against the auto-compact window |
 | `quota_5h` | `5h:18% @14:30` | 5-hour quota and its renewal time (Pro/Max subscribers only) |
 | `quota_7d` | `7d:41% @Tue 09:00` | weekly quota and its renewal day and time (Pro/Max subscribers only) |
-| `cost` | `$1.23` | session cost, a client-side estimate in USD |
+| `cost` | `$1.23` | session cost, a client-side estimate in USD (premium requests and AI units under Copilot CLI) |
 | `cache` | `cache @13:30` | until when the prompt cache stays warm, or `cache:cold` |
 
 The context bar is green below 50%, yellow from 50 to 79% and red from 80%. The
@@ -140,7 +163,7 @@ uses `#` and `-`, deliberately ASCII so it stays legible on a projector.
 
 ## How it works
 
-Claude Code writes a JSON object describing the session to stdin and renders the
+The CLI writes a JSON object describing the session to stdin and renders the
 script's stdout as the status line. The script reads every field it needs in **a
 single `jq` call** — one call per field would be paid on every refresh — then
 assembles the segments in the requested order. A field with an unexpected type

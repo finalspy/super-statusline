@@ -60,6 +60,17 @@ check "effort can be hidden" \
   'Opus 5' \
   "$(render "$full" STATUSLINE_SEGMENTS=model STATUSLINE_SHOW_EFFORT=0)"
 
+# Shape sent by Copilot CLI 1.0.124: used_percentage and context_window_size are null.
+copilot='{"cwd":"'"$HOME"'/plain","model":{"id":"auto","display_name":"Copilot Fusion"},
+  "cost":{"total_premium_requests":2},
+  "context_window":{"context_window_size":null,"used_percentage":null,
+                    "displayed_context_limit":200000,"current_context_used_percentage":15},
+  "ai_used":{"total_nano_aiu":256188000,"formatted":"0.26"}}'
+
+check "Copilot CLI payload" \
+  '~/plain | Copilot Fusion | [#---------] 15% (200k) | 2 req, 0.26 AIU' \
+  "$(render "$copilot")"
+
 two='{'"$base"',"cost":{"total_cost_usd":1}}'
 
 check "two-line layout" \

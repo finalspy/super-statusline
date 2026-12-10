@@ -35,7 +35,7 @@ read -r -a wanted <<< "$segment_list"
 # used_percentage à null (début de session, post-/compact) faisait lire le coût
 # à la place du pourcentage de contexte. 0x1f n'est pas un caractère d'espacement :
 # les champs vides sont préservés.
-IFS=$'\x1f' read -r cwd model ctx_pct cost rate5h reset5h rate7d reset7d ctx_size effort cache_warm cache_expires pr_number pr_state pr_kind <<< "$(printf '%s' "$input" | jq -r '
+IFS=$'\x1f' read -r cwd model ctx_pct cost rate5h reset5h rate7d reset7d ctx_size effort cache_warm cache_expires pr_number pr_state pr_kind premium_requests ai_units <<< "$(printf '%s' "$input" | jq -r '
   # A missing or unexpectedly typed field becomes "" instead of failing the whole
   # program, which would blank every segment. Newlines and the separator are
   # removed from strings so they cannot shift the fields read by bash.
@@ -43,22 +43,26 @@ IFS=$'\x1f' read -r cwd model ctx_pct cost rate5h reset5h rate7d reset7d ctx_siz
   def str: if type == "string" then gsub("[\n\u001f]"; "") else "" end;
   def num: if type == "number" then tostring else "" end;
   def int: if type == "number" then floor | tostring else "" end;
+  # Claude Code and Copilot CLI share most field names. Where Copilot differs, its
+  # field is tried first and Claude Code, which does not send it, falls through.
   [
     (get(.workspace.current_dir) // get(.cwd) | str),
     (get(.model.display_name) | str),
-    (get(.context_window.used_percentage) | num),
+    (get(.context_window.current_context_used_percentage) // get(.context_window.used_percentage) | num),
     (get(.cost.total_cost_usd) | num),
     (get(.rate_limits.five_hour.used_percentage) | num),
     (get(.rate_limits.five_hour.resets_at) | int),
     (get(.rate_limits.seven_day.used_percentage) | num),
     (get(.rate_limits.seven_day.resets_at) | int),
-    (get(.context_window.context_window_size) | int),
+    (get(.context_window.displayed_context_limit) // get(.context_window.context_window_size) | int),
     (get(.effort.level) | str),
     (get(.prompt_cache.warm) | if type == "boolean" then tostring else "" end),
     (get(.prompt_cache.expires_at) | int),
     (get(.pr.number) | int),
     (get(.pr.review_state) | str),
-    (get(.pr.kind) | str)
+    (get(.pr.kind) | str),
+    (get(.cost.total_premium_requests) | num),
+    (get(.ai_used.formatted) | str)
   ] | join("\u001f")
 ')"
 
@@ -220,12 +224,24 @@ if [ -n "$ctx_pct" ]; then
   ctx_segment="${ctx_color}[${bar}] ${ctx_int}%${ctx_label}${RESET}"
 fi
 
-# Session cost (client-side estimate, USD)
+# Session cost: Claude Code sends an estimate in USD; Copilot CLI sends premium
+# requests and AI units instead.
 cost_segment=""
 if [ -n "$cost" ]; then
   cost_fmt=$(LC_ALL=C /usr/bin/printf '%.2f' "$cost" 2>/dev/null)
   [ -z "$cost_fmt" ] && cost_fmt="0.00"
   cost_segment="${COLOR_COST}\$${cost_fmt}${RESET}"
+else
+  cost_text=""
+  case "$premium_requests" in
+    ""|*[!0-9.]*) ;;
+    *) cost_text="${premium_requests} req" ;;
+  esac
+  case "$ai_units" in
+    ""|*[!0-9.]*) ;;
+    *) cost_text="${cost_text:+${cost_text}, }${ai_units} AIU" ;;
+  esac
+  [ -n "$cost_text" ] && cost_segment="${COLOR_COST}${cost_text}${RESET}"
 fi
 
 # Claude.ai rate-limit usage, 5-hour and 7-day windows (Pro/Max subscribers
