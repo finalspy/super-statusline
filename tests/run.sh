@@ -209,6 +209,38 @@ check "configurator writes nothing when quit" \
   "absent" \
   "$([ -e "$tmp/aborted.conf" ] && echo present || echo absent)"
 
+# Usage: install [options...]; installs from this checkout into a fresh HOME.
+install_home="$tmp/install"
+install() {
+  HOME="$install_home" STATUSLINE_BASE_URL="file://$root" bash "$root/install.sh" --no-configure "$@"
+}
+settings="$install_home/.claude/settings.json"
+mkdir -p "$install_home/.claude"
+echo '{"theme":"dark"}' > "$settings"
+
+install --claude > /dev/null
+check "installer declares the status line and keeps other settings" \
+  '{"theme":"dark","statusLine":{"type":"command","command":"~/.claude/scripts/statusline-command.sh"}}' \
+  "$(jq -c . "$settings")"
+check "installer makes the script executable" \
+  "yes" \
+  "$([ -x "$install_home/.claude/scripts/statusline-command.sh" ] && echo yes || echo no)"
+
+echo '{"statusLine":{"type":"command","command":"mine"}}' > "$settings"
+install --claude > /dev/null
+check "installer keeps an existing status line" "mine" "$(jq -r .statusLine.command "$settings")"
+install --claude --force > /dev/null
+check "installer replaces it with --force" \
+  '~/.claude/scripts/statusline-command.sh' \
+  "$(jq -r .statusLine.command "$settings")"
+
+mkdir -p "$install_home/.copilot"
+printf '// comment\n{}\n' > "$install_home/.copilot/settings.json"
+install --copilot > /dev/null
+check "installer leaves a settings file it cannot parse" \
+  $'// comment\n{}' \
+  "$(cat "$install_home/.copilot/settings.json")"
+
 if [ "$failures" -gt 0 ]; then
   printf '\n%s test(s) failed\n' "$failures"
   exit 1
