@@ -11,13 +11,22 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - name: Lint
-        run: shellcheck statusline-command.sh statusline-configure.sh tests/run.sh scripts/release.sh
+        if: runner.os == 'Linux'
+        run: shellcheck statusline-command.sh statusline-configure.sh install.sh tests/run.sh scripts/release.sh
       - name: Test
-        run: bash tests/run.sh
+        # /bin/bash is 3.2 on macOS, the oldest version users are likely to have.
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          ln -s /bin/bash "$RUNNER_TEMP/bin/bash"
+          PATH="$RUNNER_TEMP/bin:$PATH" bash tests/run.sh
 
   release:
     needs: test
