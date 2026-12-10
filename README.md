@@ -204,6 +204,11 @@ Every push to `main` that passes the tests is released automatically: the
 version follows the [Conventional Commits](https://www.conventionalcommits.org/)
 since the last tag. `bash scripts/release.sh --dry-run` shows what comes next.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md),
+the [security policy](SECURITY.md) and the [accessibility statement](ACCESSIBILITY.md).
+
 ## Credits
 
 super-statusline started as
