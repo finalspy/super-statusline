@@ -44,41 +44,55 @@ full='{'"$base"',"effort":{"level":"high"},
   "prompt_cache":{"warm":true,"expires_at":1893495000},
   "pr":{"number":8,"review_state":"pending"}}'
 
-check "default segments" \
-  'Opus 5 | ~/plain | [####------] 43% (200k) | $1.23 | 5h:18% @10:50 | 7d:41% @Sun 08:30' \
+check "default order" \
+  'Opus 5 (high) | [####------] 43% (200k) | 5h:18% @10:50 | 7d:41% @Sun 08:30 | $1.23 | cache @10:50' \
+  "$(render "$full" STATUSLINE_SEGMENTS='model context quota_5h quota_7d cost cache')"
+
+check "default layout without a terminal width is one line" \
+  '~/plain | PR #8 pending | Opus 5 (high) | [####------] 43% (200k) | 5h:18% @10:50 | 7d:41% @Sun 08:30 | $1.23 | cache @10:50' \
   "$(render "$full")"
 
-check "optional segments" \
-  'Opus 5 (high) | ~/plain | PR #8 pending | [####------] 43% (200k) | $1.23 | 5h:18% @10:50 | 7d:41% @Sun 08:30 | cache @10:50' \
-  "$(render "$full" STATUSLINE_SHOW_EFFORT=1 STATUSLINE_SHOW_PR=1 STATUSLINE_SHOW_CACHE=1)"
+check "custom order, commas and unknown names" \
+  '$1.23 | ~/plain' \
+  "$(render "$full" 'STATUSLINE_SEGMENTS=cost,bogus,*,path')"
+
+check "effort can be hidden" \
+  'Opus 5' \
+  "$(render "$full" STATUSLINE_SEGMENTS=model STATUSLINE_SHOW_EFFORT=0)"
+
+two='{'"$base"',"cost":{"total_cost_usd":1}}'
 
 check "two-line layout" \
-  $'Opus 5 | ~/plain\n$1.00' \
-  "$(render '{'"$base"',"cost":{"total_cost_usd":1}}' STATUSLINE_LAYOUT=two)"
+  $'~/plain\nOpus 5 | $1.00' \
+  "$(render "$two" STATUSLINE_LAYOUT=two)"
 
 check "auto layout, wide terminal" \
-  'Opus 5 | ~/plain | $1.00' \
-  "$(render '{'"$base"',"cost":{"total_cost_usd":1}}' STATUSLINE_LAYOUT=auto COLUMNS=80)"
+  '~/plain | Opus 5 | $1.00' \
+  "$(render "$two" COLUMNS=80)"
 
 check "auto layout, narrow terminal" \
-  $'Opus 5 | ~/plain\n$1.00' \
-  "$(render '{'"$base"',"cost":{"total_cost_usd":1}}' STATUSLINE_LAYOUT=auto COLUMNS=20)"
+  $'~/plain\nOpus 5 | $1.00' \
+  "$(render "$two" COLUMNS=20)"
+
+check "one-line layout ignores the width" \
+  '~/plain | Opus 5 | $1.00' \
+  "$(render "$two" STATUSLINE_LAYOUT=one COLUMNS=20)"
 
 check "unexpected types keep the other segments" \
-  'Opus 5 | ~/plain | $1.00' \
+  '~/plain | Opus 5 | $1.00' \
   "$(render '{'"$base"',"context_window":"x","rate_limits":7,"pr":[],"cost":{"total_cost_usd":1}}')"
 
 check "control characters are removed from the model name" \
-  'A[31mB | ~/plain' \
+  '~/plain | A[31mB' \
   "$(render '{"cwd":"'"$HOME"'/plain","model":{"display_name":"A\u001b[31m\nB"}}')"
 
-printf 'STATUSLINE_SHOW_MODEL=0\nSTATUSLINE_SHOW_PATH=1\nSTATUSLINE_PATH_MAX_LEN=$(touch %s/executed)\n' "$tmp" > "$tmp/conf"
-check "config file hides a segment" \
+printf 'STATUSLINE_SEGMENTS="path"\nSTATUSLINE_PATH_MAX_LEN=$(touch %s/executed)\n' "$tmp" > "$tmp/conf"
+check "config file selects the segments, quotes accepted" \
   '~/plain' \
   "$(render '{'"$base"'}' "STATUSLINE_CONFIG=$tmp/conf")"
 check "environment overrides the config file" \
-  'Opus 5 | ~/plain' \
-  "$(render '{'"$base"'}' "STATUSLINE_CONFIG=$tmp/conf" STATUSLINE_SHOW_MODEL=1 STATUSLINE_PATH_ABBREV=1)"
+  'Opus 5' \
+  "$(render '{'"$base"'}' "STATUSLINE_CONFIG=$tmp/conf" STATUSLINE_SEGMENTS=model STATUSLINE_PATH_ABBREV=1)"
 check "config file content is never executed" \
   "absent" \
   "$([ -e "$tmp/executed" ] && echo present || echo absent)"
@@ -88,14 +102,20 @@ git init -q "$repo"
 git -C "$repo" symbolic-ref HEAD refs/heads/work
 touch "$repo/new-file"
 check "git status marks uncommitted files" \
-  "work * | $repo" \
-  "$(render '{"cwd":"'"$repo"'"}' STATUSLINE_SHOW_GIT_STATUS=1)"
+  "$repo | work *" \
+  "$(render '{"cwd":"'"$repo"'"}')"
 
-# 20 empty answers accept every default and confirm the save.
+# Empty answers accept every default and confirm the save.
 printf '\n%.0s' {1..20} | STATUSLINE_CONFIG="$tmp/wizard.conf" bash "$root/statusline-configure.sh" > /dev/null
 check "configurator writes the defaults" \
-  "STATUSLINE_LAYOUT=one" \
+  "STATUSLINE_LAYOUT=auto" \
   "$(grep '^STATUSLINE_LAYOUT=' "$tmp/wizard.conf" 2>/dev/null)"
+
+# Preset 1, then a custom order with a typo first, then defaults.
+printf '1\nmodle\ncost / path\n\n\n\n\n\n' | STATUSLINE_CONFIG="$tmp/custom.conf" bash "$root/statusline-configure.sh" > /dev/null
+check "configurator saves a custom order" \
+  "STATUSLINE_SEGMENTS=cost / path" \
+  "$(grep '^STATUSLINE_SEGMENTS=' "$tmp/custom.conf" 2>/dev/null)"
 
 echo q | STATUSLINE_CONFIG="$tmp/aborted.conf" bash "$root/statusline-configure.sh" > /dev/null
 check "configurator writes nothing when quit" \

@@ -12,38 +12,30 @@ if [ ! -f "$statusline" ]; then
   exit 1
 fi
 
-# Every setting with its default, in the order they are written to the file.
-SETTINGS="
-SHOW_MODEL=1
-SHOW_EFFORT=0
-SHOW_BRANCH=1
-SHOW_GIT_STATUS=0
-SHOW_PATH=1
-PATH_ABBREV=0
-PATH_MAX_LEN=40
-SHOW_PR=0
-SHOW_CONTEXT=1
-SHOW_COST=1
-SHOW_QUOTA_5H=1
-SHOW_QUOTA_7D=1
-SHOW_CACHE=0
-LAYOUT=one
-"
+# Known segments and ready-made selections ("/" starts a new line).
+segments="path git pr model context quota_5h quota_7d cost cache"
+preset_minimal="path git / model context"
+preset_standard="path git / model context quota_5h quota_7d cost"
+preset_full="path git pr / model context quota_5h quota_7d cost cache"
 
-keys=""
-for entry in $SETTINGS; do
-  key="STATUSLINE_${entry%%=*}"
-  keys="${keys} ${key}"
-  export "${key}=${entry#*=}"
-done
+# Every setting with its default, in the order they are written to the file.
+export STATUSLINE_SEGMENTS="$preset_full"
+export STATUSLINE_SHOW_GIT_STATUS=1
+export STATUSLINE_SHOW_EFFORT=1
+export STATUSLINE_PATH_ABBREV=0
+export STATUSLINE_PATH_MAX_LEN=40
+export STATUSLINE_LAYOUT=auto
+keys="STATUSLINE_SEGMENTS STATUSLINE_SHOW_GIT_STATUS STATUSLINE_SHOW_EFFORT STATUSLINE_PATH_ABBREV STATUSLINE_PATH_MAX_LEN STATUSLINE_LAYOUT"
 
 # Start from the current file, so that Enter keeps what is already configured.
 if [ -f "$config" ]; then
   while IFS= read -r line || [ -n "$line" ]; do
     line="${line%$'\r'}"
     key="${line%%=*}"
+    value="${line#*=}"
+    case "$value" in \"*\") value="${value#\"}"; value="${value%\"}" ;; esac
     case " $keys " in
-      *" $key "*) export "${key}=${line#*=}" ;;
+      *" $key "*) export "${key}=${value}" ;;
     esac
   done < "$config"
 fi
@@ -131,15 +123,78 @@ ask_path_length() {
   done
 }
 
+ask_preset() {
+  local current="$STATUSLINE_SEGMENTS"
+  while true; do
+    screen "Which segments?"
+    echo "  1) minimal"
+    export STATUSLINE_SEGMENTS="$preset_minimal"
+    preview
+    echo
+    echo "  2) standard"
+    export STATUSLINE_SEGMENTS="$preset_standard"
+    preview
+    echo
+    echo "  3) full"
+    export STATUSLINE_SEGMENTS="$preset_full"
+    preview
+    echo
+    echo "  k) keep the current selection"
+    export STATUSLINE_SEGMENTS="$current"
+    preview
+    echo
+    prompt "[1/2/3/k, q to quit, Enter = k]"
+    case "${answer:-k}" in
+      1) export STATUSLINE_SEGMENTS="$preset_minimal"; return ;;
+      2) export STATUSLINE_SEGMENTS="$preset_standard"; return ;;
+      3) export STATUSLINE_SEGMENTS="$preset_full"; return ;;
+      k|K) return ;;
+    esac
+  done
+}
+
+ask_order() {
+  local name names valid error=""
+  while true; do
+    screen "Order"
+    preview
+    echo
+    echo "  Current:   ${STATUSLINE_SEGMENTS}"
+    echo "  Available: ${segments}"
+    echo
+    echo "  Type the segments you want, in order. \"/\" starts a new line."
+    [ -n "$error" ] && echo "  ${error}"
+    prompt "[new list, q to quit, Enter = keep]"
+    [ -n "$answer" ] || return 0
+    read -r -a names <<< "${answer//,/ }"
+    valid=""
+    error=""
+    for name in ${names[@]+"${names[@]}"}; do
+      case " $segments / " in
+        *" $name "*) valid="${valid:+${valid} }${name}" ;;
+        *) error="Unknown segment: ${name}" ;;
+      esac
+    done
+    if [ -z "$error" ] && [ -n "$valid" ]; then
+      export STATUSLINE_SEGMENTS="$valid"
+    fi
+  done
+}
+
+# Usage: shown <segment>
+shown() {
+  [[ " ${STATUSLINE_SEGMENTS//,/ } " == *" $1 "* ]]
+}
+
 ask_layout() {
-  local current="$STATUSLINE_LAYOUT" number=1 choice
+  local current="$STATUSLINE_LAYOUT" number=3 choice
   case "$current" in
+    one) number=1 ;;
     two) number=2 ;;
-    auto) number=3 ;;
   esac
   while true; do
     screen "Layout"
-    for choice in "1 one line" "2 two lines" "3 auto: two lines only when the terminal is too narrow"; do
+    for choice in "1 one line" "2 two lines" "3 auto: two lines only when the terminal is too narrow (recommended)"; do
       echo "  ${choice%% *}) ${choice#* }"
       case "${choice%% *}" in
         1) export STATUSLINE_LAYOUT=one ;;
@@ -159,27 +214,20 @@ ask_layout() {
   done
 }
 
-ask_toggle SHOW_MODEL "Model name"
-if [ "$STATUSLINE_SHOW_MODEL" = "1" ]; then
-  ask_toggle SHOW_EFFORT "Reasoning effort after the model"
-fi
-ask_toggle SHOW_BRANCH "Git branch"
-if [ "$STATUSLINE_SHOW_BRANCH" = "1" ]; then
+ask_preset
+ask_order
+if shown git; then
   ask_toggle SHOW_GIT_STATUS "Uncommitted changes (*) and commits ahead/behind (visible if this repository has any)"
 fi
-ask_toggle SHOW_PATH "Current path"
-if [ "$STATUSLINE_SHOW_PATH" = "1" ]; then
+if shown model; then
+  ask_toggle SHOW_EFFORT "Reasoning effort after the model"
+fi
+if shown path; then
   ask_toggle PATH_ABBREV "Abbreviate long paths"
   if [ "$STATUSLINE_PATH_ABBREV" = "1" ]; then
     ask_path_length
   fi
 fi
-ask_toggle SHOW_PR "Open pull request and review state"
-ask_toggle SHOW_CONTEXT "Context window usage"
-ask_toggle SHOW_COST "Session cost"
-ask_toggle SHOW_QUOTA_5H "5-hour quota (Pro/Max)"
-ask_toggle SHOW_QUOTA_7D "Weekly quota (Pro/Max)"
-ask_toggle SHOW_CACHE "Prompt cache expiry"
 ask_layout
 
 screen "Result"

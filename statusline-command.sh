@@ -13,16 +13,18 @@ load_config() {
     key="${line%%=*}"
     value="${line#*=}"
     case "$key" in *[!A-Z0-9_]*) continue ;; esac
+    # Surrounding double quotes are accepted and removed.
+    case "$value" in \"*\") value="${value#\"}"; value="${value%\"}" ;; esac
     [ -n "${!key+set}" ] || printf -v "$key" '%s' "$value"
   done < "$file"
 }
 load_config
 
-# Usage: enabled <SEGMENT> <default 0|1>
-enabled() {
-  local var="STATUSLINE_SHOW_$1"
-  [ "${!var:-$2}" = "1" ]
-}
+# Segments to display, in order; "/" starts a new line (see STATUSLINE_LAYOUT).
+# Commas work as well as spaces. read -a splits without expanding globs.
+segment_list="${STATUSLINE_SEGMENTS:-path git pr / model context quota_5h quota_7d cost cache}"
+segment_list="${segment_list//,/ }"
+read -r -a wanted <<< "$segment_list"
 
 # Single jq call: extract every field needed in one pass to avoid spawning
 # one jq process per field on every debounced status-line refresh.
@@ -129,7 +131,7 @@ fi
 
 # Git branch (empty if not a repo). --no-optional-locks avoids lock contention.
 branch=""
-if enabled BRANCH 1 && git -C "$cwd" --no-optional-locks rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+if [[ " $segment_list " == *" git "* ]] && git -C "$cwd" --no-optional-locks rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   branch=$(git -C "$cwd" --no-optional-locks branch --show-current 2>/dev/null)
   if [ -z "$branch" ]; then
     branch=$(git -C "$cwd" --no-optional-locks rev-parse --short HEAD 2>/dev/null)
@@ -137,10 +139,10 @@ if enabled BRANCH 1 && git -C "$cwd" --no-optional-locks rev-parse --is-inside-w
   branch=${branch//[[:cntrl:]]/}
 fi
 
-# Working tree state, off by default: "*" for uncommitted or untracked files,
+# Working tree state (STATUSLINE_SHOW_GIT_STATUS=0 hides it): "*" for uncommitted or untracked files,
 # then the number of commits ahead of and behind the upstream branch.
 git_state=""
-if [ -n "$branch" ] && enabled GIT_STATUS 0; then
+if [ -n "$branch" ] && [ "${STATUSLINE_SHOW_GIT_STATUS:-1}" = "1" ]; then
   dirty=""
   ahead=0
   behind=0
@@ -259,7 +261,7 @@ quota_segment() {
 rate_segment=$(quota_segment "5h" "$rate5h" "$reset5h" "%H:%M")
 week_segment=$(quota_segment "7d" "$rate7d" "$reset7d" "%a %H:%M")
 
-# Prompt cache, off by default: until when it stays warm. Once cold, the next
+# Prompt cache: until when it stays warm. Once cold, the next
 # request pays to write the whole context again.
 cache_segment=""
 case "$cache_warm" in
@@ -275,7 +277,7 @@ case "$cache_warm" in
   false) cache_segment="${COLOR_CTX_MID}cache:cold${RESET}" ;;
 esac
 
-# Open pull request (GitHub) or merge request (GitLab) of the branch, off by default.
+# Open pull request (GitHub) or merge request (GitLab) of the branch.
 pr_segment=""
 case "$pr_number" in
   ""|*[!0-9]*) ;;
@@ -293,69 +295,63 @@ case "$pr_number" in
     ;;
 esac
 
-segments=()
-
-# Usage: add_segment <SEGMENT> <default 0|1> <text>; empty text is skipped.
-add_segment() {
-  if [ -n "$3" ] && enabled "$1" "$2"; then
-    segments+=("$3")
-  fi
-}
-
 model_segment=""
 if [ -n "$model" ]; then
   effort_label=""
-  [ -n "$effort" ] && enabled EFFORT 0 && effort_label=" (${effort})"
+  [ -n "$effort" ] && [ "${STATUSLINE_SHOW_EFFORT:-1}" = "1" ] && effort_label=" (${effort})"
   model_segment="${COLOR_MODEL}${model}${effort_label}${RESET}"
 fi
 branch_segment=""
 [ -n "$branch" ] && branch_segment="${COLOR_BRANCH}${branch}${git_state:+ ${git_state}}${RESET}"
 
-add_segment MODEL 1 "$model_segment"
-add_segment BRANCH 1 "$branch_segment"
-add_segment PATH 1 "${COLOR_PATH}${short_path}${RESET}"
-add_segment PR 0 "$pr_segment"
-# Segments above describe the session, those below what it consumes.
-session_count=${#segments[@]}
-add_segment CONTEXT 1 "$ctx_segment"
-add_segment COST 1 "$cost_segment"
-add_segment QUOTA_5H 1 "$rate_segment"
-add_segment QUOTA_7D 1 "$week_segment"
-add_segment CACHE 0 "$cache_segment"
+# Assemble in the requested order, both as a single line and broken at each "/".
+# Segments without data and unknown names are skipped.
+nl=$'\n'
+separator=" ${COLOR_SEP}|${RESET} "
+single=""
+broken=""
+line=""
+# The trailing "/" flushes the last line.
+for name in ${wanted[@]+"${wanted[@]}"} /; do
+  text=""
+  case "$name" in
+    /)
+      [ -n "$line" ] && broken="${broken:+${broken}${nl}}${line}"
+      line=""
+      continue
+      ;;
+    path)     text="${COLOR_PATH}${short_path}${RESET}" ;;
+    git)      text="$branch_segment" ;;
+    pr)       text="$pr_segment" ;;
+    model)    text="$model_segment" ;;
+    context)  text="$ctx_segment" ;;
+    quota_5h) text="$rate_segment" ;;
+    quota_7d) text="$week_segment" ;;
+    cost)     text="$cost_segment" ;;
+    cache)    text="$cache_segment" ;;
+  esac
+  [ -n "$text" ] || continue
+  single="${single:+${single}${separator}}${text}"
+  line="${line:+${line}${separator}}${text}"
+done
 
-# Usage: join_segments <segment>...
-join_segments() {
-  local out="" seg
-  for seg in "$@"; do
-    out="${out:+${out} ${COLOR_SEP}|${RESET} }${seg}"
-  done
-  printf '%s' "$out"
-}
-
-session_line=$(join_segments ${segments[@]+"${segments[@]:0:$session_count}"})
-usage_line=$(join_segments ${segments[@]+"${segments[@]:$session_count}"})
-output=$(join_segments ${segments[@]+"${segments[@]}"})
-
-# Layout: "one" line (default), "two" lines, or "auto": two only when the single
-# line is wider than the terminal (COLUMNS is set by Claude Code).
-two_lines=0
-case "${STATUSLINE_LAYOUT:-one}" in
-  two) two_lines=1 ;;
-  auto)
+# Layout: "auto" (default) breaks the lines only when the single line is wider
+# than the terminal (COLUMNS is set by Claude Code), "one" never, "two" always.
+output="$single"
+case "${STATUSLINE_LAYOUT:-auto}" in
+  one) ;;
+  two) output="$broken" ;;
+  *)
     case "${COLUMNS:-}" in
       ""|*[!0-9]*) ;;
       *)
         shopt -s extglob
-        plain="${output//$'\033'\[*([0-9;])m/}"
+        plain="${single//$'\033'\[*([0-9;])m/}"
         # Claude Code keeps a few columns for its own padding.
-        [ "${#plain}" -gt $(( COLUMNS - 4 )) ] && two_lines=1
+        [ "${#plain}" -gt $(( COLUMNS - 4 )) ] && output="$broken"
         ;;
     esac
     ;;
 esac
-
-if [ "$two_lines" = "1" ] && [ -n "$session_line" ] && [ -n "$usage_line" ]; then
-  output="${session_line}"$'\n'"${usage_line}"
-fi
 
 printf '%s' "$output"
