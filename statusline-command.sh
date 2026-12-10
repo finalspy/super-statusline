@@ -275,11 +275,42 @@ else
   [ -n "$cost_text" ] && cost_segment="${COLOR_COST}${cost_text}${RESET}"
 fi
 
+# Colors a quota by how fast it is being spent rather than by how much is used:
+# the gap, in points, between the share of the quota used and the share of the
+# window elapsed. Nearly exhausted is always red.
+# Usage: set_pace_color <used percentage> <elapsed percentage>
+set_pace_color() {
+  local gap=$(( $1 - $2 ))
+  if [ "$1" -ge 95 ] || [ "$gap" -gt 25 ]; then
+    level_color="$COLOR_ALERT"
+  elif [ "$gap" -gt 10 ]; then
+    level_color="$COLOR_WARN"
+  elif [ "$gap" -gt 0 ]; then
+    level_color="$COLOR_NOTICE"
+  else
+    level_color="$COLOR_OK"
+  fi
+}
+
+# Sets $duration from a number of seconds: 3d4h, 2h05 or 12m.
+set_duration() {
+  local days=$(( $1 / 86400 )) hours=$(( $1 % 86400 / 3600 )) minutes=$(( $1 % 3600 / 60 ))
+  if [ "$days" -gt 0 ]; then
+    duration="${days}d${hours}h"
+  elif [ "$hours" -gt 0 ]; then
+    duration="${hours}h$(( minutes / 10 ))$(( minutes % 10 ))"
+  else
+    duration="${minutes}m"
+  fi
+}
+
 # Claude.ai rate-limit usage, 5-hour and 7-day windows (Pro/Max subscribers
 # only; each window is absent independently).
-# Usage: quota_segment <name> <label> <used_percentage> <resets_at> <date format>
+# STATUSLINE_RESET shows the renewal as a "clock" time or the time "remaining";
+# STATUSLINE_QUOTA_COLOR colors by "usage" or by "pace".
+# Usage: quota_segment <name> <label> <used_percentage> <resets_at> <date format> <window seconds>
 quota_segment() {
-  local name="$1" label="$2" pct="$3" reset="$4" fmt="$5" pct_int text when
+  local name="$1" label="$2" pct="$3" reset="$4" fmt="$5" window="$6" pct_int text when left
   [ -n "$pct" ] || return 0
   pct_int=$(LC_ALL=C /usr/bin/printf '%.0f' "$pct" 2>/dev/null)
   [ -z "$pct_int" ] && pct_int=0
@@ -290,21 +321,32 @@ quota_segment() {
     text="${label}:${pct_int}%"
   fi
   set_level_color "$pct_int"
-  # Window renewal time (epoch seconds, shown in local time). Only digits are
+  # Window renewal (epoch seconds, shown in local time). Only digits are
   # accepted before calling date. GNU date uses -d @N, BSD/macOS date uses -r N.
   # LC_ALL=C keeps day names in English whatever the system locale.
   case "$reset" in
     ""|*[!0-9]*) ;;
     *)
-      when=$(LC_ALL=C date -d "@$reset" +"$fmt" 2>/dev/null || LC_ALL=C date -r "$reset" +"$fmt" 2>/dev/null)
-      [ -n "$when" ] && text="${text} @${when}"
+      left=$(( reset - $(date +%s) ))
+      if [ "${STATUSLINE_QUOTA_COLOR:-usage}" = "pace" ] && [ "$left" -gt 0 ] && [ "$left" -le "$window" ]; then
+        set_pace_color "$pct_int" $(( (window - left) * 100 / window ))
+      fi
+      if [ "${STATUSLINE_RESET:-clock}" = "remaining" ]; then
+        if [ "$left" -gt 0 ]; then
+          set_duration "$left"
+          text="${text} in ${duration}"
+        fi
+      else
+        when=$(LC_ALL=C date -d "@$reset" +"$fmt" 2>/dev/null || LC_ALL=C date -r "$reset" +"$fmt" 2>/dev/null)
+        [ -n "$when" ] && text="${text} @${when}"
+      fi
       ;;
   esac
   printf '%s' "${level_color}${text}${RESET}"
 }
 
-rate_segment=$(quota_segment quota_5h "5h" "$rate5h" "$reset5h" "%H:%M")
-week_segment=$(quota_segment quota_7d "7d" "$rate7d" "$reset7d" "%a %H:%M")
+rate_segment=$(quota_segment quota_5h "5h" "$rate5h" "$reset5h" "%H:%M" 18000)
+week_segment=$(quota_segment quota_7d "7d" "$rate7d" "$reset7d" "%a %H:%M" 604800)
 
 # Prompt cache: until when it stays warm. Once cold, the next
 # request pays to write the whole context again.

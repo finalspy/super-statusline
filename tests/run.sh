@@ -113,6 +113,30 @@ check "emoji icons count as two columns" \
   $'📁 ~/plain\n🤖 Opus 5' \
   "$(render '{'"$base"'}' STATUSLINE_ICONS=emoji STATUSLINE_SEGMENTS='path / model' COLUMNS=25 LC_ALL=C)"
 
+# Usage: quota_in <used percentage> <seconds before renewal>
+quota_in() {
+  printf '{"rate_limits":{"five_hour":{"used_percentage":%s,"resets_at":%s}}}' "$1" $(( $(date +%s) + $2 ))
+}
+
+check "remaining time, hours" \
+  '5h:18% in 2h05' \
+  "$(render "$(quota_in 18 7530)" STATUSLINE_SEGMENTS=quota_5h STATUSLINE_RESET=remaining)"
+
+check "remaining time, days" \
+  '5h:18% in 3d4h' \
+  "$(render "$(quota_in 18 273630)" STATUSLINE_SEGMENTS=quota_5h STATUSLINE_RESET=remaining)"
+
+# Usage: pace_color <used percentage> <seconds before renewal>
+pace_color() {
+  quota_in "$1" "$2" |
+    STATUSLINE_SEGMENTS=quota_5h STATUSLINE_QUOTA_COLOR=pace bash "$root/statusline-command.sh" |
+    sed $'s/^\033\\[\\([0-9;]*\\)m.*/\\1/'
+}
+
+check "pace: 80% used just before the renewal is fine" "32" "$(pace_color 80 600)"
+check "pace: 80% used in the first hour is not" "31" "$(pace_color 80 14400)"
+check "pace: nearly exhausted is always red" "31" "$(pace_color 97 60)"
+
 two='{'"$base"',"cost":{"total_cost_usd":1}}'
 
 check "two-line layout" \
