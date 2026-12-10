@@ -167,17 +167,37 @@ if [ -n "$branch" ] && [ "${STATUSLINE_SHOW_GIT_STATUS:-1}" = "1" ]; then
   [ "$behind" != "0" ] && git_state="${git_state}↓${behind}"
 fi
 
-# ANSI colors (dimmed, terminal-friendly)
-COLOR_MODEL=$'\033[2;36m'   # dim cyan
-COLOR_BRANCH=$'\033[2;33m'  # dim yellow
-COLOR_PATH=$'\033[2;32m'    # dim green
-COLOR_SEP=$'\033[2;37m'     # dim white
-COLOR_CTX_LOW=$'\033[2;32m'  # dim green  (<50% used)
-COLOR_CTX_MID=$'\033[2;33m'  # dim yellow (50-79% used)
-COLOR_CTX_HIGH=$'\033[2;31m' # dim red    (>=80% used)
-COLOR_COST=$'\033[2;35m'    # dim magenta
-COLOR_RATE=$'\033[2;34m'    # dim blue
+# ANSI colors. Labels are dimmed; usage levels are not, so that yellow and
+# orange stay distinct. Orange needs a 256-color terminal.
+COLOR_MODEL=$'\033[2;36m'    # dim cyan
+COLOR_BRANCH=$'\033[2;33m'   # dim yellow
+COLOR_PATH=$'\033[2;32m'     # dim green
+COLOR_SEP=$'\033[2;37m'      # dim white
+COLOR_COST=$'\033[2;35m'     # dim magenta
+COLOR_INFO=$'\033[2;34m'     # dim blue
+COLOR_OK=$'\033[32m'         # green   (<50% used)
+COLOR_NOTICE=$'\033[33m'     # yellow  (50-74%)
+COLOR_WARN=$'\033[38;5;208m' # orange  (75-89%)
+COLOR_ALERT=$'\033[31m'      # red     (>=90%)
 RESET=$'\033[0m'
+# https://no-color.org: any non-empty NO_COLOR turns every color off.
+if [ -n "${NO_COLOR:-}" ]; then
+  COLOR_MODEL="" COLOR_BRANCH="" COLOR_PATH="" COLOR_SEP="" COLOR_COST="" COLOR_INFO=""
+  COLOR_OK="" COLOR_NOTICE="" COLOR_WARN="" COLOR_ALERT="" RESET=""
+fi
+
+# Sets $level_color for a usage percentage (integer).
+set_level_color() {
+  if [ "$1" -lt 50 ]; then
+    level_color="$COLOR_OK"
+  elif [ "$1" -lt 75 ]; then
+    level_color="$COLOR_NOTICE"
+  elif [ "$1" -lt 90 ]; then
+    level_color="$COLOR_WARN"
+  else
+    level_color="$COLOR_ALERT"
+  fi
+}
 
 # Context window usage bar (only when the API has already returned a
 # percentage; null happens at session start and right after /compact).
@@ -189,13 +209,7 @@ if [ -n "$ctx_pct" ]; then
   # awk n'est pas une alternative : il rend "0,15" (virgule) sur macOS.
   ctx_int=$(LC_ALL=C /usr/bin/printf '%.0f' "$ctx_pct" 2>/dev/null)
   [ -z "$ctx_int" ] && ctx_int=0
-  if [ "$ctx_int" -lt 50 ]; then
-    ctx_color="$COLOR_CTX_LOW"
-  elif [ "$ctx_int" -lt 80 ]; then
-    ctx_color="$COLOR_CTX_MID"
-  else
-    ctx_color="$COLOR_CTX_HIGH"
-  fi
+  set_level_color "$ctx_int"
 
   bar_width=10
   filled=$(( ctx_int * bar_width / 100 ))
@@ -221,7 +235,7 @@ if [ -n "$ctx_pct" ]; then
       ;;
   esac
 
-  ctx_segment="${ctx_color}[${bar}] ${ctx_int}%${ctx_label}${RESET}"
+  ctx_segment="${level_color}[${bar}] ${ctx_int}%${ctx_label}${RESET}"
 fi
 
 # Session cost: Claude Code sends an estimate in USD; Copilot CLI sends premium
@@ -248,19 +262,12 @@ fi
 # only; each window is absent independently).
 # Usage: quota_segment <label> <used_percentage> <resets_at> <date format>
 quota_segment() {
-  local label="$1" pct="$2" reset="$3" fmt="$4" pct_int text when color
+  local label="$1" pct="$2" reset="$3" fmt="$4" pct_int text when
   [ -n "$pct" ] || return 0
   pct_int=$(LC_ALL=C /usr/bin/printf '%.0f' "$pct" 2>/dev/null)
   [ -z "$pct_int" ] && pct_int=0
   text="${label}:${pct_int}%"
-  # Same warning thresholds as the context bar; blue while there is headroom.
-  if [ "$pct_int" -lt 50 ]; then
-    color="$COLOR_RATE"
-  elif [ "$pct_int" -lt 80 ]; then
-    color="$COLOR_CTX_MID"
-  else
-    color="$COLOR_CTX_HIGH"
-  fi
+  set_level_color "$pct_int"
   # Window renewal time (epoch seconds, shown in local time). Only digits are
   # accepted before calling date. GNU date uses -d @N, BSD/macOS date uses -r N.
   # LC_ALL=C keeps day names in English whatever the system locale.
@@ -271,7 +278,7 @@ quota_segment() {
       [ -n "$when" ] && text="${text} @${when}"
       ;;
   esac
-  printf '%s' "${color}${text}${RESET}"
+  printf '%s' "${level_color}${text}${RESET}"
 }
 
 rate_segment=$(quota_segment "5h" "$rate5h" "$reset5h" "%H:%M")
@@ -286,11 +293,11 @@ case "$cache_warm" in
       ""|*[!0-9]*) ;;
       *)
         cache_hm=$(date -d "@$cache_expires" +%H:%M 2>/dev/null || date -r "$cache_expires" +%H:%M 2>/dev/null)
-        [ -n "$cache_hm" ] && cache_segment="${COLOR_RATE}cache @${cache_hm}${RESET}"
+        [ -n "$cache_hm" ] && cache_segment="${COLOR_INFO}cache @${cache_hm}${RESET}"
         ;;
     esac
     ;;
-  false) cache_segment="${COLOR_CTX_MID}cache:cold${RESET}" ;;
+  false) cache_segment="${COLOR_NOTICE}cache:cold${RESET}" ;;
 esac
 
 # Open pull request (GitHub) or merge request (GitLab) of the branch.
@@ -300,11 +307,11 @@ case "$pr_number" in
   *)
     pr_text="PR #${pr_number}"
     [ "$pr_kind" = "mr" ] && pr_text="MR !${pr_number}"
-    pr_color="$COLOR_RATE"
+    pr_color="$COLOR_INFO"
     case "$pr_state" in
-      approved)          pr_text="${pr_text} approved"; pr_color="$COLOR_CTX_LOW" ;;
-      changes_requested) pr_text="${pr_text} changes requested"; pr_color="$COLOR_CTX_HIGH" ;;
-      pending)           pr_text="${pr_text} pending"; pr_color="$COLOR_CTX_MID" ;;
+      approved)          pr_text="${pr_text} approved"; pr_color="$COLOR_OK" ;;
+      changes_requested) pr_text="${pr_text} changes requested"; pr_color="$COLOR_ALERT" ;;
+      pending)           pr_text="${pr_text} pending"; pr_color="$COLOR_NOTICE" ;;
       draft)             pr_text="${pr_text} draft"; pr_color="$COLOR_SEP" ;;
     esac
     pr_segment="${pr_color}${pr_text}${RESET}"

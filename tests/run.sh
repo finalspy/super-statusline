@@ -9,6 +9,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 # Isolate from the settings of whoever runs the tests.
+unset NO_COLOR COLUMNS
 for var in $(compgen -v STATUSLINE_); do
   unset "$var"
 done
@@ -70,6 +71,21 @@ copilot='{"cwd":"'"$HOME"'/plain","model":{"id":"auto","display_name":"Copilot F
 check "Copilot CLI payload" \
   '~/plain | Copilot Fusion | [#---------] 15% (200k) | 2 req, 0.26 AIU' \
   "$(render "$copilot")"
+
+# Usage: color_of <percentage>; prints the SGR parameters of the 5-hour quota.
+color_of() {
+  printf '{"rate_limits":{"five_hour":{"used_percentage":%s}}}' "$1" |
+    STATUSLINE_SEGMENTS=quota_5h bash "$root/statusline-command.sh" |
+    sed $'s/^\033\\[\\([0-9;]*\\)m.*/\\1/'
+}
+
+check "color levels" \
+  '32 32 33 33 38;5;208 38;5;208 31' \
+  "$(for p in 0 49 50 74 75 89 90; do color_of "$p"; echo; done | paste -sd " " -)"
+
+check "NO_COLOR removes every escape sequence" \
+  "$(render "$full")" \
+  "$(printf '%s' "$full" | NO_COLOR=1 bash "$root/statusline-command.sh")"
 
 two='{'"$base"',"cost":{"total_cost_usd":1}}'
 
