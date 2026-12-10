@@ -100,6 +100,19 @@ check "bar glyphs count as one column, even in the C locale" \
   '~/plain | ████░░░░░░ 43%' \
   "$(render '{'"$base"',"context_window":{"used_percentage":43}}' STATUSLINE_SEGMENTS='path / context' COLUMNS=30 LC_ALL=C)"
 
+check "emoji icons" \
+  '📁 ~/plain | 🤖 Opus 5 | 💰 $1.00' \
+  "$(render '{'"$base"',"cost":{"total_cost_usd":1}}' STATUSLINE_ICONS=emoji)"
+
+check "Nerd Font icons" \
+  $'\xef\x81\xbc ~/plain | \xef\x8b\x9b Opus 5' \
+  "$(render '{'"$base"'}' STATUSLINE_ICONS=nerd)"
+
+# "XX ~/plain | XX Opus 5" is 22 columns: too wide for 25 minus the 4 of padding.
+check "emoji icons count as two columns" \
+  $'📁 ~/plain\n🤖 Opus 5' \
+  "$(render '{'"$base"'}' STATUSLINE_ICONS=emoji STATUSLINE_SEGMENTS='path / model' COLUMNS=25 LC_ALL=C)"
+
 two='{'"$base"',"cost":{"total_cost_usd":1}}'
 
 check "two-line layout" \

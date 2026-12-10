@@ -349,6 +349,44 @@ fi
 branch_segment=""
 [ -n "$branch" ] && branch_segment="${COLOR_BRANCH}${branch}${git_state:+ ${git_state}}${RESET}"
 
+# Icons before each segment: STATUSLINE_ICONS is "none" (default), "emoji", or
+# "nerd" (needs a Nerd Font in the terminal). Sets $icon and $icon_cells, the
+# placeholder used to measure its width.
+set_icon() {
+  icon=""
+  icon_cells="x"
+  case "${STATUSLINE_ICONS:-none}" in
+    emoji)
+      icon_cells="xx"
+      case "$1" in
+        path)      icon="📁" ;;
+        git)       icon="🌿" ;;
+        pr)        icon="🔀" ;;
+        model)     icon="🤖" ;;
+        context)   icon="🧠" ;;
+        quota_5h)  icon="⏳" ;;
+        quota_7d)  icon="📅" ;;
+        cost)      icon="💰" ;;
+        cache)     icon="💾" ;;
+      esac
+      ;;
+    nerd)
+      # UTF-8 bytes of the code points: bash 3.2 has no \u escape.
+      case "$1" in
+        path)      icon=$'\xef\x81\xbc' ;;
+        git)       icon=$'\xee\x82\xa0' ;;
+        pr)        icon=$'\xef\x84\xa6' ;;
+        model)     icon=$'\xef\x8b\x9b' ;;
+        context)   icon=$'\xef\x83\xa4' ;;
+        quota_5h)  icon=$'\xef\x80\x97' ;;
+        quota_7d)  icon=$'\xef\x81\xb3' ;;
+        cost)      icon=$'\xef\x83\x96' ;;
+        cache)     icon=$'\xef\x87\x80' ;;
+      esac
+      ;;
+  esac
+}
+
 # Assemble in the requested order, both as a single line and broken at each "/".
 # Segments without data and unknown names are skipped.
 nl=$'\n'
@@ -356,6 +394,7 @@ separator=" ${COLOR_SEP}|${RESET} "
 single=""
 broken=""
 line=""
+extra_glyphs=()
 # The trailing "/" flushes the last line.
 for name in ${wanted[@]+"${wanted[@]}"} /; do
   text=""
@@ -376,6 +415,14 @@ for name in ${wanted[@]+"${wanted[@]}"} /; do
     cache)    text="$cache_segment" ;;
   esac
   [ -n "$text" ] || continue
+  set_icon "$name"
+  if [ -n "$icon" ]; then
+    # Inside the segment's own color, so right after its first escape sequence.
+    color=""
+    [[ "$text" == $'\033'* ]] && color="${text%%m*}m"
+    text="${color}${icon} ${text#"$color"}"
+    extra_glyphs+=("${icon}=${icon_cells}")
+  fi
   single="${single:+${single}${separator}}${text}"
   line="${line:+${line}${separator}}${text}"
 done
@@ -395,6 +442,9 @@ case "${STATUSLINE_LAYOUT:-auto}" in
         # Count each multi-byte glyph as one column, whatever the locale.
         for glyph in "█" "░" "↑" "↓" "→"; do
           plain="${plain//$glyph/x}"
+        done
+        for glyph in ${extra_glyphs[@]+"${extra_glyphs[@]}"}; do
+          plain="${plain//${glyph%=*}/${glyph#*=}}"
         done
         # Claude Code keeps a few columns for its own padding.
         [ "${#plain}" -gt $(( COLUMNS - 4 )) ] && output="$broken"
