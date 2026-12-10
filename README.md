@@ -52,7 +52,7 @@ from their documentation:
 | Gemini CLI | its footer items can only be shown or hidden |
 | Kiro CLI | no custom status line setting documented |
 | Aider | no status line option |
-| OpenCode | no custom status line found in its configuration documentation |
+| OpenCode | no command hook; it would take a dedicated plugin ([on the roadmap](#roadmap)) |
 | Qwen Code, Cursor CLI | not confirmed either way: their documentation could not be checked |
 
 If one of them gains such a hook, or you know we missed it,
@@ -338,6 +338,17 @@ since the last tag. `bash scripts/release.sh --dry-run` shows what comes next.
 
 The images are generated from the real scripts: run
 `node scripts/generate-media.mjs` (needs Node.js) after changing what is displayed.
+
+## Roadmap
+
+- [ ] **Factory Droid**: test against a real session, map the data it sends, and
+  drop the "experimental" label.
+- [ ] **OpenCode**: prototype a TUI plugin that runs the status line in its
+  footer. To check first: whether a plugin can read token usage and the context
+  size (not documented), and whether colors and two lines render there. Without
+  the context bar it is probably not worth maintaining.
+
+Help is welcome on both: see [CONTRIBUTING.md](CONTRIBUTING.md#supporting-a-tool).
 
 ## Contributing
 
