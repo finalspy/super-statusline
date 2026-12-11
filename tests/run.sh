@@ -370,6 +370,19 @@ check "quitting the configurator still completes the installation" \
   "0 yes" \
   "$status $(grep -q '^Done\.' "$tmp/quit.out" && echo yes || echo no)"
 
+# A directory where the configuration file should be makes the write fail.
+rm -rf "$install_home"
+mkdir -p "$install_home/blocked"
+printf 'y\n' > "$tmp/answers"
+printf '\n%.0s' {1..20} >> "$tmp/answers"
+status=0
+HOME="$install_home" STATUSLINE_BASE_URL="file://$root" STATUSLINE_TTY="$tmp/answers" \
+  STATUSLINE_CONFIG="$install_home/blocked" \
+  bash "$root/install.sh" --claude > "$tmp/broken.out" 2>&1 || status=$?
+check "a failing configurator fails the installation" \
+  "yes no" \
+  "$([ "$status" -ne 0 ] && echo yes || echo no) $(grep -q '^Done\.' "$tmp/broken.out" && echo yes || echo no)"
+
 if [ "$failures" -gt 0 ]; then
   printf '\n%s test(s) failed\n' "$failures"
   exit 1

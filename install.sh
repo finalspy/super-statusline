@@ -121,9 +121,18 @@ main() {
   fi
   case "${answer:-y}" in
     y | Y)
-      # Quitting the configurator must not make the installation look failed.
-      bash "${dir}/statusline-configure.sh" <&3 ||
-        echo "  Configurator stopped. Later: ${dir}/statusline-configure.sh"
+      # Quitting the configurator (status 3) must not make the installation look
+      # failed. Any other failure must.
+      local status=0
+      bash "${dir}/statusline-configure.sh" <&3 || status=$?
+      case "$status" in
+        0) ;;
+        3) echo "  Configurator stopped. Later: ${dir}/statusline-configure.sh" ;;
+        *)
+          echo "The status line is installed, but the configurator failed." >&2
+          return "$status"
+          ;;
+      esac
       ;;
     *) echo "  Later: ${dir}/statusline-configure.sh" ;;
   esac

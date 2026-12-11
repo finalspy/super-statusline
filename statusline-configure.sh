@@ -89,7 +89,8 @@ prompt() {
   printf '%s ' "$1"
   if ! IFS= read -r answer || [ "$answer" = "q" ]; then
     printf '\nAborted, nothing written.\n'
-    exit 1
+    # 3 tells the installer that this was a choice, not a failure.
+    exit 3
   fi
 }
 
@@ -350,7 +351,11 @@ fi
     # "&&" must not end the script under set -e when the last value is empty.
     [ -n "${!key}" ] && echo "${key}=${!key}"
   done
-} > "$config"
+} > "$config" || {
+  # Explicit: bash 3.2 does not stop on a failed redirection, even under set -e.
+  echo "Could not write ${config}" >&2
+  exit 1
+}
 
 cat <<EOF
 Saved ${config}
