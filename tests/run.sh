@@ -333,6 +333,19 @@ check "guided install lists the tools and rejects a wrong answer" \
   "yes" \
   "$(grep -q 'GitHub Copilot CLI' "$tmp/guided.out" && grep -q 'Please answer' "$tmp/guided.out" && echo yes || echo no)"
 
+# Usage: run_declared <directory>; installs there, then runs the declared command.
+run_declared() {
+  rm -rf "$install_home"
+  STATUSLINE_DIR="$1" install --claude > /dev/null
+  printf '{"model":{"display_name":"Opus 5"}}' |
+    HOME="$install_home" STATUSLINE_SEGMENTS=model sh -c "$(jq -r .statusLine.command "$settings")" |
+    sed $'s/\033\\[[0-9;]*m//g'
+}
+check "the declared command works from a directory with a space" \
+  "Opus 5" "$(run_declared "$install_home/My Tools")"
+check "the declared command works from a directory with a quote, outside HOME" \
+  "Opus 5" "$(run_declared "$tmp/it's here")"
+
 rm -rf "$install_home"
 printf 'y\nq\n' > "$tmp/answers"
 status=0

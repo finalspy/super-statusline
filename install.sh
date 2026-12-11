@@ -74,10 +74,14 @@ main() {
   done
 
   printf '\nStep 2/3: declare the status line\n'
-  # Written with ~ when possible, which keeps the settings file portable.
-  command="${dir}/statusline-command.sh"
-  case "$command" in
-    "$HOME"/*) command="~${command#"$HOME"}" ;;
+  # The tools run the command through a shell, hence the quoting. Written with ~
+  # when possible, which keeps the settings file portable.
+  script="${dir}/statusline-command.sh"
+  # The ~ is meant to be written as is: the tool's shell expands it.
+  # shellcheck disable=SC2088
+  case "$script" in
+    "$HOME"/*) command="~/$(shell_quote "${script#"$HOME"/}")" ;;
+    *) command=$(shell_quote "$script") ;;
   esac
 
   for tool in $selected; do
@@ -93,7 +97,7 @@ main() {
       droid)
         # Droid does not say whether it expands "~": give it the full path.
         declare_status_line "Droid" "$HOME/.factory/settings.json" "$force" \
-          "$(jq -cn --arg c "${dir}/statusline-command.sh" '{command: $c, maxRows: 2}')"
+          "$(jq -cn --arg c "$(shell_quote "${dir}/statusline-command.sh")" '{command: $c, maxRows: 2}')"
         echo "  Droid support is experimental: some segments may be missing."
         ;;
     esac
@@ -118,6 +122,14 @@ main() {
   esac
 
   printf '\nDone. Restart your tool to see the status line.\n'
+}
+
+# Prints a path as one shell word, quoted only when it needs to be.
+shell_quote() {
+  case "$1" in
+    *[!A-Za-z0-9_./-]*) printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")" ;;
+    *) printf '%s' "$1" ;;
+  esac
 }
 
 tool_label() {
