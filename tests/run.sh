@@ -222,6 +222,14 @@ check "config file content is never executed" \
   "absent" \
   "$([ -e "$tmp/executed" ] && echo present || echo absent)"
 
+printf 'STATUSLINE_NOW=x[$(touch %s/clock)]\n' "$tmp" > "$tmp/clock.conf"
+check "a clock override that is not a number is ignored" \
+  '5h:18% in 2h05' \
+  "$(render "$(quota_in 18 7530)" STATUSLINE_SEGMENTS=quota_5h STATUSLINE_RESET=remaining "STATUSLINE_CONFIG=$tmp/clock.conf")"
+check "the clock override is never executed" \
+  "absent" \
+  "$([ -e "$tmp/clock" ] && echo present || echo absent)"
+
 repo="$tmp/repo"
 git init -q "$repo"
 git -C "$repo" symbolic-ref HEAD refs/heads/work

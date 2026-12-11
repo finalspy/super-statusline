@@ -348,7 +348,7 @@ set_duration() {
 # STATUSLINE_QUOTA_COLOR colors by "usage" or by "pace".
 # Usage: quota_segment <name> <label> <used_percentage> <resets_at> <date format> <window seconds>
 quota_segment() {
-  local name="$1" label="$2" pct="$3" reset="$4" fmt="$5" window="$6" pct_int text when left
+  local name="$1" label="$2" pct="$3" reset="$4" fmt="$5" window="$6" pct_int text when left now
   [ -n "$pct" ] || return 0
   pct_int=$(LC_ALL=C /usr/bin/printf '%.0f' "$pct" 2>/dev/null)
   [ -z "$pct_int" ] && pct_int=0
@@ -365,7 +365,11 @@ quota_segment() {
   case "$reset" in
     ""|*[!0-9]*) ;;
     *)
-      left=$(( reset - ${STATUSLINE_NOW:-$(date +%s)} ))
+      # STATUSLINE_NOW sets the clock in tests. Arithmetic expansion evaluates
+      # what it is given, so anything but digits is ignored.
+      now="${STATUSLINE_NOW:-}"
+      case "$now" in ""|*[!0-9]*) now=$(date +%s) ;; esac
+      left=$(( reset - 10#$now ))
       if [ "${STATUSLINE_QUOTA_COLOR:-usage}" = "pace" ] && [ "$left" -gt 0 ] && [ "$left" -le "$window" ]; then
         set_pace_color "$pct_int" $(( (window - left) * 100 / window ))
       fi
