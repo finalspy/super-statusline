@@ -258,6 +258,8 @@ STATUSLINE_ICONS=emoji
 | `STATUSLINE_RESET` | `clock` | quota renewal as a `clock` time or the time `remaining` |
 | `STATUSLINE_QUOTA_COLOR` | `usage` | quota color by `usage` or by [`pace`](#colors) |
 | `STATUSLINE_ICONS` | `none` | `none`, `emoji` or `nerd` ([Nerd Font](#icons)) |
+| `STATUSLINE_THEME` | `default` | `default`, `pastel`, `contrast` or `mono` ([themes](#themes-and-colors)) |
+| `STATUSLINE_COLOR_<NAME>` | unset | color 0-255 for `PATH`, `GIT`, `MODEL`, `COST` or `SEPARATOR` |
 
 Lines that do not start with `STATUSLINE_` are ignored, and the file is parsed,
 never executed. An environment variable of the same name takes precedence over
@@ -303,10 +305,27 @@ Then select `JetBrainsMono Nerd Font` in your terminal settings (VS Code and
 VSCodium: `terminal.integrated.fontFamily`) and restart it. The `MesloLGS NF`
 font of Powerlevel10k works too.
 
-### Changing the colors
+### Themes and colors
 
-The `COLOR_*` constants near the middle of `statusline-command.sh` hold the ANSI
-sequences. An update overwrites the script, and your edits with it.
+`STATUSLINE_THEME` changes the whole palette:
+
+| Theme | Look |
+|---|---|
+| `default` | dimmed terminal colors |
+| `pastel` | softer 256-color palette |
+| `contrast` | bright and bold, for low-contrast screens |
+| `mono` | no hue: higher usage is bold, then reversed |
+
+To change a single color, give its number in the
+[256-color palette](https://en.wikipedia.org/wiki/ANSI_escape_code#8-bit):
+
+```
+STATUSLINE_THEME=pastel
+STATUSLINE_COLOR_PATH=205
+```
+
+`PATH`, `GIT`, `MODEL`, `COST` and `SEPARATOR` can be set this way. Usage colors
+come from the theme, so that they keep going from "fine" to "alert".
 
 ## How it works
 

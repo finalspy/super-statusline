@@ -29,8 +29,12 @@ export STATUSLINE_BAR_STYLE=blocks
 export STATUSLINE_RESET=clock
 export STATUSLINE_QUOTA_COLOR=usage
 export STATUSLINE_ICONS=none
+export STATUSLINE_THEME=default
+# Optional overrides: written to the file only when set.
+export STATUSLINE_COLOR_PATH="" STATUSLINE_COLOR_GIT="" STATUSLINE_COLOR_MODEL=""
+export STATUSLINE_COLOR_COST="" STATUSLINE_COLOR_SEPARATOR=""
 export STATUSLINE_LAYOUT=auto
-keys="STATUSLINE_SEGMENTS STATUSLINE_SHOW_GIT_STATUS STATUSLINE_SHOW_EFFORT STATUSLINE_PATH_ABBREV STATUSLINE_PATH_MAX_LEN STATUSLINE_BARS STATUSLINE_BAR_STYLE STATUSLINE_RESET STATUSLINE_QUOTA_COLOR STATUSLINE_ICONS STATUSLINE_LAYOUT"
+keys="STATUSLINE_SEGMENTS STATUSLINE_SHOW_GIT_STATUS STATUSLINE_SHOW_EFFORT STATUSLINE_PATH_ABBREV STATUSLINE_PATH_MAX_LEN STATUSLINE_BARS STATUSLINE_BAR_STYLE STATUSLINE_RESET STATUSLINE_QUOTA_COLOR STATUSLINE_ICONS STATUSLINE_THEME STATUSLINE_COLOR_PATH STATUSLINE_COLOR_GIT STATUSLINE_COLOR_MODEL STATUSLINE_COLOR_COST STATUSLINE_COLOR_SEPARATOR STATUSLINE_LAYOUT"
 
 # Start from the current file, so that Enter keeps what is already configured.
 if [ -f "$config" ]; then
@@ -307,6 +311,11 @@ if shown quota_5h || shown quota_7d; then
     pace "by pace: red when you spend faster than the window elapses"
 fi
 ask_icons
+ask_choice THEME "Color theme" \
+  default "default" \
+  pastel "pastel" \
+  contrast "high contrast" \
+  mono "monochrome"
 ask_choice LAYOUT "Layout" \
   one "one line" \
   two "two lines" \
@@ -329,7 +338,8 @@ fi
 {
   echo "# Written by statusline-configure.sh"
   for key in $keys; do
-    echo "${key}=${!key}"
+    # "&&" must not end the script under set -e when the last value is empty.
+    [ -n "${!key}" ] && echo "${key}=${!key}"
   done
 } > "$config"
 

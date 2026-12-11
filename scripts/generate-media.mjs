@@ -244,8 +244,8 @@ function install() {
 function configure() {
   // One answer per question: full preset, keep the order, git status, effort,
   // no path abbreviation, bars on quotas too, blocks, time left, colors by
-  // usage, emoji icons, automatic layout, save.
-  const answers = ["3", "", "y", "y", "n", "2", "1", "2", "1", "2", "3", "y"];
+  // usage, emoji icons, default theme, automatic layout, save.
+  const answers = ["3", "", "y", "y", "n", "2", "1", "2", "1", "2", "1", "3", "y"];
   const output = execFileSync("bash", [join(scripts, "statusline-configure.sh")], {
     cwd: project,
     env,

@@ -137,6 +137,20 @@ check "pace: 80% used just before the renewal is fine" "32" "$(pace_color 80 600
 check "pace: 80% used in the first hour is not" "31" "$(pace_color 80 14400)"
 check "pace: nearly exhausted is always red" "31" "$(pace_color 97 60)"
 
+# Usage: first_color [NAME=value...]; SGR parameters of the path segment.
+first_color() {
+  printf '{}' | env STATUSLINE_SEGMENTS=path "$@" bash "$root/statusline-command.sh" |
+    sed $'s/^\033\\[\\([0-9;]*\\)m.*/\\1/'
+}
+
+check "default theme" "2;32" "$(first_color)"
+check "pastel theme" "38;5;151" "$(first_color STATUSLINE_THEME=pastel)"
+check "mono theme" "37" "$(first_color STATUSLINE_THEME=mono)"
+check "unknown theme falls back to the default" "2;32" "$(first_color STATUSLINE_THEME=nope)"
+check "color override" "38;5;205" "$(first_color STATUSLINE_THEME=pastel STATUSLINE_COLOR_PATH=205)"
+check "invalid color override is ignored" "2;32" "$(first_color STATUSLINE_COLOR_PATH=999)"
+check "a color override cannot inject a sequence" "2;32" "$(first_color 'STATUSLINE_COLOR_PATH=1m')"
+
 two='{'"$base"',"cost":{"total_cost_usd":1}}'
 
 check "two-line layout" \
@@ -189,17 +203,25 @@ check "configurator writes the defaults" \
   "$(grep '^STATUSLINE_LAYOUT=' "$tmp/wizard.conf" 2>/dev/null)"
 
 # Preset 1, then a custom order with a typo first, then defaults.
-printf '1\nmodle\ncost / path\n\n\n\n\n\n' | STATUSLINE_CONFIG="$tmp/custom.conf" bash "$root/statusline-configure.sh" > /dev/null
+printf '1\nmodle\ncost / path\n\n\n\n\n\n\n' | STATUSLINE_CONFIG="$tmp/custom.conf" bash "$root/statusline-configure.sh" > /dev/null
 check "configurator saves a custom order" \
   "STATUSLINE_SEGMENTS=cost / path" \
   "$(grep '^STATUSLINE_SEGMENTS=' "$tmp/custom.conf" 2>/dev/null)"
 
 # Full preset, keep order, 3 toggles, bars on quotas, ASCII, time left, pace,
-# Nerd Font then back, emoji, layout, save.
-printf '3\n\n\n\n\n2\n2\n2\n2\n3\nb\n2\n\n\n' | STATUSLINE_CONFIG="$tmp/display.conf" bash "$root/statusline-configure.sh" > "$tmp/display.out"
+# Nerd Font then back, emoji, pastel theme, layout, save.
+printf '3\n\n\n\n\n2\n2\n2\n2\n3\nb\n2\n2\n\n\n' | STATUSLINE_CONFIG="$tmp/display.conf" bash "$root/statusline-configure.sh" > "$tmp/display.out"
 check "configurator saves the display choices" \
   'STATUSLINE_BARS=context quota_5h quota_7d STATUSLINE_BAR_STYLE=ascii STATUSLINE_RESET=remaining STATUSLINE_QUOTA_COLOR=pace STATUSLINE_ICONS=emoji' \
   "$(grep -E '^STATUSLINE_(BARS|BAR_STYLE|RESET|QUOTA_COLOR|ICONS)=' "$tmp/display.conf" 2>/dev/null | paste -sd ' ' -)"
+check "configurator saves the theme" \
+  "STATUSLINE_THEME=pastel" \
+  "$(grep '^STATUSLINE_THEME=' "$tmp/display.conf")"
+echo 'STATUSLINE_COLOR_PATH=205' >> "$tmp/display.conf"
+printf '\n%.0s' {1..20} | STATUSLINE_CONFIG="$tmp/display.conf" bash "$root/statusline-configure.sh" > /dev/null
+check "configurator keeps hand-written color overrides" \
+  "STATUSLINE_COLOR_PATH=205" \
+  "$(grep '^STATUSLINE_COLOR_' "$tmp/display.conf")"
 check "choosing Nerd Font shows how to install it" \
   "present" \
   "$(grep -q 'font-jetbrains-mono-nerd-font' "$tmp/display.out" && echo present || echo absent)"

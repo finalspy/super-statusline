@@ -167,19 +167,57 @@ if [ -n "$branch" ] && [ "${STATUSLINE_SHOW_GIT_STATUS:-1}" = "1" ]; then
   [ "$behind" != "0" ] && git_state="${git_state}↓${behind}"
 fi
 
-# ANSI colors. Labels are dimmed; usage levels are not, so that yellow and
-# orange stay distinct. Orange needs a 256-color terminal.
-COLOR_MODEL=$'\033[2;36m'    # dim cyan
-COLOR_BRANCH=$'\033[2;33m'   # dim yellow
-COLOR_PATH=$'\033[2;32m'     # dim green
-COLOR_SEP=$'\033[2;37m'      # dim white
-COLOR_COST=$'\033[2;35m'     # dim magenta
-COLOR_INFO=$'\033[2;34m'     # dim blue
-COLOR_OK=$'\033[32m'         # green   (<50% used)
-COLOR_NOTICE=$'\033[33m'     # yellow  (50-74%)
-COLOR_WARN=$'\033[38;5;208m' # orange  (75-89%)
-COLOR_ALERT=$'\033[31m'      # red     (>=90%)
-RESET=$'\033[0m'
+# Colors, as SGR parameters. STATUSLINE_THEME picks a palette; levels keep their
+# meaning (ok < notice < warn < alert) in every theme. 38;5;N needs a 256-color
+# terminal.
+case "${STATUSLINE_THEME:-default}" in
+  pastel)
+    c_model="38;5;117" c_branch="38;5;223" c_path="38;5;151" c_sep="38;5;245" c_cost="38;5;183" c_info="38;5;111"
+    c_ok="38;5;114" c_notice="38;5;222" c_warn="38;5;216" c_alert="38;5;210"
+    ;;
+  contrast)
+    c_model="1;96" c_branch="1;93" c_path="1;92" c_sep="97" c_cost="1;95" c_info="1;94"
+    c_ok="1;92" c_notice="1;93" c_warn="1;38;5;208" c_alert="1;91"
+    ;;
+  mono)
+    # No hue: the higher levels stand out by weight, then reverse video.
+    c_model="37" c_branch="37" c_path="37" c_sep="2;37" c_cost="37" c_info="37"
+    c_ok="2;37" c_notice="37" c_warn="1;37" c_alert="1;7;37"
+    ;;
+  *)
+    # Labels are dimmed; levels are not, so that yellow and orange stay distinct.
+    c_model="2;36" c_branch="2;33" c_path="2;32" c_sep="2;37" c_cost="2;35" c_info="2;34"
+    c_ok="32" c_notice="33" c_warn="38;5;208" c_alert="31"
+    ;;
+esac
+
+# STATUSLINE_COLOR_<PATH|GIT|MODEL|COST|SEPARATOR>=0..255 overrides one color.
+# Usage: override_color <variable> <value>
+override_color() {
+  case "$2" in
+    ""|*[!0-9]*|????*) return 0 ;;
+  esac
+  [ "$2" -le 255 ] && printf -v "$1" '38;5;%s' "$2"
+  return 0
+}
+override_color c_path "${STATUSLINE_COLOR_PATH:-}"
+override_color c_branch "${STATUSLINE_COLOR_GIT:-}"
+override_color c_model "${STATUSLINE_COLOR_MODEL:-}"
+override_color c_cost "${STATUSLINE_COLOR_COST:-}"
+override_color c_sep "${STATUSLINE_COLOR_SEPARATOR:-}"
+
+esc=$'\033['
+COLOR_MODEL="${esc}${c_model}m"
+COLOR_BRANCH="${esc}${c_branch}m"
+COLOR_PATH="${esc}${c_path}m"
+COLOR_SEP="${esc}${c_sep}m"
+COLOR_COST="${esc}${c_cost}m"
+COLOR_INFO="${esc}${c_info}m"
+COLOR_OK="${esc}${c_ok}m"
+COLOR_NOTICE="${esc}${c_notice}m"
+COLOR_WARN="${esc}${c_warn}m"
+COLOR_ALERT="${esc}${c_alert}m"
+RESET="${esc}0m"
 # https://no-color.org: any non-empty NO_COLOR turns every color off.
 if [ -n "${NO_COLOR:-}" ]; then
   COLOR_MODEL="" COLOR_BRANCH="" COLOR_PATH="" COLOR_SEP="" COLOR_COST="" COLOR_INFO=""

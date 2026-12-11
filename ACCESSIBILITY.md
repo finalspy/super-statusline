@@ -13,6 +13,7 @@ tools.
 - Progress bars can be switched to ASCII or removed (`STATUSLINE_BAR_STYLE`,
   `STATUSLINE_BARS`).
 - Icons are off by default.
+- A high-contrast and a monochrome theme are available (`STATUSLINE_THEME`).
 - You choose what is shown, in which order and on how many lines.
 - The configurator is plain text, driven by the keyboard only.
 
@@ -23,9 +24,9 @@ Terminals with ANSI color support, under Claude Code or GitHub Copilot CLI
 
 ## Known limitations
 
-- On some themes the dimmed colors have low contrast. They can only be changed by
-  editing the `COLOR_*` constants in `statusline-command.sh`.
-- The orange level needs a 256-color terminal.
+- With the default theme, dimmed colors have low contrast on some terminals:
+  use `STATUSLINE_THEME=contrast`.
+- The orange level, and the `pastel` theme, need a 256-color terminal.
 - Screen readers may read a progress bar character by character:
   `STATUSLINE_BARS=none` keeps the percentages only.
 - Git markers use the `↑` and `↓` characters;
