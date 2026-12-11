@@ -176,6 +176,9 @@ export function sanitize(input: Record<string, unknown>): Settings {
 				(name, i, all) =>
 					allowed.includes(name) && (name === LINE_BREAK || all.indexOf(name) === i)
 			);
+			// The order of the bars changes nothing: a fixed one lets two identical
+			// configurations compare equal.
+			if (key === 'BARS') kept.sort((a, b) => allowed.indexOf(a) - allowed.indexOf(b));
 			if (kept.length > 0) settings[key] = kept.join(' ');
 		} else if (key === 'PATH_MAX_LEN') {
 			if (/^[0-9]{1,3}$/.test(value)) settings.PATH_MAX_LEN = value;
