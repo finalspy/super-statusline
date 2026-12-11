@@ -191,6 +191,10 @@ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/inst
 | `quota_7d` | `7d:41% @Tue 09:00` | weekly quota and its renewal day and time (Pro/Max subscribers only) |
 | `cost` | `$1.23` | session cost, a client-side estimate in USD (premium requests and AI units under Copilot CLI) |
 | `cache` | `cache @13:30` | until when the prompt cache stays warm, or `cache:cold` |
+| `ram` | `ram 62%` | memory in use ([machine segments](#machine-segments)) |
+| `cpu` | `cpu 35%` | one-minute load average over the number of cores; can exceed 100% |
+| `disk` | `disk 57%` | space used on `/` |
+| `battery` | `bat 47%` | battery charge, `+` while charging; hidden on machines without one |
 
 ### Colors
 
@@ -210,6 +214,30 @@ of the window elapsed: none or negative is green, up to 10 points yellow, up to
 25 orange, beyond that red. From 95% used it is always red.
 
 Set [`NO_COLOR`](https://no-color.org) to turn all colors off.
+
+### Machine segments
+
+`ram`, `cpu`, `disk` and `battery` are off by default. Add the ones you want:
+
+```
+STATUSLINE_SEGMENTS=path git / model context quota_5h / ram cpu disk battery
+STATUSLINE_LAYOUT=two
+```
+
+They use the same colors as the rest, except the battery, which turns red when
+**low**. They can have a bar too (`STATUSLINE_BARS=context ram battery`).
+
+The status line only refreshes when the session does. To keep these values current
+while idle, add `refreshInterval` (in seconds) to the `statusLine` settings of
+Claude Code or Copilot CLI:
+
+```json
+"statusLine": {
+  "type": "command",
+  "command": "~/.claude/scripts/statusline-command.sh",
+  "refreshInterval": 30
+}
+```
 
 ### Missing data
 
@@ -253,7 +281,7 @@ STATUSLINE_ICONS=emoji
 | `STATUSLINE_SHOW_EFFORT` | `1` | reasoning effort after the model |
 | `STATUSLINE_PATH_ABBREV` | `0` | abbreviate long paths |
 | `STATUSLINE_PATH_MAX_LEN` | `40` | length above which the path is abbreviated |
-| `STATUSLINE_BARS` | `context` | segments with a progress bar: `context`, `quota_5h`, `quota_7d`, or `none` |
+| `STATUSLINE_BARS` | `context` | segments with a progress bar: `context`, `quota_5h`, `quota_7d`, `ram`, `cpu`, `disk`, `battery`, or `none` |
 | `STATUSLINE_BAR_STYLE` | `blocks` | `blocks` (`████░░`) or `ascii` (`[####--]`) |
 | `STATUSLINE_RESET` | `clock` | quota renewal as a `clock` time or the time `remaining` |
 | `STATUSLINE_QUOTA_COLOR` | `usage` | quota color by `usage` or by [`pace`](#colors) |

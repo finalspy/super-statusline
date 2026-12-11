@@ -151,6 +151,40 @@ check "color override" "38;5;205" "$(first_color STATUSLINE_THEME=pastel STATUSL
 check "invalid color override is ignored" "2;32" "$(first_color STATUSLINE_COLOR_PATH=999)"
 check "a color override cannot inject a sequence" "2;32" "$(first_color 'STATUSLINE_COLOR_PATH=1m')"
 
+# Fake machine: 75% memory used, load 3.00 on 4 cores, battery at 8%.
+fake="$tmp/machine"
+mkdir -p "$fake/proc" "$fake/power/BAT0" "$fake/nopower" "$fake/bin"
+printf 'MemTotal: 1000 kB\nMemFree: 10 kB\nMemAvailable: 250 kB\n' > "$fake/proc/meminfo"
+echo '3.00 2.00 1.00 1/100 42' > "$fake/proc/loadavg"
+echo 8 > "$fake/power/BAT0/capacity"
+echo Discharging > "$fake/power/BAT0/status"
+printf '#!/bin/sh\necho "Filesystem 1024-blocks Used Available Capacity Mounted on"\necho "/dev/x 100 57 43 57%% /"\n' > "$fake/bin/df"
+chmod +x "$fake/bin/df"
+machine() {
+  render '{}' STATUSLINE_SEGMENTS='ram cpu disk battery' STATUSLINE_PROC_DIR="$fake/proc" \
+    STATUSLINE_POWER_DIR="$fake/power" STATUSLINE_CORES=4 PATH="$fake/bin:$PATH" "$@"
+}
+
+check "machine segments" 'ram 75% | cpu 75% | disk 57% | bat 8%' "$(machine)"
+check "machine segments with bars" \
+  'ram [###--] 75% | bat [-----] 8%' \
+  "$(machine STATUSLINE_SEGMENTS='ram battery' STATUSLINE_BARS='ram battery' STATUSLINE_BAR_STYLE=ascii)"
+check "no battery, no segment" \
+  'ram 75%' \
+  "$(machine STATUSLINE_SEGMENTS='ram battery' STATUSLINE_POWER_DIR="$fake/nopower")"
+# Usage: battery_color; SGR parameters of the battery segment.
+battery_color() {
+  printf '{}' | STATUSLINE_SEGMENTS=battery STATUSLINE_POWER_DIR="$fake/power" bash "$root/statusline-command.sh" |
+    sed $'s/^\033\\[\\([0-9;]*\\)m.*/\\1/'
+}
+check "a nearly empty battery is red" "31" "$(battery_color)"
+echo Charging > "$fake/power/BAT0/status"
+check "a charging battery is green and marked" 'bat 8%+' "$(machine STATUSLINE_SEGMENTS=battery)"
+check "a charging battery is green" "32" "$(battery_color)"
+check "real machine data is readable" \
+  "yes" \
+  "$([[ "$(render '{}' STATUSLINE_SEGMENTS='ram cpu disk')" =~ ^ram\ [0-9]+%\ \|\ cpu\ [0-9]+%\ \|\ disk\ [0-9]+%$ ]] && echo yes || echo no)"
+
 two='{'"$base"',"cost":{"total_cost_usd":1}}'
 
 check "two-line layout" \

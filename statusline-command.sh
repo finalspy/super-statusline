@@ -365,7 +365,7 @@ quota_segment() {
   case "$reset" in
     ""|*[!0-9]*) ;;
     *)
-      left=$(( reset - $(date +%s) ))
+      left=$(( reset - ${STATUSLINE_NOW:-$(date +%s)} ))
       if [ "${STATUSLINE_QUOTA_COLOR:-usage}" = "pace" ] && [ "$left" -gt 0 ] && [ "$left" -le "$window" ]; then
         set_pace_color "$pct_int" $(( (window - left) * 100 / window ))
       fi
@@ -420,6 +420,131 @@ case "$pr_number" in
     ;;
 esac
 
+# Machine segments, off unless listed. Each reads Linux files first, then the
+# macOS command, and disappears when neither gives a number.
+# STATUSLINE_PROC_DIR and STATUSLINE_POWER_DIR exist for the tests.
+proc_dir="${STATUSLINE_PROC_DIR:-/proc}"
+power_dir="${STATUSLINE_POWER_DIR:-/sys/class/power_supply}"
+
+wanted_segment() {
+  [[ " $segment_list " == *" $1 "* ]]
+}
+
+# Usage: machine_segment <name> <label> <percentage> <percentage that sets the color> [suffix]
+machine_segment() {
+  local name="$1" label="$2" pct="$3" level="$4" suffix="${5:-}" text
+  case "$pct" in ""|*[!0-9]*) return 0 ;; esac
+  set_level_color "$level"
+  if has_bar "$name"; then
+    make_bar "$pct" 5
+    text="${label} ${bar} ${pct}%${suffix}"
+  else
+    text="${label} ${pct}%${suffix}"
+  fi
+  printf '%s' "${level_color}${text}${RESET}"
+}
+
+# Memory in use, in percent.
+ram_percentage() {
+  local key value total="" available="" page pages
+  if [ -r "$proc_dir/meminfo" ]; then
+    while read -r key value _; do
+      case "$key" in
+        MemTotal:) total="$value" ;;
+        MemAvailable:) available="$value" ;;
+      esac
+    done < "$proc_dir/meminfo"
+    case "$total$available" in ""|*[!0-9]*) return 0 ;; esac
+    [ -n "$available" ] && [ "${total:-0}" -gt 0 ] && echo $(( (total - available) * 100 / total ))
+  elif command -v vm_stat > /dev/null; then
+    # Active, wired and compressed pages, over the physical memory.
+    total=$(sysctl -n hw.memsize 2>/dev/null)
+    page=$(sysctl -n hw.pagesize 2>/dev/null)
+    pages=$(vm_stat | awk -F: '/Pages active|Pages wired down|Pages occupied by compressor/ { sum += $2 } END { printf "%d", sum }')
+    case "$total$page$pages" in ""|*[!0-9]*) return 0 ;; esac
+    [ "${total:-0}" -gt 0 ] && echo $(( pages * page * 100 / total ))
+  fi
+}
+
+# One-minute load average over the number of cores, in percent. It can exceed
+# 100. An instant CPU measure would need two samples and slow every refresh.
+cpu_percentage() {
+  local load="" cores whole decimals
+  if [ -r "$proc_dir/loadavg" ]; then
+    read -r load _ < "$proc_dir/loadavg"
+  else
+    load=$(sysctl -n vm.loadavg 2>/dev/null)
+    load="${load#\{ }"
+    load="${load%% *}"
+  fi
+  cores="${STATUSLINE_CORES:-$(getconf _NPROCESSORS_ONLN 2>/dev/null)}"
+  case "$load" in *.*) ;; *) return 0 ;; esac
+  whole="${load%.*}"
+  decimals="${load#*.}00"
+  decimals="${decimals:0:2}"
+  case "$whole$decimals$cores" in ""|*[!0-9]*) return 0 ;; esac
+  [ "${cores:-0}" -gt 0 ] && echo $(( (10#$whole * 100 + 10#$decimals) / cores ))
+}
+
+# Space used on /, in percent.
+disk_percentage() {
+  df -P / 2>/dev/null | awk 'NR == 2 { sub(/%/, "", $5); print $5 }'
+}
+
+# Sets $battery_pct and $battery_charging; both stay empty without a battery.
+read_battery() {
+  local dir state out pattern
+  battery_pct=""
+  battery_charging=""
+  if [ -d "$power_dir" ]; then
+    for dir in "$power_dir"/BAT*; do
+      [ -r "$dir/capacity" ] || continue
+      read -r battery_pct < "$dir/capacity"
+      state=""
+      [ -r "$dir/status" ] && read -r state < "$dir/status"
+      [ "$state" = "Charging" ] && battery_charging="+"
+      break
+    done
+  elif command -v pmset > /dev/null; then
+    out=$(pmset -g batt 2>/dev/null)
+    # In a variable: a literal ";" would end the [[ ]] expression.
+    pattern='([0-9]+)%; ([a-zA-Z]+)'
+    if [[ "$out" =~ $pattern ]]; then
+      battery_pct="${BASH_REMATCH[1]}"
+      [ "${BASH_REMATCH[2]}" = "charging" ] && battery_charging="+"
+    fi
+  fi
+}
+
+ram_segment=""
+if wanted_segment ram; then
+  pct=$(ram_percentage)
+  ram_segment=$(machine_segment ram "ram" "$pct" "${pct:-0}")
+fi
+cpu_segment=""
+if wanted_segment cpu; then
+  pct=$(cpu_percentage)
+  cpu_segment=$(machine_segment cpu "cpu" "$pct" "${pct:-0}")
+fi
+disk_segment=""
+if wanted_segment disk; then
+  pct=$(disk_percentage)
+  disk_segment=$(machine_segment disk "disk" "$pct" "${pct:-0}")
+fi
+battery_segment=""
+if wanted_segment battery; then
+  read_battery
+  case "$battery_pct" in
+    ""|*[!0-9]*) ;;
+    *)
+      # A battery is worse when low: color by what is missing, green on charge.
+      level=$(( 100 - battery_pct ))
+      [ -n "$battery_charging" ] && level=0
+      battery_segment=$(machine_segment battery "bat" "$battery_pct" "$level" "$battery_charging")
+      ;;
+  esac
+fi
+
 model_segment=""
 if [ -n "$model" ]; then
   effort_label=""
@@ -448,6 +573,10 @@ set_icon() {
         quota_7d)  icon="📅" ;;
         cost)      icon="💰" ;;
         cache)     icon="💾" ;;
+        ram)       icon="🧮" ;;
+        cpu)       icon="🔥" ;;
+        disk)      icon="💽" ;;
+        battery)   icon="🔋" ;;
       esac
       ;;
     nerd)
@@ -462,6 +591,10 @@ set_icon() {
         quota_7d)  icon=$'\xef\x81\xb3' ;;
         cost)      icon=$'\xef\x83\x96' ;;
         cache)     icon=$'\xef\x87\x80' ;;
+        ram)       icon=$'\xef\x86\xb3' ;;
+        cpu)       icon=$'\xef\x82\x85' ;;
+        disk)      icon=$'\xef\x82\xa0' ;;
+        battery)   icon=$'\xef\x89\x80' ;;
       esac
       ;;
   esac
@@ -493,6 +626,10 @@ for name in ${wanted[@]+"${wanted[@]}"} /; do
     quota_7d) text="$week_segment" ;;
     cost)     text="$cost_segment" ;;
     cache)    text="$cache_segment" ;;
+    ram)      text="$ram_segment" ;;
+    cpu)      text="$cpu_segment" ;;
+    disk)     text="$disk_segment" ;;
+    battery)  text="$battery_segment" ;;
   esac
   [ -n "$text" ] || continue
   set_icon "$name"

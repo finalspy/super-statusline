@@ -13,7 +13,7 @@ if [ ! -f "$statusline" ]; then
 fi
 
 # Known segments and ready-made selections ("/" starts a new line).
-segments="path git pr model context quota_5h quota_7d cost cache"
+segments="path git pr model context quota_5h quota_7d cost cache ram cpu disk battery"
 preset_minimal="path git / model context"
 preset_standard="path git / model context quota_5h quota_7d cost"
 preset_full="path git pr / model context quota_5h quota_7d cost cache"
