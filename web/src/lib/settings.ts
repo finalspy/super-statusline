@@ -148,6 +148,16 @@ export const PRESETS: Preset[] = [
 	}
 ];
 
+export function presetSettings(preset: Preset): Settings {
+	return { ...DEFAULTS, ...preset.settings };
+}
+
+// The ready-made style these settings are, if any.
+export function matchPreset(settings: Settings): Preset | undefined {
+	const wanted = configFile(settings);
+	return PRESETS.find((preset) => configFile(presetSettings(preset)) === wanted);
+}
+
 export function segmentList(value: string): string[] {
 	return value.replaceAll(',', ' ').split(/\s+/).filter(Boolean);
 }
