@@ -269,11 +269,12 @@ make_bar() {
 # percentage; null happens at session start and right after /compact).
 ctx_segment=""
 if [ -n "$ctx_pct" ]; then
-  # /usr/bin/printf et non le builtin bash : sous LANG=fr_FR.UTF-8, le builtin
+  # "env printf" et non le builtin bash : sous LANG=fr_FR.UTF-8, le builtin
   # refuse "23.5" (« invalid number »), affiche 0 et pollue stderr — et le
   # préfixe LC_ALL=C ne recharge pas la locale d'un builtin sur bash 3.2.
+  # env le cherche dans le PATH : /usr/bin/printf n'existe pas partout (NixOS).
   # awk n'est pas une alternative : il rend "0,15" (virgule) sur macOS.
-  ctx_int=$(LC_ALL=C /usr/bin/printf '%.0f' "$ctx_pct" 2>/dev/null)
+  ctx_int=$(LC_ALL=C env printf '%.0f' "$ctx_pct" 2>/dev/null)
   [ -z "$ctx_int" ] && ctx_int=0
   set_level_color "$ctx_int"
 
@@ -303,7 +304,7 @@ fi
 # requests and AI units instead.
 cost_segment=""
 if [ -n "$cost" ]; then
-  cost_fmt=$(LC_ALL=C /usr/bin/printf '%.2f' "$cost" 2>/dev/null)
+  cost_fmt=$(LC_ALL=C env printf '%.2f' "$cost" 2>/dev/null)
   [ -z "$cost_fmt" ] && cost_fmt="0.00"
   cost_segment="${COLOR_COST}\$${cost_fmt}${RESET}"
 else
@@ -356,7 +357,7 @@ set_duration() {
 quota_segment() {
   local name="$1" label="$2" pct="$3" reset="$4" fmt="$5" window="$6" pct_int text when left now
   [ -n "$pct" ] || return 0
-  pct_int=$(LC_ALL=C /usr/bin/printf '%.0f' "$pct" 2>/dev/null)
+  pct_int=$(LC_ALL=C env printf '%.0f' "$pct" 2>/dev/null)
   [ -z "$pct_int" ] && pct_int=0
   if has_bar "$name"; then
     make_bar "$pct_int" 5
