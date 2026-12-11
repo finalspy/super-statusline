@@ -128,7 +128,7 @@
 <text y="153" xml:space="preserve"></text>
 <text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
 <text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  3) Factory Droid (experimental)   found</tspan></text>
 </g>
 <g class="f25">
 <text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
@@ -139,7 +139,7 @@
 <text y="153" xml:space="preserve"></text>
 <text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
 <text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  3) Factory Droid (experimental)   found</tspan></text>
 <text y="229" xml:space="preserve"></text>
 </g>
 <g class="f26">
@@ -151,9 +151,9 @@
 <text y="153" xml:space="preserve"></text>
 <text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
 <text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  3) Factory Droid (experimental)   found</tspan></text>
 <text y="229" xml:space="preserve"></text>
-<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Numbers, separated by spaces [Enter = 1 2 3]: 1 2</tspan></text>
 </g>
 <g class="f27">
 <text y="58" xml:space="preserve"><tspan x="16.0" fill="#9399b2" textLength="378.0"># Install: one command, then follow the steps</tspan></text>
@@ -164,9 +164,9 @@
 <text y="153" xml:space="preserve"></text>
 <text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
 <text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  3) Factory Droid (experimental)   found</tspan></text>
 <text y="229" xml:space="preserve"></text>
-<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Numbers, separated by spaces [Enter = 1 2 3]: 1 2</tspan></text>
 <text y="267" xml:space="preserve"></text>
 </g>
 <g class="f28">
@@ -178,9 +178,9 @@
 <text y="153" xml:space="preserve"></text>
 <text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
 <text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  3) Factory Droid (experimental)   found</tspan></text>
 <text y="229" xml:space="preserve"></text>
-<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Numbers, separated by spaces [Enter = 1 2 3]: 1 2</tspan></text>
 <text y="267" xml:space="preserve"></text>
 <text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
 </g>
@@ -193,9 +193,9 @@
 <text y="153" xml:space="preserve"></text>
 <text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
 <text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  3) Factory Droid (experimental)   found</tspan></text>
 <text y="229" xml:space="preserve"></text>
-<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Numbers, separated by spaces [Enter = 1 2 3]: 1 2</tspan></text>
 <text y="267" xml:space="preserve"></text>
 <text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
 <text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
@@ -209,9 +209,9 @@
 <text y="153" xml:space="preserve"></text>
 <text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
 <text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  3) Factory Droid (experimental)   found</tspan></text>
 <text y="229" xml:space="preserve"></text>
-<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Numbers, separated by spaces [Enter = 1 2 3]: 1 2</tspan></text>
 <text y="267" xml:space="preserve"></text>
 <text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
 <text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
@@ -226,9 +226,9 @@
 <text y="153" xml:space="preserve"></text>
 <text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
 <text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  3) Factory Droid (experimental)   found</tspan></text>
 <text y="229" xml:space="preserve"></text>
-<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Numbers, separated by spaces [Enter = 1 2 3]: 1 2</tspan></text>
 <text y="267" xml:space="preserve"></text>
 <text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
 <text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
@@ -244,9 +244,9 @@
 <text y="153" xml:space="preserve"></text>
 <text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
 <text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  3) Factory Droid (experimental)   found</tspan></text>
 <text y="229" xml:space="preserve"></text>
-<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Numbers, separated by spaces [Enter = 1 2 3]: 1 2</tspan></text>
 <text y="267" xml:space="preserve"></text>
 <text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
 <text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
@@ -263,9 +263,9 @@
 <text y="153" xml:space="preserve"></text>
 <text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
 <text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  3) Factory Droid (experimental)   found</tspan></text>
 <text y="229" xml:space="preserve"></text>
-<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Numbers, separated by spaces [Enter = 1 2 3]: 1 2</tspan></text>
 <text y="267" xml:space="preserve"></text>
 <text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
 <text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
@@ -283,9 +283,9 @@
 <text y="153" xml:space="preserve"></text>
 <text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
 <text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  3) Factory Droid (experimental)   found</tspan></text>
 <text y="229" xml:space="preserve"></text>
-<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Numbers, separated by spaces [Enter = 1 2 3]: 1 2</tspan></text>
 <text y="267" xml:space="preserve"></text>
 <text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
 <text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
@@ -304,9 +304,9 @@
 <text y="153" xml:space="preserve"></text>
 <text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
 <text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  3) Factory Droid (experimental)   found</tspan></text>
 <text y="229" xml:space="preserve"></text>
-<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Numbers, separated by spaces [Enter = 1 2 3]: 1 2</tspan></text>
 <text y="267" xml:space="preserve"></text>
 <text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
 <text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
@@ -326,9 +326,9 @@
 <text y="153" xml:space="preserve"></text>
 <text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
 <text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  3) Factory Droid (experimental)   found</tspan></text>
 <text y="229" xml:space="preserve"></text>
-<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Numbers, separated by spaces [Enter = 1 2 3]: 1 2</tspan></text>
 <text y="267" xml:space="preserve"></text>
 <text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
 <text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
@@ -349,9 +349,9 @@
 <text y="153" xml:space="preserve"></text>
 <text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
 <text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  3) Factory Droid (experimental)   found</tspan></text>
 <text y="229" xml:space="preserve"></text>
-<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Numbers, separated by spaces [Enter = 1 2 3]: 1 2</tspan></text>
 <text y="267" xml:space="preserve"></text>
 <text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
 <text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
@@ -373,9 +373,9 @@
 <text y="153" xml:space="preserve"></text>
 <text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
 <text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  3) Factory Droid (experimental)   found</tspan></text>
 <text y="229" xml:space="preserve"></text>
-<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Numbers, separated by spaces [Enter = 1 2 3]: 1 2</tspan></text>
 <text y="267" xml:space="preserve"></text>
 <text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
 <text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
@@ -398,9 +398,9 @@
 <text y="153" xml:space="preserve"></text>
 <text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
 <text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  3) Factory Droid (experimental)   found</tspan></text>
 <text y="229" xml:space="preserve"></text>
-<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Numbers, separated by spaces [Enter = 1 2 3]: 1 2</tspan></text>
 <text y="267" xml:space="preserve"></text>
 <text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
 <text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
@@ -424,9 +424,9 @@
 <text y="153" xml:space="preserve"></text>
 <text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
 <text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  3) Factory Droid (experimental)   found</tspan></text>
 <text y="229" xml:space="preserve"></text>
-<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Numbers, separated by spaces [Enter = 1 2 3]: 1 2</tspan></text>
 <text y="267" xml:space="preserve"></text>
 <text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
 <text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
@@ -451,9 +451,9 @@
 <text y="153" xml:space="preserve"></text>
 <text y="172" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  1) Claude Code                    found</tspan></text>
 <text y="191" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  2) GitHub Copilot CLI             found</tspan></text>
-<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="378.0">  3) Factory Droid (experimental)   not found</tspan></text>
+<text y="210" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="344.4">  3) Factory Droid (experimental)   found</tspan></text>
 <text y="229" xml:space="preserve"></text>
-<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="394.8">Numbers, separated by spaces [Enter = 1 2]: 1 2</tspan></text>
+<text y="248" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="411.6">Numbers, separated by spaces [Enter = 1 2 3]: 1 2</tspan></text>
 <text y="267" xml:space="preserve"></text>
 <text y="286" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="252.0">Step 1/3: download the scripts</tspan></text>
 <text y="305" xml:space="preserve"><tspan x="16.0" fill="#cdd6f4" textLength="428.4">  Installed ~/.claude/scripts/statusline-command.sh</tspan></text>
