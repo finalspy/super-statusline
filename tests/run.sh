@@ -158,17 +158,23 @@ printf 'MemTotal: 1000 kB\nMemFree: 10 kB\nMemAvailable: 250 kB\n' > "$fake/proc
 echo '3.00 2.00 1.00 1/100 42' > "$fake/proc/loadavg"
 echo 8 > "$fake/power/BAT0/capacity"
 echo Discharging > "$fake/power/BAT0/status"
-printf '#!/bin/sh\necho "Filesystem 1024-blocks Used Available Capacity Mounted on"\necho "/dev/x 100 57 43 57%% /"\n' > "$fake/bin/df"
+# The data volume of macOS reports 91%, any other mount point 57%.
+printf '#!/bin/sh\nused=57\ncase "$2" in */data) used=91 ;; esac\necho "Filesystem 1024-blocks Used Available Capacity Mounted on"\necho "/dev/x 100 $used 43 $used%% $2"\n' > "$fake/bin/df"
+mkdir -p "$fake/data"
 chmod +x "$fake/bin/df"
 machine() {
   render '{}' STATUSLINE_SEGMENTS='ram cpu disk battery' STATUSLINE_PROC_DIR="$fake/proc" \
-    STATUSLINE_POWER_DIR="$fake/power" STATUSLINE_CORES=4 PATH="$fake/bin:$PATH" "$@"
+    STATUSLINE_POWER_DIR="$fake/power" STATUSLINE_CORES=4 STATUSLINE_DATA_VOLUME="$fake/absent" \
+    PATH="$fake/bin:$PATH" "$@"
 }
 
 check "machine segments" 'ram 75% | cpu 75% | disk 57% | bat 8%' "$(machine)"
 check "machine segments with bars" \
   'ram [###--] 75% | bat [-----] 8%' \
   "$(machine STATUSLINE_SEGMENTS='ram battery' STATUSLINE_BARS='ram battery' STATUSLINE_BAR_STYLE=ascii)"
+check "the macOS data volume is measured when it exists" \
+  'disk 91%' \
+  "$(machine STATUSLINE_SEGMENTS=disk STATUSLINE_DATA_VOLUME="$fake/data")"
 check "no battery, no segment" \
   'ram 75%' \
   "$(machine STATUSLINE_SEGMENTS='ram battery' STATUSLINE_POWER_DIR="$fake/nopower")"

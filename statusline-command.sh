@@ -490,9 +490,12 @@ cpu_percentage() {
   [ "${cores:-0}" -gt 0 ] && echo $(( (10#$whole * 100 + 10#$decimals) / cores ))
 }
 
-# Space used on /, in percent.
+# Space used on /, in percent. On macOS, / is the read-only system volume: the
+# user's files fill the data volume. STATUSLINE_DATA_VOLUME exists for the tests.
 disk_percentage() {
-  df -P / 2>/dev/null | awk 'NR == 2 { sub(/%/, "", $5); print $5 }'
+  local mount="${STATUSLINE_DATA_VOLUME:-/System/Volumes/Data}"
+  [ -d "$mount" ] || mount=/
+  df -P "$mount" 2>/dev/null | awk 'NR == 2 { sub(/%/, "", $5); print $5 }'
 }
 
 # Sets $battery_pct and $battery_charging; both stay empty without a battery.

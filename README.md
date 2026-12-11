@@ -194,7 +194,7 @@ curl -fsSL https://raw.githubusercontent.com/finalspy/super-statusline/main/inst
 | `cache` | `cache @13:30` | until when the prompt cache stays warm, or `cache:cold` |
 | `ram` | `ram 62%` | memory in use ([machine segments](#machine-segments)) |
 | `cpu` | `cpu 35%` | one-minute load average over the number of cores; can exceed 100% |
-| `disk` | `disk 57%` | space used on `/` |
+| `disk` | `disk 57%` | space used on `/` (on macOS, on the data volume) |
 | `battery` | `bat 47%` | battery charge, `+` while charging; hidden on machines without one |
 
 ### Colors
