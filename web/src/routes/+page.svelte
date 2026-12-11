@@ -8,6 +8,7 @@
 	import {
 		applyCommand,
 		changedSettings,
+		configFile,
 		DEFAULTS,
 		matchPreset,
 		PRESETS,
@@ -31,8 +32,10 @@
 	let settings = $state<Settings>({ ...DEFAULTS });
 	// The last ready-made style chosen, which "Reset" goes back to.
 	let base = $state<Preset>(PRESETS[0]);
-	// Own settings that a ready-made style replaced.
-	let replaced = $state<{ settings: Settings; base: Preset } | null>(null);
+	// Own settings that ready-made styles replaced, the latest last.
+	let replaced = $state<{ settings: Settings; base: Preset }[]>([]);
+	// The configuration the last undo brought back.
+	let restored = $state('');
 	let announcement = $state('');
 	let tab = $state<Tab>('styles');
 	let columns = $state(120);
@@ -43,6 +46,11 @@
 	let ready = $state(false);
 
 	const style = $derived(matchPreset(settings)?.name);
+	// Offered only when it loses nothing: on a ready-made style, or on settings
+	// just brought back and not edited since.
+	const canUndo = $derived(
+		replaced.length > 0 && (style !== undefined || configFile(settings) === restored)
+	);
 	const data = $derived({ ...SAMPLE, contextPct: context, columns });
 
 	// What sticks under the preview, and scrolling to a focused control, need to
@@ -53,17 +61,18 @@
 
 	function choose(preset: Preset) {
 		// Going from one ready-made style to another loses nothing.
-		if (!matchPreset(settings)) replaced = { settings: { ...settings }, base };
+		if (!matchPreset(settings)) replaced.push({ settings: { ...settings }, base });
 		settings = presetSettings(preset);
 		base = preset;
 		announcement = `${preset.name} applied. Command updated.`;
 	}
 
 	function undo() {
-		if (!replaced) return;
-		settings = replaced.settings;
-		base = replaced.base;
-		replaced = null;
+		const previous = replaced.pop();
+		if (!previous) return;
+		settings = previous.settings;
+		base = previous.base;
+		restored = configFile(settings);
 		announcement = 'Your settings are back.';
 	}
 
@@ -93,7 +102,7 @@
 		if (!hash.includes('=')) return;
 		settings = sanitize(Object.fromEntries(new URLSearchParams(hash)));
 		base = matchPreset(settings) ?? PRESETS[0];
-		replaced = null;
+		replaced = [];
 	}
 
 	onMount(() => {
@@ -128,7 +137,7 @@
 	<section class="band" aria-labelledby="preview-title" bind:clientHeight={bandHeight}>
 		<div class="band-head">
 			<h2 id="preview-title">Preview · {style ?? 'Custom'}</h2>
-			{#if replaced && style}
+			{#if canUndo}
 				<button type="button" class="undo" onclick={undo}>Undo, back to my settings</button>
 			{/if}
 			<button
