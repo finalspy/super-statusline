@@ -161,7 +161,11 @@ export function sanitize(input: Record<string, unknown>): Settings {
 		if (key === 'SEGMENTS' || key === 'BARS') {
 			const allowed: readonly string[] =
 				key === 'SEGMENTS' ? [...SEGMENTS, LINE_BREAK] : [...BAR_SEGMENTS, 'none'];
-			const kept = segmentList(value).filter((name) => allowed.includes(name));
+			// A name can appear once: the editor keys its list on it. Line breaks repeat.
+			const kept = segmentList(value).filter(
+				(name, i, all) =>
+					allowed.includes(name) && (name === LINE_BREAK || all.indexOf(name) === i)
+			);
 			if (kept.length > 0) settings[key] = kept.join(' ');
 		} else if (key === 'PATH_MAX_LEN') {
 			if (/^[0-9]{1,3}$/.test(value)) settings.PATH_MAX_LEN = value;
