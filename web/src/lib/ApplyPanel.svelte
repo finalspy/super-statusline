@@ -27,7 +27,11 @@
 </script>
 
 <h2 id="apply-title">Use it in your terminal</h2>
-<h3>1. First time? Install once</h3>
+<p class="tools">
+	For Claude Code, GitHub Copilot CLI and Factory Droid (experimental): they share the same
+	configuration file.
+</p>
+<h3>1. First time? Install once and pick your tools</h3>
 <pre class="code" id="install-command" bind:this={installElement}>{INSTALL}</pre>
 <div class="actions">
 	<CopyButton label="Copy install command" text={() => INSTALL} fallback={() => installElement} />
@@ -48,6 +52,12 @@
 	h2 {
 		margin: 0;
 		font-size: 1.05rem;
+	}
+
+	.tools {
+		margin: 0.2rem 0 0;
+		color: var(--muted);
+		font-size: 0.85rem;
 	}
 
 	h3 {
