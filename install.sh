@@ -109,7 +109,11 @@ main() {
     read -r answer <&3 || answer="n"
   fi
   case "${answer:-y}" in
-    y | Y) bash "${dir}/statusline-configure.sh" <&3 ;;
+    y | Y)
+      # Quitting the configurator must not make the installation look failed.
+      bash "${dir}/statusline-configure.sh" <&3 ||
+        echo "  Configurator stopped. Later: ${dir}/statusline-configure.sh"
+      ;;
     *) echo "  Later: ${dir}/statusline-configure.sh" ;;
   esac
 

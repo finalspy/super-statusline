@@ -327,6 +327,15 @@ check "guided install lists the tools and rejects a wrong answer" \
   "yes" \
   "$(grep -q 'GitHub Copilot CLI' "$tmp/guided.out" && grep -q 'Please answer' "$tmp/guided.out" && echo yes || echo no)"
 
+rm -rf "$install_home"
+printf 'y\nq\n' > "$tmp/answers"
+status=0
+HOME="$install_home" STATUSLINE_BASE_URL="file://$root" STATUSLINE_TTY="$tmp/answers" \
+  bash "$root/install.sh" --claude > "$tmp/quit.out" || status=$?
+check "quitting the configurator still completes the installation" \
+  "0 yes" \
+  "$status $(grep -q '^Done\.' "$tmp/quit.out" && echo yes || echo no)"
+
 if [ "$failures" -gt 0 ]; then
   printf '\n%s test(s) failed\n' "$failures"
   exit 1
