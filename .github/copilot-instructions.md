@@ -13,6 +13,12 @@ GitHub Copilot CLI. It has two executable scripts, plus `install.sh` which downl
 The user-facing behavior and configuration contract are documented in
 `README.md`. The test suite is `tests/run.sh`; CI runs it plus ShellCheck.
 
+## Web configurator
+
+`web/` is a static SvelteKit site. `web/src/lib/render.ts` mirrors the rendering
+of `statusline-command.sh`: change both together, then run `pnpm test` in
+`web/`, which compares their output byte for byte.
+
 ## Build, lint, and test commands
 
 This project has no build step or package manifest.

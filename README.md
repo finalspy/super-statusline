@@ -5,6 +5,7 @@ A configurable status line for [Claude Code](https://claude.com/claude-code),
 [Factory Droid](https://factory.ai): where you are, what state your repository is
 in, and **what the session is actually consuming**.
 
+**[Try it in your browser](https://finalspy.github.io/super-statusline/)** ·
 **[Install](#install)** · **[Supported tools](#supported-tools)** ·
 **[Configure](#configuration)** · **[Segments](#segments)**
 
@@ -246,6 +247,21 @@ start of a session and right after a `/compact`, the context percentage is
 unknown — a bar at 0% would be a lie.
 
 ## Configuration
+
+Three ways, all producing the same file: the web configurator, the terminal
+configurator, or editing the file yourself.
+
+### Web configurator
+
+**<https://finalspy.github.io/super-statusline/>**
+
+Pick a ready-made status line or build your own: choose and reorder segments,
+themes, colors, bars and icons, and watch the preview. Then copy one command into
+your terminal; it writes `~/.claude/statusline.conf` and keeps the previous one as
+`statusline.conf.bak`. A share link carries the whole configuration.
+
+The preview is a TypeScript copy of the script's rendering. CI compares both on
+every change and does not publish the site if they differ.
 
 ### Configurator
 

@@ -43,3 +43,59 @@ jobs:
         run: bash scripts/release.sh
         env:
           GH_TOKEN: ${{ github.token }}
+
+  # The web configurator. "pnpm test" compares its preview with the output of
+  # statusline-command.sh: the site is not deployed if they differ.
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm test
+
+  pages:
+    needs: [release, web]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency: pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the footer shows the latest tag, just created by "release"
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - name: Build
+        working-directory: web
+        run: |
+          pnpm install --frozen-lockfile
+          APP_VERSION="$(git describe --tags --abbrev=0)" \
+            BASE_PATH="/${GITHUB_REPOSITORY#*/}" pnpm build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web/build
+      - id: deploy
+        uses: actions/deploy-pages@v5

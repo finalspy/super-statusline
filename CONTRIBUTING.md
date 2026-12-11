@@ -58,3 +58,20 @@ on stdin and displays its output. To add or verify one:
   printing, and never evaluate the config file.
 - A missing or malformed field hides its own segment, nothing else.
 - Keep it working with both GNU and BSD/macOS tools.
+
+## Web configurator
+
+The site in `web/` (SvelteKit, static, published to GitHub Pages by CI) previews
+the status line with its own renderer, `web/src/lib/render.ts`.
+
+```bash
+cd web
+pnpm install
+pnpm dev     # local server
+pnpm check   # type check
+pnpm test    # same output as statusline-command.sh?
+```
+
+A change to what the script prints needs the same change in `render.ts`; a new
+setting or segment also goes in `web/src/lib/settings.ts`, with a case in
+`web/test/conformance.ts`.
