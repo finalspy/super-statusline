@@ -41,8 +41,32 @@
 <button type="button" class:primary onclick={copy}>{done ? '✓ Copied' : label}</button>
 <span role="status" class:sr-only={!failed}>
 	{#if failed}
-		{fallback ? 'Copy failed: the text is selected, press Ctrl+C.' : 'Copy failed.'}
+		{fallback
+			? 'Copy failed: the text is selected, press Ctrl+C.'
+			: 'Copy failed: copy the text from the box.'}
 	{:else if done}
 		Copied
 	{/if}
 </span>
+<!-- Without an element on the page that holds the text, show it. -->
+{#if failed && !fallback}
+	<textarea
+		readonly
+		rows="3"
+		aria-label="Text of “{label}”"
+		value={text()}
+		onfocus={(event) => event.currentTarget.select()}
+	></textarea>
+{/if}
+
+<style>
+	textarea {
+		width: 100%;
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		background: var(--panel);
+		color: inherit;
+		font-family: ui-monospace, monospace;
+		font-size: 0.78rem;
+	}
+</style>
