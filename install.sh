@@ -20,7 +20,7 @@ main() {
 
   local base_url="${STATUSLINE_BASE_URL:-https://raw.githubusercontent.com/finalspy/super-statusline/main}"
   local dir="${STATUSLINE_DIR:-$HOME/.claude/scripts}"
-  local force=0 configure=1 interactive=0 arg tool script answer command selected=""
+  local force=0 configure=1 interactive=0 arg tool script answer command unquoted selected=""
 
   for arg in "$@"; do
     case "$arg" in
@@ -78,26 +78,33 @@ main() {
   # when possible, which keeps the settings file portable.
   script="${dir}/statusline-command.sh"
   # The ~ is meant to be written as is: the tool's shell expands it.
+  # "unquoted" is what earlier versions wrote, replaced without asking.
   # shellcheck disable=SC2088
   case "$script" in
-    "$HOME"/*) command="~/$(shell_quote "${script#"$HOME"/}")" ;;
-    *) command=$(shell_quote "$script") ;;
+    "$HOME"/*)
+      command="~/$(shell_quote "${script#"$HOME"/}")"
+      unquoted="~/${script#"$HOME"/}"
+      ;;
+    *)
+      command=$(shell_quote "$script")
+      unquoted="$script"
+      ;;
   esac
 
   for tool in $selected; do
     case "$tool" in
       claude)
         declare_status_line "Claude Code" "$HOME/.claude/settings.json" "$force" \
-          "$(jq -cn --arg c "$command" '{type: "command", command: $c}')"
+          "$(jq -cn --arg c "$command" '{type: "command", command: $c}')" "$unquoted"
         ;;
       copilot)
         declare_status_line "Copilot CLI" "${COPILOT_HOME:-$HOME/.copilot}/settings.json" "$force" \
-          "$(jq -cn --arg c "$command" '{type: "command", command: $c}')"
+          "$(jq -cn --arg c "$command" '{type: "command", command: $c}')" "$unquoted"
         ;;
       droid)
         # Droid does not say whether it expands "~": give it the full path.
         declare_status_line "Droid" "$HOME/.factory/settings.json" "$force" \
-          "$(jq -cn --arg c "$(shell_quote "${dir}/statusline-command.sh")" '{command: $c, maxRows: 2}')"
+          "$(jq -cn --arg c "$(shell_quote "$script")" '{command: $c, maxRows: 2}')" "$script"
         echo "  Droid support is experimental: some segments may be missing."
         ;;
     esac
@@ -193,8 +200,9 @@ choose_tools() {
 }
 
 # Usage: declare_status_line <tool> <settings file> <force 0|1> <statusLine JSON>
+#          <command written by earlier versions>
 declare_status_line() {
-  local tool="$1" file="$2" force="$3" value="$4" current command updated
+  local tool="$1" file="$2" force="$3" value="$4" previous="$5" current command updated
 
   mkdir -p "$(dirname "$file")"
   [ -s "$file" ] || echo '{}' > "$file"
@@ -211,7 +219,7 @@ declare_status_line() {
     echo "  ${tool}: already set up in ${file}"
     return 0
   fi
-  if [ -n "$current" ] && [ "$force" != 1 ]; then
+  if [ -n "$current" ] && [ "$current" != "$previous" ] && [ "$force" != 1 ]; then
     echo "  ${tool}: ${file} already has a status line, left unchanged:"
     echo "    ${current}"
     echo "    Run again with --force to replace it."

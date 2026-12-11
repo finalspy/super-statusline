@@ -354,6 +354,14 @@ check "the declared command works from a directory with a quote, outside HOME" \
   "Opus 5" "$(run_declared "$tmp/it's here")"
 
 rm -rf "$install_home"
+mkdir -p "$install_home/.claude"
+echo '{"statusLine":{"type":"command","command":"~/My Tools/statusline-command.sh"}}' > "$settings"
+STATUSLINE_DIR="$install_home/My Tools" install --claude > /dev/null
+check "installer repairs the unquoted command of an earlier version" \
+  "~/'My Tools/statusline-command.sh'" \
+  "$(jq -r .statusLine.command "$settings")"
+
+rm -rf "$install_home"
 printf 'y\nq\n' > "$tmp/answers"
 status=0
 HOME="$install_home" STATUSLINE_BASE_URL="file://$root" STATUSLINE_TTY="$tmp/answers" \
