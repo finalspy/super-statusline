@@ -74,9 +74,15 @@ effort=${effort//[[:cntrl:]]/}
 # Path: shorten home to ~
 if [ -n "$cwd" ]; then
   home="$HOME"
-  # Tilde held in a variable: bash >= 5.2 expands a literal ~ in the replacement.
+  # Tilde held in a variable so that no bash version expands it.
   tilde="~"
-  short_path="${cwd/#$home/$tilde}"
+  # Only the home directory itself and what is under it, not /home/bobby for a
+  # home of /home/bob.
+  case "$cwd" in
+    "$home") short_path="$tilde" ;;
+    "$home"/*) short_path="${tilde}${cwd#"$home"}" ;;
+    *) short_path="$cwd" ;;
+  esac
 else
   short_path="$(pwd)"
   cwd="$short_path"

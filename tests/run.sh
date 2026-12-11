@@ -57,6 +57,13 @@ check "custom order, commas and unknown names" \
   '$1.23 | ~/plain' \
   "$(render "$full" 'STATUSLINE_SEGMENTS=cost,bogus,*,path')"
 
+check "the home directory is written ~" \
+  '~' \
+  "$(render '{"cwd":"'"$HOME"'"}' STATUSLINE_SEGMENTS=path)"
+check "a directory that only starts like the home is left whole" \
+  "${HOME}by/x" \
+  "$(render '{"cwd":"'"$HOME"'by/x"}' STATUSLINE_SEGMENTS=path)"
+
 check "effort can be hidden" \
   'Opus 5' \
   "$(render "$full" STATUSLINE_SEGMENTS=model STATUSLINE_SHOW_EFFORT=0)"
