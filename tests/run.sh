@@ -268,6 +268,12 @@ check "choosing Nerd Font shows how to install it" \
   "present" \
   "$(grep -q 'font-jetbrains-mono-nerd-font' "$tmp/display.out" && echo present || echo absent)"
 
+printf 'STATUSLINE_SEGMENTS=context ram battery\nSTATUSLINE_BARS=context ram battery\n' > "$tmp/bars.conf"
+printf '\n%.0s' {1..20} | STATUSLINE_CONFIG="$tmp/bars.conf" bash "$root/statusline-configure.sh" > /dev/null
+check "configurator keeps a custom set of bars" \
+  "STATUSLINE_BARS=context ram battery" \
+  "$(grep '^STATUSLINE_BARS=' "$tmp/bars.conf")"
+
 echo q | STATUSLINE_CONFIG="$tmp/aborted.conf" bash "$root/statusline-configure.sh" > /dev/null
 check "configurator writes nothing when quit" \
   "absent" \

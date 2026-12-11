@@ -296,10 +296,19 @@ if shown path; then
   fi
 fi
 if shown context || shown quota_5h || shown quota_7d; then
-  ask_choice BARS "Progress bars" \
-    context "on the context only" \
-    "context quota_5h quota_7d" "on the context and the quotas" \
+  bar_choices=(
+    context "on the context only"
+    "context quota_5h quota_7d" "on the context and the quotas"
     none "no bar, percentages only"
+  )
+  # A set written by hand or by the web configurator stays selectable, so that
+  # Enter keeps it.
+  STATUSLINE_BARS="${STATUSLINE_BARS//,/ }"
+  case "$STATUSLINE_BARS" in
+    ""|context|"context quota_5h quota_7d"|none) ;;
+    *) bar_choices+=("$STATUSLINE_BARS" "keep the current bars: ${STATUSLINE_BARS}") ;;
+  esac
+  ask_choice BARS "Progress bars" "${bar_choices[@]}"
   if [ "$STATUSLINE_BARS" != "none" ]; then
     ask_choice BAR_STYLE "Bar style" blocks "blocks" ascii "ASCII"
   fi
