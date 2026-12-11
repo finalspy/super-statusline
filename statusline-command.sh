@@ -269,11 +269,11 @@ make_bar() {
 # percentage; null happens at session start and right after /compact).
 ctx_segment=""
 if [ -n "$ctx_pct" ]; then
-  # "env printf" et non le builtin bash : sous LANG=fr_FR.UTF-8, le builtin
-  # refuse "23.5" (« invalid number »), affiche 0 et pollue stderr — et le
-  # préfixe LC_ALL=C ne recharge pas la locale d'un builtin sur bash 3.2.
-  # env le cherche dans le PATH : /usr/bin/printf n'existe pas partout (NixOS).
-  # awk n'est pas une alternative : il rend "0,15" (virgule) sur macOS.
+  # "env printf" rather than the bash builtin: under LANG=fr_FR.UTF-8 the builtin
+  # rejects "23.5" ("invalid number"), prints 0 and writes to stderr, and an
+  # LC_ALL=C prefix does not reload the locale of a builtin on bash 3.2.
+  # env finds it through PATH: /usr/bin/printf does not exist everywhere (NixOS).
+  # awk is no alternative: it prints "0,15" (comma) on macOS.
   ctx_int=$(LC_ALL=C env printf '%.0f' "$ctx_pct" 2>/dev/null)
   [ -z "$ctx_int" ] && ctx_int=0
   set_level_color "$ctx_int"
