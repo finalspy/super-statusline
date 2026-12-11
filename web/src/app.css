@@ -29,6 +29,13 @@ html {
 	scroll-padding: var(--band-height, 0) 0 4rem;
 }
 
+/* The preview does not stick on a very short screen: reserve nothing for it. */
+@media (max-height: 30rem) {
+	html {
+		scroll-padding-top: 0;
+	}
+}
+
 .sr-only {
 	position: absolute;
 	width: 1px;
