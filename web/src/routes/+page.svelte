@@ -154,11 +154,16 @@
 				</label>
 				<label>
 					Terminal width: {columns} columns
-					<input type="range" min="50" max="220" bind:value={columns} />
+					<input type="range" min="50" max="170" bind:value={columns} />
 				</label>
 			</div>
 		</div>
-		<Terminal {settings} {data} />
+		<Terminal {settings} {data} {columns} />
+		{#if settings.LAYOUT !== 'auto'}
+			<p class="fixed-layout">
+				This layout is fixed: the width crops the lines but does not move the breaks.
+			</p>
+		{/if}
 	</section>
 	<p class="sr-only" role="status">{announcement}</p>
 
@@ -282,6 +287,12 @@
 	h2 {
 		margin: 0;
 		font-size: 1.05rem;
+	}
+
+	.fixed-layout {
+		margin: 0.25rem 0 0;
+		color: var(--muted);
+		font-size: 0.8rem;
 	}
 
 	.undo,

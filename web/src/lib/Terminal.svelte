@@ -3,22 +3,29 @@
 	import { render, type Data } from './render.ts';
 	import type { Settings } from './settings.ts';
 
+	// With "columns", the frame is as wide as that terminal, up to the room there is.
 	// A thumbnail only illustrates: it is cut off rather than scrolled, and hidden
 	// from screen readers.
 	let {
 		settings,
 		data,
-		thumb = false
-	}: { settings: Settings; data: Data; thumb?: boolean } = $props();
+		thumb = false,
+		columns
+	}: { settings: Settings; data: Data; thumb?: boolean; columns?: number } = $props();
 
 	const spans = $derived(toSpans(render(settings, data)));
 </script>
 
-<pre class="terminal" class:thumb aria-hidden={thumb}>{#each spans as span, index (index)}<span style={span.style}>{span.text}</span>{/each}</pre>
+<pre
+	class="terminal"
+	class:thumb
+	aria-hidden={thumb}
+	style:width={columns ? `calc(${columns}ch + 2rem)` : undefined}>{#each spans as span, index (index)}<span style={span.style}>{span.text}</span>{/each}</pre>
 
 <style>
 	.terminal {
 		margin: 0;
+		max-width: 100%;
 		padding: 0.9rem 1rem;
 		overflow-x: auto;
 		border-radius: 8px;
